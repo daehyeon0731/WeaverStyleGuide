@@ -10,15 +10,15 @@ roles: [lighter, animator, compositor]
 
 > [!quote] 이 문서의 대상과 내용
 > **대상:** 라이터, 애니메이터, 컴포지터
-> **내용:** 언리얼 엔진 시네마틱 프로젝트의 Content 구조 (리니어·비리니어), 컷 내부 디렉토리 구성
+> **내용:** 언리얼 엔진 시네마틱 프로젝트의 Content 구조 (시리즈·캠페인), 컷 내부 디렉토리 구성
 > **전제:** [[StyleGuide/DirectoryRules/01 Common Rules]]와 [[StyleGuide/FileRules/01 Common Rules]]의 공통 규칙, [[11 Unreal Common]]의 공통 준수 사항을 숙지한 상태
 
 ---
 
 > [!info] 관련 문서
 > - [[StyleGuide/DirectoryRules/01 Common Rules]] — 디렉토리 공통 명명 규칙
-> - [[UnrealEngine/Common Rules]] — 언리얼 엔진 디렉토리 공통 규칙
-> - [[DirectoryRules/WeaverCinematic/01 NonLinear]] — 비리니어 콘텐츠 디렉토리 규칙
+> - [[DirectoryRules/UnrealEngine/01 Common Rules]] — 언리얼 엔진 디렉토리 공통 규칙
+> - [[DirectoryRules/WeaverCinematic/01 Campaign]] — 캠페인 콘텐츠 디렉토리 규칙
 > - [[DirectoryRules/DCCSource/05 Animation]] — DCC 애니메이션 구조
 > - [[11 Unreal Common]] — 언리얼 공통 준수 사항
 > - [[15 Cinematic]] — 시네마틱 규칙 (레벨 구성, 에셋 사용 범위 등)
@@ -37,9 +37,9 @@ Content/
 │       ├── 📁Background/ ...
 │       ├── 📁VFX/
 │       └── 📁Core/
-├── 📁WeaverCinematic/            ← 시네마틱 작업 루트 (리니어 + 비리니어 통합)
-│   ├── 📁EP07/ ...               ← 리니어
-│   └── 📁PreDebut/ ...           ← 비리니어 (캠페인 코드네임)
+├── 📁WeaverCinematic/            ← 시네마틱 작업 루트 (시리즈 + 캠페인 통합)
+│   ├── 📁EP07/ ...               ← 시리즈
+│   └── 📁PreDebut/ ...           ← 캠페인 (코드네임)
 ├── 📁Developers/                 ← 개인 로컬 에셋
 └── (엔진 디폴트 디렉토리: MSPreset 등)              ← 이동 금지
 ```
@@ -52,7 +52,7 @@ Content/
 
 ---
 
-## 2. 리니어 — 에피소드 기반 구조
+## 2. 시리즈 — 에피소드 기반 구조
 
 ```
 📁WeaverCinematic/
@@ -79,37 +79,37 @@ Content/
 
 ---
 
-## 3. 비리니어 — 캠페인 기반 구조
+## 3. 캠페인 — 코드네임 기반 구조
 
 ```
 📁WeaverCinematic/
 └── 📁PreDebut/                                        캠페인 코드네임
-    └── 📁Shorts/                                      콘텐츠 카테고리
-        └── 📁20260320_IceBucket/                      콘텐츠 제목 (YYYYMMDD_Title)
+    └── 📁Shorts/                                      콘텐츠 카테고리 (풀네임)
+        └── 📁CT01/                                    콘텐츠 번호 (CT##)
             └── 📁S01/                                 씬
-                ├── 📄MSEQ_WEVR_PreDebut_SRTIceBucket_S01
+                ├── 📄MSEQ_WEVR_PreDebut_SRT_CT01_S01
                 ├── 📁Map/
                 ├── 📁Subsequence/
                 ├── 📁VFX/
                 ├── 📁C0010/
-                │   ├── 📄CSEQ_WEVR_PreDebut_SRTIceBucket_S01_C0010
+                │   ├── 📄CSEQ_WEVR_PreDebut_SRT_CT01_S01_C0010
                 │   ├── 📁Animation/
                 │   ├── 📁VFX/
                 │   └── 📁Subsequence/
                 └── 📁C0020/
 ```
 
-> [!note] UE 디렉토리도 날짜 유지
-> UE 프로젝트 디렉토리도 DCC와 ==동일한 `YYYYMMDD_Title`==을 유지합니다. 동일 제목 콘텐츠가 다른 시점에 제작될 경우 디렉토리가 물리적으로 격리되며, UE의 풀 경로 기반 에셋 참조가 모호성을 해소합니다.
+> [!note] 디렉토리는 항상 코드네임
+> UE 프로젝트 디렉토리도 DCC와 ==동일한 `캠페인/콘텐츠카테고리/CT##` 계층==을 유지합니다. 디렉토리는 캠페인 ==코드네임(`PreDebut`)과 카테고리 풀네임(`Shorts`)==을 사용합니다. 에셋 이름의 캠페인 토큰은 코드네임 또는 캠페인 ==축약 코드==(채택 시)입니다 — [[DirectoryRules/WeaverCinematic/01 Campaign]] 참조.
 
-> [!info] 비리니어 상세
-> 캠페인 코드네임, 콘텐츠 카테고리 13종, 약자, 제목 형식 규칙은 [[DirectoryRules/WeaverCinematic/01 NonLinear]]를 참조하세요.
+> [!info] 캠페인 상세
+> 캠페인 코드네임·축약 코드, 콘텐츠 카테고리 13종, 약자, 콘텐츠 번호(`CT##`) 규칙은 [[DirectoryRules/WeaverCinematic/01 Campaign]]을 참조하세요.
 
 ---
 
 ## 4. 컷 디렉토리 공통 구조
 
-리니어·비리니어 모두 컷 디렉토리(`C####`) 내부는 동일하게 구성됩니다.
+시리즈·캠페인 모두 컷 디렉토리(`C####`) 내부는 동일하게 구성됩니다.
 
 ```
 C0010/
@@ -141,8 +141,8 @@ C0010/
 ```
 S08/
 ├── Subsequence/
-│   ├── SSEQ_WEVR_EP07_S08_ANIM              씬 단위 애니메이션 (리니어)
-│   └── SSEQ_WEVR_PreDebut_SRTIceBucket_S01_ANIM   (비리니어)
+│   ├── SSEQ_WEVR_EP07_S08_ANIM              씬 단위 애니메이션 (시리즈)
+│   └── SSEQ_WEVR_PreDebut_SRT_CT01_S01_ANIM     (캠페인)
 └── VFX/                                     씬 전체 단발성 VFX
 ```
 

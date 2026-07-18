@@ -121,15 +121,42 @@ PREFIX_ProjectCode_PascalCase_PascalCase..._Suffix
 
 | 한정어 | 의미 | 자릿수 | 예시 | 비고 |
 |--------|------|--------|------|------|
-| `EP` | Episode | 2자리 | `EP07` | 시네마틱 (리니어) |
+| `EP` | Episode | 2자리 | `EP07` | 시네마틱 (시리즈) |
 | `S` | Scene | 2자리 | `S08` | 시네마틱 |
 | `C` | Cut | 4자리 | `C0010` | 10 단위 증가 |
-| `{카테고리약자}{제목}` | 비리니어 콘텐츠 식별자 | — | `SRTIceBucket`, `MSVTitlesong` | 리니어 `EP07` 자리 대체. 약자 13종은 [[StyleGuide/DirectoryRules/WeaverCinematic/01 NonLinear#3.2 콘텐츠 카테고리\|NonLinear]] 참조 |
+| `CT` | Content | 2자리 | `CT01` | 캠페인 콘텐츠 번호 — 카테고리 토큰(단독 3자)과 분리, 스코프 캠페인×카테고리. `01`부터 +1 증가(`00` 미사용). 약자 13종은 [[StyleGuide/DirectoryRules/WeaverCinematic/01 Campaign\|Campaign]] 참조 |
 | `v` | Version | 3자리 | `v001` | Publish·Revision 디렉토리 카운터 + DCC 퍼블리시 파일명 말미 스탬프 (소문자, v001부터 +1 증가) |
 | `t` | Take | 3자리 (`t[작업자1자리][테이크2자리]`) | `t101` | 렌더 Discipline (소문자) |
 | `Var` | Variation | 2자리 | `Var01` | 에셋 Variation (파일명, 속성 한정어) |
 | `Part` | Part | 2자리 | `Part01` | 이름 없는 부위 넘버링 (파일명, 속성 한정어) |
 | `Share` | Share | 2자리 | `Share01` | 공유 자원 자동 분류 폴백 (파일명, 관계 한정어) |
+
+> [!note] 번호 토큰 폭 교리
+> 번호형 토큰(`EP##`·`S##`·`C####`·`CT##`·`v###`)의 자릿수(폭)는 다음 세 원칙으로 결정합니다.
+> 1. ==폭은 토큰 타입당 단일==입니다. 같은 타입 안에서 카테고리·상황별로 폭을 분기하지 않습니다 — 캠페인 콘텐츠 번호는 13종 카테고리 공통 2자리입니다.
+> 2. 타입의 폭은 ==스코프당 현실 최대치의 2배 이상==을 수용해야 합니다.
+> 3. 폭을 초과하는 블랙스완은 ==폭 확장이 아닌 컨테이너 분할==(시즌 분할·캠페인 분할)로 흡수합니다.
+>
+> **용량 감사 결과 — 전 토큰 통과:**
+>
+> | 토큰 | 폭 (상한) | 감사 |
+> |------|-----------|------|
+> | `EP##` | 2자리 (99) | 시즌=코드네임 원칙으로 현실 상한 26화 → 4~8× 여유 |
+> | `S##` | 2자리 (99) | 2~6× 여유 |
+> | `C####` | 4자리, 10단위 증가 (실효 999) | 20× 이상 여유 |
+> | `CT##` | 2자리 (99) | 시리즈 `EP##`와 동일 폭. 아래 참조 |
+> | `v###` | 3자리 (999) | 20× 이상 여유 |
+
+> [!warning] 콘텐츠 번호(`CT##`) 2자리는 ==구조를 강제하는 상한==입니다
+> 캠페인 콘텐츠 번호(`CT##`)가 99에 근접한다면, 이는 용량 부족 신호가 아니라 ==구조를 잘못 쓰고 있다는 신호==입니다.
+>
+> 콘텐츠가 수백 개로 불어나는 상황은 대개 쇼츠 하나하나를 ==`S01`/`C0010` 한 컷짜리 껍데기==로 소비하고 있다는 뜻입니다. 그렇게 되면 씬·컷 계층이 아무 일도 하지 않고, 콘텐츠 번호만 무의미하게 증가합니다.
+>
+> 이때의 올바른 대응은 폭을 늘리는 것이 아니라 ==운영 전략을 바꾸는 것==입니다.
+> - 관련 산출물을 ==하나의 콘텐츠 안에서 여러 씬·컷==으로 구성한다
+> - 활동 단위가 실제로 달라졌다면 ==캠페인을 분할==한다 (교리 ③)
+>
+> 즉 이 상한은 제약이 아니라 ==설계 의도를 지키게 하는 장치==입니다. `EP##`가 "한 프로덕션은 한 시즌"이라는 규율을 강제하는 것과 같은 역할입니다.
 
 > [!success]- 적합
 > - `SM_WEVR_PRP_Rock_Var03` → `["SM", "WEVR", "PRP", "Rock", "Var03"]` — 각 토큰이 자기 설명적
@@ -186,7 +213,7 @@ PREFIX_ProjectCode_PascalCase_PascalCase..._Suffix
 > `Publish/`와 `Revision/`은 같은 번호 공간을 공유합니다 — `Revision/v003/`이 승인되면 `Publish/v003/`이 생성됩니다.
 
 > [!note] 디렉토리 Variation
-> 디렉토리의 AssetVariation은 ==설명적 이름만== 사용합니다 (`Basic`, `Christmas` 등). `Var01` 디렉토리는 허용하지 않습니다. 디렉토리 Variation은 조형/레이아웃이 변경된 경우에만 생성하므로 항상 명확한 이름이 존재합니다 ([[StyleGuide/DirectoryRules/01 Common Rules#11.6 AssetVariation 디렉토리 규칙|AssetVariation 규칙]] 참조).
+> 디렉토리의 AssetVariation은 ==설명적 이름만== 사용합니다 (`Basic`, `Christmas` 등). `Var01` 디렉토리는 허용하지 않습니다. 디렉토리 Variation은 조형/레이아웃이 변경된 경우에만 생성하므로 항상 명확한 이름이 존재합니다 ([[StyleGuide/DirectoryRules/01 Common Rules#14. ==AssetVariation== 규칙|AssetVariation 규칙]] 참조).
 
 > [!warning] 잠정 예외 — 레거시 `숫자+단일문자` 토큰 (`01a`, `02a` 등)
 > 일부 레거시 에셋에 `Bench_01a`, `Wall_Light_02a`처럼 ==숫자+단일문자가 결합된 토큰==이 남아 있습니다. 이는 위 "단독 숫자 금지"·"단독 문자 금지"와 충돌하는 ==비정본 형식==이며, 뒤 문자의 의미가 혼재(variant/순번/잔재)되어 일괄 자동 변환이 불가능합니다.
@@ -291,8 +318,8 @@ PREFIX_ProjectCode_PascalCase_PascalCase..._Suffix
 > [!info] 이 부록의 목적
 > 산문으로 기술된 명명 규칙을 ==기계 판독 가능한 형식 문법==으로 정의합니다. 외부 파이프라인 개발자가 파서·검사기·생성기를 구현할 때 이 문법을 단일 근거로 참조합니다. 모호한 경계 케이스가 발견되면 본 부록을 우선하여 업데이트합니다.
 >
-> 관련: [[StyleGuide/FileRules/01 Common Rules]] — 토큰 수 분기 규칙
-> 예외 일람: [[19 Glossary#6 예외 일람]]
+> 관련: [[StyleGuide/FileRules/01 Common Rules]] — 콘텐츠 식별 구간 분기 규칙
+> 예외 일람: [[19 Glossary#6. 예외 일람]]
 
 ### 파일명 문법
 
@@ -305,25 +332,34 @@ FileName        = AssetFile
                 | CinematicAsset
                 | SequencerFile ;
 
-(* --- 일반 에셋 파일 (리니어/비리니어 무관) --- *)
+(* --- 일반 에셋 파일 (시리즈/캠페인 무관) --- *)
 AssetFile       = Prefix "_" ProjectCode "_" AssetCategory "_" AssetName
                   { "_" Qualifier } [ "_" Suffix ] ;
 
-(* --- 시네마틱 에셋 파일 (EP 또는 비리니어 카테고리 포함) --- *)
+(* --- 시네마틱 에셋 파일 (EP 또는 캠페인 카테고리 포함) --- *)
 CinematicAsset  = Prefix "_" CinematicContext "_" ProjectCode "_" AssetCategory
                   "_" AssetName { "_" Qualifier } [ "_" Suffix ] ;
 
-CinematicContext = LinearContext | NonLinearContext ;
-LinearContext    = Episode "_" Scene "_" Cut ;
-NonLinearContext = CategoryTitle "_" Scene "_" Cut ;
+CinematicContext = SeriesContext | CampaignContext ;
+SeriesContext    = Episode "_" Scene "_" Cut ;
+CampaignContext  = CampaignToken "_" ContentCategory "_" ContentNo "_" Scene "_" Cut ;
+CampaignToken    = CampaignCodename | CampaignCode ;
+
+(* 파서 분기: Prefix 다음 토큰이 EP\d{2} 패턴이면 시리즈, 아니면 캠페인 *)
 
 (* --- 시퀀서 파일 --- *)
 SequencerFile   = SeqPrefix "_" ProjectCode
-                  [ "_" Campaign ]
-                  "_" ( Episode | CategoryTitle )
+                  "_" ( Episode | CampaignToken "_" ContentCategory "_" ContentNo )
                   "_" Scene
                   [ "_" Cut ]
                   [ "_" SSEQType ] ;
+
+(* --- 디렉토리 경로 (시네마틱 트리) --- *)
+(* 각 경로 계층은 정체성 토큰 하나와 1:1 대응합니다.
+   1레벨 판별: "EP"+숫자 → 시리즈 / PascalCase 코드네임 → 캠페인.
+   디렉토리는 항상 코드네임·풀네임 — 축약 코드·3자 약자를 쓰지 않습니다. *)
+SeriesPath      = "WeaverCinematic/" , Episode , "/" , Scene , "/" , Cut , "/" ;
+CampaignPath    = "WeaverCinematic/" , CampaignCodename , "/" , CategoryFullname , "/" , ContentNo , "/" , Scene , "/" , Cut , "/" ;
 
 (* ============================================================
    토큰 정의
@@ -335,16 +371,22 @@ SeqPrefix       = "MSEQ" | "CSEQ" | "SSEQ" ;
 ProjectCode     = UpperLetter , UpperLetter , UpperLetter , UpperLetter ;  (* 정확히 4자 *)
 AssetCategory   = "CHR" | "PRP" | "BGD" | "VFX" ;
 AssetName       = PascalCase ;
-Campaign        = PascalCase ;                                  (* 캠페인 코드네임 *)
+CampaignCodename = PascalCase ;                                (* 캠페인 코드네임 — 디렉토리는 항상 코드네임 *)
+CampaignCode    = UpperLetter , UpperLetter , UpperLetter , UpperLetter ;
+                                                               (* 축약 코드 — 선택, 전부 아니면 전무. 캠페인 생성 시 1회 확정, 매핑은 Weaver DB 관리 *)
 
 (* 시네마틱 컨텍스트 *)
 Episode         = "EP" , Digit , Digit ;                        (* EP00 ~ EP99 *)
 Scene           = "S" , Digit , Digit ;                         (* S00 ~ S99 *)
 Cut             = "C" , Digit , Digit , Digit , Digit ;         (* C0010 ~ C9990, 10단위 *)
-CategoryTitle   = ContentCategory , PascalCase ;                (* 약자 + 제목 융합, 1토큰 *)
+ContentNo       = "CT" , Digit , Digit ;                        (* CT01 ~ CT99, 00 미사용 *)
 ContentCategory = "MSV" | "SRT" | "CSG" | "CDC" | "PRF" | "PMV"
                 | "TSR" | "PST" | "STL" | "ITW" | "BTS" | "DOC"
-                | "BCT" ;                                       (* 13종, 확장 시 19 Glossary 업데이트 *)
+                | "BCT" ;                                       (* 13종 단독 토큰, 확장 시 19 Glossary 업데이트 *)
+CategoryFullname = "MusicVideo" | "Shorts" | "CoverSong" | "CoverDance"
+                | "Performance" | "PromotionalVideo" | "Teaser" | "Poster"
+                | "StillCut" | "Interview" | "BehindTheScenes" | "Documentary"
+                | "Broadcast" ;                                 (* 13종 풀네임 — 디렉토리 전용 *)
 SSEQType        = "ANIM" | "LIGHT" | "VFX" | "CAM" ;
 
 (* 한정어 *)
@@ -384,11 +426,14 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
 |------|--------|------|
 | Prefix | `[A-Z]+` | `AS`, `SM`, `T` |
 | ProjectCode | `[A-Z]{4}` | `WEVR` |
+| CampaignCodename | `[A-Z][A-Za-z0-9]*` | `PreDebut` |
+| CampaignCode | `[A-Z]{4}` | `PDBT` |
 | AssetCategory | `(CHR\|PRP\|BGD\|VFX)` | `CHR` |
 | Episode | `EP\d{2}` | `EP07` |
 | Scene | `S\d{2}` | `S08` |
 | Cut | `C\d{4}` | `C0010` |
-| CategoryTitle | `(MSV\|SRT\|CSG\|CDC\|PRF\|PMV\|TSR\|PST\|STL\|ITW\|BTS\|DOC\|BCT)[A-Z][A-Za-z0-9]*` | `SRTIceBucket` |
+| ContentCategory | `(MSV\|SRT\|CSG\|CDC\|PRF\|PMV\|TSR\|PST\|STL\|ITW\|BTS\|DOC\|BCT)` | `SRT` |
+| ContentNo | `CT\d{2}` | `CT01` |
 | Variation | `Var\d{2}` | `Var03` |
 | Part | `Part\d{2}` | `Part01` |
 | Version | `v\d{3}` | `v001` |
@@ -396,7 +441,7 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
 | PascalCase | `[A-Z][A-Za-z0-9]*` | `Daehyeon` |
 
 > [!warning] 문법 정합성
-> 이 문법은 **스타일가이드 본문의 규칙을 집약**한 것입니다. 본문과 본 부록이 불일치하면 **본문을 정본**으로 보되, 즉시 이슈로 등록하여 동기화합니다. 예외 조항은 [[19 Glossary#6 예외 일람]]을 참조합니다.
+> 이 문법은 **스타일가이드 본문의 규칙을 집약**한 것입니다. 본문과 본 부록이 불일치하면 **본문을 정본**으로 보되, 즉시 이슈로 등록하여 동기화합니다. 예외 조항은 [[19 Glossary#6. 예외 일람]]을 참조합니다.
 
 > [!note] 기계 판독 형식 제공 계획
-> Prefix 목록([[09 Asset Naming]])과 Suffix 목록([[10 Texture Suffix]])은 향후 YAML 파일로도 병기하여 도구가 직접 참조할 수 있도록 할 예정입니다. ([[CHANGELOG#Unreleased]])
+> Prefix 목록([[09 Asset Naming]])과 Suffix 목록([[10 Texture Suffix]])은 향후 YAML 파일로도 병기하여 도구가 직접 참조할 수 있도록 할 예정입니다. ([[CHANGELOG]])

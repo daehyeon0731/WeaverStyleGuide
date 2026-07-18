@@ -69,7 +69,7 @@ FILE_MAP = {
     "DirectoryRules/UnrealEngine/05 Cinematic": "directoryrules-ue-cinematic",
     "DirectoryRules/UnrealEngine/03 Prop": "directoryrules-ue-prop",
     "DirectoryRules/UnrealEngine/06 VFX": "directoryrules-ue-vfx",
-    "DirectoryRules/WeaverCinematic/01 NonLinear": "directoryrules-cinematic-nonlinear",
+    "DirectoryRules/WeaverCinematic/01 Campaign": "directoryrules-cinematic-campaign",
 
     # FileRules 하위 문서
     "FileRules/01 Common Rules": "filerules-common",
@@ -100,7 +100,7 @@ LINK_ALIASES = {
     "StyleGuide/DirectoryRules/UnrealEngine/05 Cinematic": "directoryrules-ue-cinematic",
     "StyleGuide/DirectoryRules/UnrealEngine/03 Prop": "directoryrules-ue-prop",
     "StyleGuide/DirectoryRules/UnrealEngine/06 VFX": "directoryrules-ue-vfx",
-    "StyleGuide/DirectoryRules/WeaverCinematic/01 NonLinear": "directoryrules-cinematic-nonlinear",
+    "StyleGuide/DirectoryRules/WeaverCinematic/01 Campaign": "directoryrules-cinematic-campaign",
     "StyleGuide/FileRules/01 Common Rules": "filerules-common",
     "StyleGuide/FileRules/DCCSource/04 Animation": "filerules-dcc-animation",
     "StyleGuide/FileRules/DCCSource/01 Background": "filerules-dcc-background",

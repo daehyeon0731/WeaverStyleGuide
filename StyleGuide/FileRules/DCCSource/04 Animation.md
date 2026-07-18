@@ -10,7 +10,7 @@ roles: [animator]
 
 > [!quote] 이 문서의 대상과 내용
 > **대상:** 애니메이터
-> **내용:** DCC 작업 환경에서의 시네마틱 애니메이션 파일명 규칙 (리니어·비리니어)
+> **내용:** DCC 작업 환경에서의 시네마틱 애니메이션 파일명 규칙 (시리즈·캠페인)
 > **전제:** [[StyleGuide/FileRules/01 Common Rules]]의 공통 규칙을 숙지한 상태
 
 ---
@@ -19,41 +19,41 @@ roles: [animator]
 > - [[StyleGuide/FileRules/01 Common Rules]] — 파일 공통 명명 규칙 (시네마틱 에셋 파일명 형식 포함)
 > - [[09 Asset Naming]] — 프리픽스/서픽스 리스트
 > - [[DirectoryRules/DCCSource/05 Animation]] — DCC 애니메이션 디렉토리 구조
-> - [[DirectoryRules/WeaverCinematic/01 NonLinear]] — 비리니어 콘텐츠 규칙
-> - [[UnrealEngine/Cinematic]] — 언리얼 엔진 시네마틱 구조
+> - [[DirectoryRules/WeaverCinematic/01 Campaign]] — 캠페인 콘텐츠 규칙
+> - [[DirectoryRules/UnrealEngine/05 Cinematic]] — 언리얼 엔진 시네마틱 구조
 
 ---
 
 ## 1. 시네마틱 에셋 파일명 형식
 
-애니메이션은 특정 씬·컷에 종속되므로 ==시네마틱 에셋 파일명 형식==을 따릅니다. 리니어와 비리니어는 ==콘텐츠 식별자 토큰만 다르고 구조는 동일==합니다.
+애니메이션은 특정 씬·컷에 종속되므로 ==시네마틱 에셋 파일명 형식==을 따릅니다. 시리즈와 캠페인은 ==콘텐츠 식별 구간만 다릅니다== — 시리즈는 ==1토큰==(`EP##`), 캠페인은 ==3토큰==(`{캠페인토큰}_{카테고리}_{CT##}`)이며, 씬·컷 이하 구조는 동일합니다.
 
-### 리니어 (에피소드 기반)
+### 시리즈 (에피소드 기반)
 
 ```
 Prefix_EPXX_SXX_CXXXX_PROJECTCODE_ASSETCATEGORY_AssetName_..._Suffix.ext
 ```
 
-### 비리니어 (캠페인 기반)
+### 캠페인 (코드네임 기반)
 
 ```
-Prefix_{카테고리약자+제목}_SXX_CXXXX_PROJECTCODE_ASSETCATEGORY_AssetName_..._Suffix.ext
+Prefix_{캠페인토큰}_{카테고리약자}_CTXX_SXX_CXXXX_PROJECTCODE_ASSETCATEGORY_AssetName_..._Suffix.ext
 ```
 
-콘텐츠 카테고리 약자 13종은 [[DirectoryRules/WeaverCinematic/01 NonLinear#3.2 콘텐츠 카테고리|NonLinear 3.2절]]을 참조하세요.
+캠페인 콘텐츠 식별 구간은 `{캠페인토큰}_{카테고리약자}_{CT##}` ==3토큰==입니다 (`PreDebut_SRT_CT01`). 구 융합 CID(`SRT01`)는 ==폐지==되었습니다 — 카테고리 3자 약자는 ==단독 토큰==, 콘텐츠 번호는 ==`CT` + 2자리==입니다. 캠페인 토큰은 DCC 파일명에도 ==전면 포함==됩니다 (구 "경로 전담" 완화 폐지 — 캠페인 토큰이 없으면 캠페인 간 파일명 충돌이 보장됨). 콘텐츠 카테고리 약자 13종은 [[DirectoryRules/WeaverCinematic/01 Campaign|Campaign]]을 참조하세요.
 
 ---
 
 ## 2. 퍼블리시 파일
 
-| 프리픽스 | 리니어 예시 | 비리니어 예시 | 확장자 |
+| 프리픽스 | 시리즈 예시 | 캠페인 예시 | 확장자 |
 |---------|-------------|---------------|--------|
-| `ANI_` | `ANI_EP07_S08_C0010_WEVR_CHR_Daehyeon_Suit.ma` | `ANI_SRTIceBucket_S01_C0010_WEVR_CHR_Daehyeon.ma` | `.ma` |
-| `AS_` | `AS_EP07_S08_C0010_WEVR_CHR_Daehyeon_Suit.abc` | `AS_SRTIceBucket_S01_C0010_WEVR_CHR_Daehyeon.abc` | `.abc` |
-| `AS_` | `AS_EP07_S08_C0010_WEVR_CAM.fbx` | `AS_MSVBloomTitleSong_S01_C0010_WEVR_CAM.fbx` | `.fbx` |
+| `ANI_` | `ANI_EP07_S08_C0010_WEVR_CHR_Daehyeon_Suit.ma` | `ANI_PreDebut_SRT_CT01_S01_C0010_WEVR_CHR_Daehyeon.ma` | `.ma` |
+| `AS_` | `AS_EP07_S08_C0010_WEVR_CHR_Daehyeon_Suit.abc` | `AS_PreDebut_SRT_CT01_S01_C0010_WEVR_CHR_Daehyeon.abc` | `.abc` |
+| `AS_` | `AS_EP07_S08_C0010_WEVR_CAM.fbx` | `AS_PreDebut_MSV_CT01_S01_C0010_WEVR_CAM.fbx` | `.fbx` |
 
 > [!note] 리테이크 정보
 > 리테이크 정보는 파일명이 아닌 디렉토리(`Revision/v001/`)가 관리합니다.
 
-> [!note] 날짜는 파일명에 미포함
-> 비리니어 콘텐츠 디렉토리(`YYYYMMDD_Title/`)의 날짜는 ==파일명에 포함하지 않습니다==. 종속 에셋은 경로 컨텍스트에 의존하여 식별되며, 동일 제목 충돌은 디렉토리 계층에서 격리됩니다.
+> [!note] 제목·날짜는 파일명에 미포함
+> 캠페인 콘텐츠의 ==제목과 공개일은 Weaver DB가 관리==합니다. 파일명·디렉토리 어디에도 적지 않으며, 콘텐츠 식별은 `{캠페인토큰}_{카테고리}_{CT##}` 구간(`PreDebut_SRT_CT01`)이 담당합니다. 구 `YYYYMMDD_Title/` 날짜 디렉토리는 번호제 전환으로 은퇴했습니다 ([[19 Glossary#5. 용어 변경 이력]]).

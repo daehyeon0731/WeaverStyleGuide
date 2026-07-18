@@ -118,9 +118,10 @@ MSEQ (Scene 전체)
 ```
 
 > [!example]- 예시
-> - `MSEQ_WEVR_S01` — Weaver 프로젝트의 Scene 1 마스터 시퀀서
-> - `CSEQ_WEVR_S01_C0010` — Scene 1, Cut 0010의 컷 서브시퀀서
-> - `SSEQ_WEVR_S01_C0010_ANIM` — 해당 컷의 애니메이션 서브시퀀서
+> - `MSEQ_WEVR_EP07_S08` — EP07 씬 8의 마스터 시퀀서 (시리즈)
+> - `CSEQ_WEVR_EP07_S08_C0010` — 그 씬의 컷 0010 서브시퀀서
+> - `SSEQ_WEVR_EP07_S08_C0010_ANIM` — 해당 컷의 애니메이션 서브시퀀서
+> - `MSEQ_WEVR_PreDebut_SRT_CT01_S01` — 캠페인(PreDebut) 쇼츠 1호의 마스터 시퀀서
 
 ---
 
@@ -147,6 +148,46 @@ MSEQ (Scene 전체)
 
 ---
 
+### 시리즈 & 캠페인
+
+시네마틱 콘텐츠는 ==편성 단위==에 따라 두 형식으로 나뉩니다.
+
+| 형식 | 조직 단위 | 콘텐츠 식별자 | 예시 |
+|------|-----------|---------------|------|
+| ==시리즈== | 에피소드 (`EP##`) | `EP07` (1토큰) | 애니메이션 시리즈 등 연속 편성물 |
+| ==캠페인== | 캠페인 코드네임 | `PreDebut_SRT_CT01` (`{캠페인토큰}_{카테고리}_{CT##}` 3토큰) | 뮤직비디오·쇼츠·퍼포먼스 등 단발 산출물 |
+
+> [!note] 두 형식은 콘텐츠 식별 구간만 다릅니다
+> 시리즈와 캠페인은 ==콘텐츠 식별 구간만 다르고== 씬·컷 이하 디렉토리·시퀀서 구조는 동일합니다. 구간의 토큰 수는 시리즈 ==1토큰==(`EP##`), 캠페인 ==3토큰==(`{캠페인토큰}_{카테고리}_{CT##}`)입니다. 파서는 Prefix 다음 토큰이 `EP\d{2}` 패턴이면 시리즈, 아니면 캠페인으로 분기합니다. → [[StyleGuide/FileRules/01 Common Rules]]
+>
+> 단, 캠페인은 디렉토리에서 콘텐츠 위에 ==캠페인 코드네임·카테고리 풀네임 계층==이 더 있습니다 (`PreDebut/Shorts/CT01/`). → [[StyleGuide/DirectoryRules/WeaverCinematic/01 Campaign]]
+
+> [!note] 캠페인 콘텐츠 식별 — `{캠페인토큰}_{카테고리}_{CT##}` (3토큰)
+> 구 융합 CID(`SRT01`)는 ==폐지==되었습니다. 카테고리 3자 약자는 ==단독 토큰==(`_SRT_`)으로 — 에셋 카테고리 `_CHR_`와 동일 관용구 — 콘텐츠 번호는 ==`CT` 마커==(Content) + 2자리(`CT01`~)로 분리합니다. 융합 토큰은 카테고리 축의 값과 콘텐츠 축의 값을 한 토큰에 융합한 것으로 `EP07`(자기 축 마커+번호)과 구조가 달랐고, 디렉토리(`Shorts/CT01`)가 두 축을 분리했으므로 파일명도 분리하여 경로↔토큰 ==완전 1:1==을 완성했습니다.
+> - 번호는 `01`부터 +1 증가합니다 (`00` 미사용). 스코프는 ==캠페인별×카테고리별==입니다.
+> - 번호 폭은 13종 카테고리 ==공통 2자리==입니다 ([[05 Naming Rules|번호 토큰 폭 교리]] 참조).
+> - ==콘텐츠 제목은 파일명·디렉토리 어디에도 적지 않습니다== — 제목과 공개일은 Weaver DB가 관리합니다.
+
+> [!note] 캠페인 축약 코드 — 선택, ==전부 아니면 전무==
+> 캠페인 토큰은 기본적으로 코드네임(PascalCase, 예: `PreDebut`)을 그대로 씁니다. 원하는 경우 ==대문자 4자 축약 코드==(예: `PDBT`)를 캠페인 생성 시 ==1회 확정==해 사용할 수 있습니다.
+> - ==전부 아니면 전무== — 채택한 캠페인은 ==모든 파일명·에셋명에서 코드만==, 미채택 캠페인은 ==코드네임만== 사용합니다. 혼용 금지.
+> - ==디렉토리는 항상 코드네임==입니다 (축약 코드 미사용).
+> - 코드네임↔코드 매핑은 Weaver DB가 관리하며, VDS가 혼용을 검증합니다.
+
+> [!warning] 파일명·에셋명의 캠페인 토큰을 제거하지 마십시오
+> 콘텐츠 번호(`CT##`)는 ==캠페인×카테고리 스코프==로 리셋되므로, 캠페인 토큰이 없으면 `PreDebut`의 쇼츠 1호와 `HypeUp`의 쇼츠 1호가 ==완전히 같은 이름==이 됩니다 — 번호제에서 캠페인 간 충돌은 우발이 아니라 ==보장==입니다(납품 폴더 덮어쓰기). 따라서 캠페인 토큰은 UE 에셋명뿐 아니라 ==DCC 파일명·WAV를 포함한 모든 파일명==에 들어갑니다. 언리얼은 에셋을 이름으로 해석하는 경로가 남아 있어 동명 에셋 오참조가 보고되어 있습니다(Epic 확인 버그 `UE-28048`). 상세 → [[StyleGuide/DirectoryRules/WeaverCinematic/01 Campaign]]
+
+> [!quote] 이름-코드 이원화 원칙
+> ==정체성은 물리 데이터==(번호·코드)가 담당하고, ==표시명은 Weaver DB==가 담당합니다.
+> 선례: `Weaver`↔`WEVR`(코드네임↔코드), `EP07`(제목 없는 에피소드 번호), 날짜의 디렉토리 전담(파일명 배제). 캠페인 콘텐츠의 번호제(`CT##`) 전환으로 이 원칙이 볼트 전반에 관철되었습니다.
+
+> [!warning] "리니어 콘텐츠"와 혼동하지 마십시오
+> Weaver 자체를 설명하는 ==리니어 콘텐츠==는 게임·인터랙티브의 반대 개념인 **업계 표준 용어**로, 시리즈·캠페인 ==양쪽 모두를 포함==합니다. 시리즈/캠페인은 그 안에서의 편성 단위 구분이며 서로 다른 층위입니다.
+
+캠페인 콘텐츠 카테고리 13종과 약자 목록은 [[StyleGuide/DirectoryRules/WeaverCinematic/01 Campaign|Campaign]], 디렉토리 구조 비교는 [[15 Cinematic#2. 디렉토리 구조]]를 참조하세요.
+
+---
+
 ### AssetVariation & Basic
 
 ==AssetVariation==은 동일 에셋의 다양한 상태나 테마를 구분하는 디렉토리 레벨입니다.
@@ -170,7 +211,7 @@ MSEQ (Scene 전체)
 > [!note] Variation 디렉토리 생성 기준
 > ==조형이나 배경 레이아웃 자체가 변경==되었을 때만 Variation 디렉토리를 생성합니다. 텍스처/머티리얼만 바뀌는 경우(예: 사과 색상 변경) 디렉토리를 만들지 않고, 에셋 이름에 Variation을 포함합니다 (예: `Apple_Basic_Red`). 색상 전환은 언리얼 엔진의 DataTable과 DataAsset을 활용합니다.
 >
-> 상세 규칙은 [[StyleGuide/DirectoryRules/01 Common Rules#11.6 AssetVariation 디렉토리 규칙|DirectoryRules — Common Rules 섹션 11.6]]을 참조하세요.
+> 상세 규칙은 [[StyleGuide/DirectoryRules/01 Common Rules#14. ==AssetVariation== 규칙|DirectoryRules — Common Rules 섹션 14]]을 참조하세요.
 
 ---
 
@@ -253,6 +294,12 @@ MSEQ (Scene 전체)
 | `WeaverProject_Season01` | `Weaver` (코드네임) | 콘텐츠 파생 프로젝트명에서 코드네임 기반으로 전환. 각 프로덕션이 고유 코드네임을 가짐 |
 | `WVPR` | `WEVR` | 코드네임 전환에 따른 4자 Project Code 변경 |
 | `Season` 한정어 | 폐기 | 시즌 접미사가 코드네임 체계에서 불필요. 시즌 매핑은 플랫폼/어드민 영역 |
+| `리니어` (카테고리) | `시리즈` | 콘텐츠 형식 구분에 쓰던 용법. Weaver 자체를 설명하는 업계 용어 "리니어 콘텐츠"와 ==같은 단어가 두 층위에서 충돌==하여 분리. 실제 구분 축은 선형성이 아닌 ==편성 단위== |
+| `비리니어` | `캠페인` | 해당 카테고리 13종(`MSV`·`SRT`·`PRF` 등)이 ==전부 선형 콘텐츠==여서 사실과 불일치. `PST`·`STL`은 영상조차 아니라 선형/비선형 축 자체가 부적용. 업계의 non-linear(비선형 편집·인터랙티브 서사)와도 의미가 달라 오해 유발 |
+| `NonLinear` (문서명·EBNF) | `Campaign` / `SeriesContext` | 상동. `01 NonLinear.md` → `01 Campaign.md`, `LinearContext` → `SeriesContext` |
+| `{카테고리약자}{제목}` 융합 토큰 | `{카테고리약자}{번호}` 융합 CID — ==과도기 형식== (같은 날 분리 토큰으로 재전환, 아래 행) | 제목 길이가 파일명 폭을 무제한으로 만듦 → `EP07` 선례 적용: 정체성=번호·코드, 표시명(제목·공개일)=Weaver DB. EBNF `CategoryTitle` → `CategoryNumber` |
+| `YYYYMMDD_Title` 디렉토리 | `{카테고리약자}{번호}/` | 번호제 전환으로 날짜 접두 은퇴 — "숫자 시작 금지" 규칙의 ==볼트 유일 예외가 소멸==. 공개일은 Weaver DB가 관리 |
+| `{카테고리약자}{번호}` 융합 CID (`SRT01`) | `{카테고리}_{CT##}` 분리 토큰 (`SRT_CT01`) | 융합 토큰은 ==카테고리 축의 값 + 콘텐츠 축의 값==을 한 토큰에 융합한 것으로 `EP07`(자기 축 마커+번호)과 구조가 달랐음. 디렉토리(`Shorts/CT01`)가 두 축을 분리했으므로 파일명도 분리 — 경로↔토큰 ==완전 1:1== 완성. 캠페인 간 충돌(번호제에서 ==보장==) 해소는 ==캠페인 토큰 전면 포함==이 담당 |
 
 ---
 
@@ -265,16 +312,14 @@ MSEQ (Scene 전체)
 |------|----------|------|
 | 단수형 디렉토리명 | DCC/엔진 자동 생성 디렉토리(`Developers`, `Megascans`, `MSPresets`) — 원본 유지 | [[05 Naming Rules#예외]] |
 | 단수형 디렉토리명 | 에셋 고유명사가 복수형인 경우(`Glasses`, `Pants`, `Scissors`) — 에셋명 그대로 | [[05 Naming Rules#예외]] |
-| 단독 문자/숫자 금지 | 리깅 조인트 네이밍(`upperarm_l`, `spine01`) — `split('_')` 파싱 대상 아님 | [[05 Naming Rules#단독 숫자문자 금지 및 한정어 결합 원칙]] |
-| PascalCase | 리깅 조인트는 **전체 소문자** (`root`, `pelvis`, `head`) | [[05 Naming Rules#단독 숫자문자 금지 및 한정어 결합 원칙]], [[18 Outsourcing Guide]] |
-| 숫자 시작 금지 | 비리니어 콘텐츠 제목 디렉토리 `YYYYMMDD_Title` — 시계열 정렬 필요, 디렉토리 레벨만 허용 | [[StyleGuide/DirectoryRules/WeaverCinematic/01 NonLinear#3.3 콘텐츠 제목]] |
+| 단독 문자/숫자 금지 | 리깅 조인트 네이밍(`upperarm_l`, `spine01`) — `split('_')` 파싱 대상 아님 | [[05 Naming Rules#단독 숫자/문자 금지 및 한정어 결합 원칙]] |
+| PascalCase | 리깅 조인트는 **전체 소문자** (`root`, `pelvis`, `head`) | [[05 Naming Rules#단독 숫자/문자 금지 및 한정어 결합 원칙]], [[18 Outsourcing Guide]] |
 | 설명적 이름 우선 | 대량·미묘한 Variation은 `Var01` 한정어 허용 | [[05 Naming Rules#Variation 명명 규칙]] |
 | 설명적 이름 우선 | 이름 없는 부위는 `Part01` 한정어 허용 | [[05 Naming Rules#Part 명명 규칙]] |
 | 설명적 이름 우선 | 자동 분류가 본질 추출 실패 시 `Share01` 한정어 자동 폴백 (관계 한정어) | [[05 Naming Rules#Share 명명 규칙]] |
 | 한정어 vs 약어 분류 | 한정어는 PascalCase (`Var`·`Part`·`Share`), 약어는 전체 대문자 (`BGD`·`EP`·`MSV`) | [[05 Naming Rules#한정어 표기 정책]] |
-| 이중 확장자 금지 | 표준 압축 방식(`.tar.gz`, `.tar.bz2`) — 보안 위험 없음 | [[08 Extension Rules#3 이중 확장자 사용 금지]] |
+| 이중 확장자 금지 | 표준 압축 방식(`.tar.gz`, `.tar.bz2`) — 보안 위험 없음 | [[08 Extension Rules#3. ==이중 확장자== 사용 금지]] |
 | 한글·이모티콘 금지 | 문서 제목·코드 주석·UI 라벨은 적용 대상 아님 (파이프라인 파일명/디렉토리만 적용) | [[05 Naming Rules#단수형 이름 사용]] |
-| 파일명 날짜 토큰 금지 | 디렉토리 레벨에는 `YYYYMMDD` 허용 (날짜 전담 원칙) | [[StyleGuide/DirectoryRules/WeaverCinematic/01 NonLinear#5 날짜 전담 원칙]] |
 | 설명적 Variation 디렉토리 원칙 | `Basic`은 공식 기본 상태 이름 (설명적 이름이지만 예약어) | [[19 Glossary#AssetVariation & Basic]] |
 
 > [!warning] 예외 추가 규약
@@ -295,19 +340,19 @@ MSEQ (Scene 전체)
 | `PRP` | Prop | 에셋 카테고리 | 파일명: ProjectCode 뒤 | [[11 Unreal Common]] |
 | `BGD` | Background | 에셋 카테고리 | 파일명: ProjectCode 뒤 | [[11 Unreal Common]] |
 | `VFX` | Visual Effects | 에셋 카테고리 | 파일명: ProjectCode 뒤 | [[11 Unreal Common]] |
-| `MSV` | MusicVideo | 비리니어 콘텐츠 카테고리 | 파일명: Prefix 뒤 (제목 융합) | [[StyleGuide/DirectoryRules/WeaverCinematic/01 NonLinear#3.2 콘텐츠 카테고리]] |
-| `SRT` | Shorts | 비리니어 콘텐츠 카테고리 | 파일명: Prefix 뒤 | (상동) |
-| `CSG` | CoverSong | 비리니어 콘텐츠 카테고리 | 파일명: Prefix 뒤 | (상동) |
-| `CDC` | CoverDance | 비리니어 콘텐츠 카테고리 | 파일명: Prefix 뒤 | (상동) |
-| `PRF` | Performance | 비리니어 콘텐츠 카테고리 | 파일명: Prefix 뒤 | (상동) |
-| `PMV` | PromotionalVideo | 비리니어 콘텐츠 카테고리 | 파일명: Prefix 뒤 | (상동) |
-| `TSR` | Teaser | 비리니어 콘텐츠 카테고리 | 파일명: Prefix 뒤 | (상동) |
-| `PST` | Poster | 비리니어 콘텐츠 카테고리 | 파일명: Prefix 뒤 | (상동) |
-| `STL` | StillCut | 비리니어 콘텐츠 카테고리 | 파일명: Prefix 뒤 | (상동) |
-| `ITW` | Interview | 비리니어 콘텐츠 카테고리 | 파일명: Prefix 뒤 | (상동) |
-| `BTS` | BehindTheScenes | 비리니어 콘텐츠 카테고리 | 파일명: Prefix 뒤 | (상동) |
-| `DOC` | Documentary | 비리니어 콘텐츠 카테고리 | 파일명: Prefix 뒤 | (상동) |
-| `BCT` | Broadcast | 비리니어 콘텐츠 카테고리 | 파일명: Prefix 뒤 | (상동) |
+| `MSV` | MusicVideo | 캠페인 콘텐츠 카테고리 | 파일명: 캠페인 토큰 뒤 (단독 토큰) | [[StyleGuide/DirectoryRules/WeaverCinematic/01 Campaign]] |
+| `SRT` | Shorts | 캠페인 콘텐츠 카테고리 | 파일명: 캠페인 토큰 뒤 | (상동) |
+| `CSG` | CoverSong | 캠페인 콘텐츠 카테고리 | 파일명: 캠페인 토큰 뒤 | (상동) |
+| `CDC` | CoverDance | 캠페인 콘텐츠 카테고리 | 파일명: 캠페인 토큰 뒤 | (상동) |
+| `PRF` | Performance | 캠페인 콘텐츠 카테고리 | 파일명: 캠페인 토큰 뒤 | (상동) |
+| `PMV` | PromotionalVideo | 캠페인 콘텐츠 카테고리 | 파일명: 캠페인 토큰 뒤 | (상동) |
+| `TSR` | Teaser | 캠페인 콘텐츠 카테고리 | 파일명: 캠페인 토큰 뒤 | (상동) |
+| `PST` | Poster | 캠페인 콘텐츠 카테고리 | 파일명: 캠페인 토큰 뒤 | (상동) |
+| `STL` | StillCut | 캠페인 콘텐츠 카테고리 | 파일명: 캠페인 토큰 뒤 | (상동) |
+| `ITW` | Interview | 캠페인 콘텐츠 카테고리 | 파일명: 캠페인 토큰 뒤 | (상동) |
+| `BTS` | BehindTheScenes | 캠페인 콘텐츠 카테고리 | 파일명: 캠페인 토큰 뒤 | (상동) |
+| `DOC` | Documentary | 캠페인 콘텐츠 카테고리 | 파일명: 캠페인 토큰 뒤 | (상동) |
+| `BCT` | Broadcast | 캠페인 콘텐츠 카테고리 | 파일명: 캠페인 토큰 뒤 | (상동) |
 
 ### 7.2 예약어 (사용 금지)
 
@@ -322,7 +367,7 @@ MSEQ (Scene 전체)
 ### 7.3 약자 충돌 판정 규칙
 
 1. **기존 약자와의 중복 금지** — 신규 약자는 [7.1 현재 사용 중](#71-현재-사용-중인-약자-17종) 및 [7.2 예약어](#72-예약어-사용-금지)와 겹칠 수 없습니다.
-2. **같은 약자의 다른 의미 금지** — 에셋 카테고리(6번째 토큰)와 비리니어 콘텐츠 카테고리(2번째 토큰)는 위치가 다르지만, ==같은 3자 약자를 다른 의미로 사용하는 것을 금지합니다==. 혼동 원천 차단.
+2. **같은 약자의 다른 의미 금지** — 에셋 카테고리(ProjectCode 뒤)와 캠페인 콘텐츠 카테고리(캠페인 토큰 뒤)는 위치가 다르지만, ==같은 3자 약자를 다른 의미로 사용하는 것을 금지합니다==. 혼동 원천 차단.
 3. **시퀀서 Prefix 영역 회피** — 시퀀서 Prefix(`MSEQ`, `CSEQ`, `SSEQ`)는 4자로 별개 공간이지만, 3자 약자가 이들의 앞 3글자와 겹치지 않도록 합니다 (예: `MSE`, `CSE`, `SSE` 사용 금지 — 파싱 모호성).
 4. **SSEQ 서브타입 영역 회피** — SSEQ 서브타입(`ANIM`, `LIGHT`, `VFX`, `CAM`)의 약칭과도 충돌 금지.
 

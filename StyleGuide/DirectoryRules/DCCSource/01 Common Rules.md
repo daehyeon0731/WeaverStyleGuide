@@ -21,10 +21,10 @@ roles: [modeler, rigger, surfacing, layout, animator]
 > - [[12 Server Management]] — 서버 역할 및 에셋 흐름
 
 > [!info] 에셋 카테고리별 구조
-> - [[DCCSource/Background]] — 배경
-> - [[DCCSource/Prop]] — 프랍
-> - [[DCCSource/Character]] — 캐릭터
-> - [[DCCSource/Animation]] — 애니메이션
+> - [[DirectoryRules/DCCSource/02 Background]] — 배경
+> - [[DirectoryRules/DCCSource/03 Prop]] — 프랍
+> - [[DirectoryRules/DCCSource/04 Character]] — 캐릭터
+> - [[DirectoryRules/DCCSource/05 Animation]] — 애니메이션
 
 ---
 

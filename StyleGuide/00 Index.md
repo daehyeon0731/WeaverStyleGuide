@@ -52,8 +52,14 @@ aliases: ["목차", "인덱스"]
 | [[StyleGuide/DirectoryRules/UnrealEngine/02 Background\|UnrealEngine — Background]] | UE 배경 Content 구조 |
 | [[StyleGuide/DirectoryRules/UnrealEngine/03 Prop\|UnrealEngine — Prop]] | UE 프랍 Content 구조 |
 | [[StyleGuide/DirectoryRules/UnrealEngine/04 Character\|UnrealEngine — Character]] | UE 캐릭터 Content 구조 |
-| [[StyleGuide/DirectoryRules/UnrealEngine/05 Cinematic\|UnrealEngine — Cinematic]] | UE 시네마틱 구조 (T40 대기) |
+| [[StyleGuide/DirectoryRules/UnrealEngine/05 Cinematic\|UnrealEngine — Cinematic]] | UE 시네마틱 구조 |
 | [[StyleGuide/DirectoryRules/UnrealEngine/06 VFX\|UnrealEngine — VFX]] | UE VFX 소속 규칙, 독립/내장 구조 |
+
+### 디렉토리 규칙 — 시네마틱 공통
+
+| 문서 | 설명 |
+|------|------|
+| [[StyleGuide/DirectoryRules/WeaverCinematic/01 Campaign\|WeaverCinematic — Campaign]] | 캠페인 콘텐츠 구조 — 코드네임·축약 코드, 카테고리 디렉토리 13종, 콘텐츠 번호(CT##), DCC/UE 공통 |
 
 ### 파일 규칙 — DCC
 
@@ -71,7 +77,7 @@ aliases: ["목차", "인덱스"]
 | [[StyleGuide/FileRules/UnrealEngine/01 Background\|UnrealEngine — Background]] | UE 배경 파일 명명 |
 | [[StyleGuide/FileRules/UnrealEngine/02 Prop\|UnrealEngine — Prop]] | UE 프랍 파일 명명 |
 | [[StyleGuide/FileRules/UnrealEngine/03 Character\|UnrealEngine — Character]] | UE 캐릭터 파일 명명 |
-| [[StyleGuide/FileRules/UnrealEngine/04 Cinematic\|UnrealEngine — Cinematic]] | UE 시네마틱 파일 명명 (T40 대기) |
+| [[StyleGuide/FileRules/UnrealEngine/04 Cinematic\|UnrealEngine — Cinematic]] | UE 시네마틱 파일 명명 |
 | [[StyleGuide/FileRules/UnrealEngine/05 VFX\|UnrealEngine — VFX]] | UE VFX 파일 명명 |
 
 ### 에셋 구성 — Unreal Engine
@@ -107,6 +113,7 @@ aliases: ["목차", "인덱스"]
 | [[35 Lighting Pipeline]] | 라이팅 파이프라인 — 혼합 배치 확정 (서브레벨 베이스 + SSEQ Spawnable/Possessable) |
 | [[36 Render Composite Pipeline]] | 렌더·합성 파이프라인 — 데이터 흐름 골격 (정본: 17) |
 | [[37 Sound Color Pipeline]] | 사운드·컬러 파이프라인 — 타이밍 마스터 원칙 + 후반 골격 |
+
 ## 직무별 퀵스타트
 
 | 문서 | 설명 |

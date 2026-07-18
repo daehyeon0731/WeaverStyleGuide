@@ -10,7 +10,7 @@ roles: [lighter, animator, compositor]
 
 > [!quote] 이 문서의 대상과 내용
 > **대상:** 라이터, 애니메이터, 컴포지터
-> **내용:** 언리얼 엔진 시네마틱 프로젝트의 파일 명명, 시퀀서 명명법 (리니어·비리니어)
+> **내용:** 언리얼 엔진 시네마틱 프로젝트의 파일 명명, 시퀀서 명명법 (시리즈·캠페인)
 > **전제:** [[StyleGuide/FileRules/01 Common Rules]]의 공통 규칙, [[11 Unreal Common]]의 공통 준수 사항을 숙지한 상태
 
 ---
@@ -18,7 +18,7 @@ roles: [lighter, animator, compositor]
 > [!info] 관련 문서
 > - [[StyleGuide/FileRules/01 Common Rules]] — 파일 공통 명명 규칙
 > - [[DirectoryRules/UnrealEngine/05 Cinematic]] — 언리얼 시네마틱 디렉토리 구조
-> - [[DirectoryRules/WeaverCinematic/01 NonLinear]] — 비리니어 콘텐츠 규칙
+> - [[DirectoryRules/WeaverCinematic/01 Campaign]] — 캠페인 콘텐츠 규칙
 > - [[15 Cinematic]] — 시네마틱 규칙 (레벨 구성)
 > - [[16 Sequencer Color]] — 시퀀서 컬러 규칙
 > - [[17 Render Guide]] — 렌더 출력 파일 명명 규칙
@@ -37,7 +37,7 @@ roles: [lighter, animator, compositor]
 
 ### 1.1 형식
 
-#### 리니어 (에피소드 기반)
+#### 시리즈 (에피소드 기반)
 
 ```
 MSEQ_PROJECTCODE_EPXX_SXX
@@ -46,16 +46,21 @@ SSEQ_PROJECTCODE_EPXX_SXX_CXXXX_{TYPE}      ← 컷 단위
 SSEQ_PROJECTCODE_EPXX_SXX_{TYPE}            ← 씬 단위
 ```
 
-#### 비리니어 (캠페인 기반)
+#### 캠페인 (코드네임 기반)
 
 ```
-MSEQ_PROJECTCODE_{Campaign}_{카테고리약자+제목}_SXX
-CSEQ_PROJECTCODE_{Campaign}_{카테고리약자+제목}_SXX_CXXXX
-SSEQ_PROJECTCODE_{Campaign}_{카테고리약자+제목}_SXX_CXXXX_{TYPE}
-SSEQ_PROJECTCODE_{Campaign}_{카테고리약자+제목}_SXX_{TYPE}
+MSEQ_PROJECTCODE_{캠페인토큰}_{카테고리약자}_CTXX_SXX
+CSEQ_PROJECTCODE_{캠페인토큰}_{카테고리약자}_CTXX_SXX_CXXXX
+SSEQ_PROJECTCODE_{캠페인토큰}_{카테고리약자}_CTXX_SXX_CXXXX_{TYPE}
+SSEQ_PROJECTCODE_{캠페인토큰}_{카테고리약자}_CTXX_SXX_{TYPE}
 ```
 
-> [!example]- 리니어 예시
+> [!note] 캠페인 토큰 — 코드네임 또는 축약 코드 (선택, ==전부 아니면 전무==)
+> 캠페인 토큰은 기본적으로 ==코드네임 그대로== 씁니다 (`PreDebut`). 원하는 경우 ==대문자 4자 축약 코드==(예: `PDBT`)를 캠페인 생성 시 ==1회 확정==해 사용할 수 있습니다 — 채택한 캠페인은 ==모든 파일명·에셋명에서 코드만==, 미채택 캠페인은 ==코드네임만== 사용하며 혼용은 금지됩니다. 매핑은 Weaver DB가 관리하고 VDS가 혼용을 검증합니다.
+> - ==디렉토리는 항상 코드네임==(PascalCase)입니다 — 축약 코드는 파일명·에셋명 전용.
+> - 콘텐츠 번호(`CT##`)가 캠페인×카테고리 스코프로 리셋되므로, 캠페인 토큰이 없으면 캠페인 간 이름이 충돌합니다 — ==제거하지 마십시오==. 캠페인 토큰은 DCC 파일명을 포함한 ==모든 파일명==에 들어갑니다. 근거 → [[DirectoryRules/WeaverCinematic/01 Campaign]]
+
+> [!example]- 시리즈 예시
 > ```
 > MSEQ_WEVR_EP07_S08
 > CSEQ_WEVR_EP07_S08_C0010
@@ -63,19 +68,19 @@ SSEQ_PROJECTCODE_{Campaign}_{카테고리약자+제목}_SXX_{TYPE}
 > SSEQ_WEVR_EP07_S08_ANIM              ← 씬 단위 SSEQ (Subsequence/ 내)
 > ```
 
-> [!example]- 비리니어 예시 (뮤직비디오)
+> [!example]- 캠페인 예시 (뮤직비디오)
 > ```
-> MSEQ_WEVR_Debut_MSVBloomTitleSong_S01
-> CSEQ_WEVR_Debut_MSVBloomTitleSong_S01_C0010
-> SSEQ_WEVR_Debut_MSVBloomTitleSong_S01_C0010_ANIM
-> SSEQ_WEVR_Debut_MSVBloomTitleSong_S01_ANIM
+> MSEQ_WEVR_PreDebut_MSV_CT01_S01
+> CSEQ_WEVR_PreDebut_MSV_CT01_S01_C0010
+> SSEQ_WEVR_PreDebut_MSV_CT01_S01_C0010_ANIM
+> SSEQ_WEVR_PreDebut_MSV_CT01_S01_ANIM
 > ```
 
-> [!example]- 비리니어 예시 (쇼츠)
+> [!example]- 캠페인 예시 (쇼츠)
 > ```
-> MSEQ_WEVR_PreDebut_SRTIceBucket_S01
-> CSEQ_WEVR_PreDebut_SRTIceBucket_S01_C0010
-> SSEQ_WEVR_PreDebut_SRTIceBucket_S01_C0010_ANIM
+> MSEQ_WEVR_PreDebut_SRT_CT01_S01
+> CSEQ_WEVR_PreDebut_SRT_CT01_S01_C0010
+> SSEQ_WEVR_PreDebut_SRT_CT01_S01_C0010_ANIM
 > ```
 
 ### 1.2 SSEQ 타입
@@ -94,17 +99,17 @@ SSEQ_PROJECTCODE_{Campaign}_{카테고리약자+제목}_SXX_{TYPE}
 
 > [!warning] 시퀀서 명명 주의
 > - 캐릭터 이니셜이나 테마 등으로 분류하며, `v003` 등 버전 표기는 사용하지 않습니다.
-> - 캐릭터 이름을 제외한 모든 이름은 ==줄여서 사용하지 않습니다.==
-> - 콘텐츠 카테고리 약자(`MSV`, `SRT` 등)와 제목은 ==밑줄 없이 융합==하여 단일 토큰을 이룹니다.
+> - 캐릭터 이름을 제외한 모든 이름은 ==줄여서 사용하지 않습니다.== (캠페인 축약 코드는 별도 규칙의 예외 — 위 note 참조)
+> - 콘텐츠 카테고리 약자(`MSV`, `SRT` 등)는 ==단독 토큰==이며, 콘텐츠 번호는 별도의 ==`CT##` 토큰==입니다 (`SRT_CT01`). 구 융합 CID(`SRT01`)는 ==폐지==되었습니다.
 
-> [!note] 날짜는 시퀀서 이름에 미포함
-> 비리니어 콘텐츠 디렉토리(`YYYYMMDD_Title/`)의 날짜는 ==시퀀서 이름에 포함하지 않습니다==. UE 풀 경로 기반 에셋 참조가 동일 이름 에셋 간 모호성을 해소합니다.
+> [!note] 제목·날짜는 시퀀서 이름에 미포함
+> 캠페인 콘텐츠의 ==제목과 공개일은 Weaver DB가 관리==합니다. 시퀀서 이름에는 어느 쪽도 포함하지 않으며, 콘텐츠 식별은 `{캠페인토큰}_{카테고리}_{CT##}` 구간이 담당합니다. 구 `YYYYMMDD_Title/` 날짜 디렉토리는 번호제 전환으로 은퇴했습니다 ([[19 Glossary#5. 용어 변경 이력]]).
 
 ---
 
 ## 2. 레벨 명명
 
-### 2.1 리니어
+### 2.1 시리즈
 
 **메인레벨(ML):**
 
@@ -118,25 +123,25 @@ ML_EPXX_SXX_BackgroundName_Variation
 SL_EPXX_SXX_BackgroundName_Variation_Type
 ```
 
-### 2.2 비리니어
+### 2.2 캠페인
 
 **메인레벨(ML):**
 
 ```
-ML_{Campaign}_{카테고리약자+제목}_SXX_BackgroundName_Variation
+ML_{캠페인토큰}_{카테고리약자}_CTXX_SXX_BackgroundName_Variation
 ```
 
 **서브레벨(SL):**
 
 ```
-SL_{Campaign}_{카테고리약자+제목}_SXX_BackgroundName_Variation_Type
+SL_{캠페인토큰}_{카테고리약자}_CTXX_SXX_BackgroundName_Variation_Type
 ```
 
-> [!example]- 비리니어 예시
+> [!example]- 캠페인 예시
 > ```
-> ML_Debut_MSVBloomTitleSong_S01_DanceHall_Basic
-> SL_Debut_MSVBloomTitleSong_S01_DanceHall_Basic_LGT
-> SL_Debut_MSVBloomTitleSong_S01_DanceHall_Basic_VFX
+> ML_PreDebut_MSV_CT01_S01_DanceHall_Basic
+> SL_PreDebut_MSV_CT01_S01_DanceHall_Basic_LGT
+> SL_PreDebut_MSV_CT01_S01_DanceHall_Basic_VFX
 > ```
 
 ### 2.3 서브레벨 타입

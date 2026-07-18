@@ -240,9 +240,9 @@ Layout ──────────────┘
 > 라이브러리 작업(UE 임포트 + SVN 커밋)은 프로젝트 내 권한 구성에 따라 담당자가 달라집니다. VDS 자동화가 예정되어 있습니다.
 
 > [!info] 관련 규칙
-> - Discipline별 디렉토리 구조 → [[StyleGuide/DirectoryRules/01 Common Rules#11.2 작업자서버]]
+> - Discipline별 디렉토리 구조 → [[StyleGuide/DirectoryRules/DCCSource/01 Common Rules#1. Discipline 체계]]
 > - 라이브러리 프로젝트 구조 → [[13 Asset Library Management]]
-> - 카테고리별 Discipline 필수 여부 → [[StyleGuide/DirectoryRules/01 Common Rules#에셋 카테고리별 Discipline 필수 여부]]
+> - 카테고리별 Discipline 필수 여부 → [[StyleGuide/DirectoryRules/DCCSource/01 Common Rules#1.1 카테고리별 Discipline 필수 여부]]
 
 ---
 

@@ -17,9 +17,9 @@ roles: [modeler, surfacing, layout]
 
 > [!info] 관련 문서
 > - [[StyleGuide/DirectoryRules/01 Common Rules]] — 디렉토리 공통 명명 규칙
-> - [[DCCSource/Common Rules]] — DCC 디렉토리 공통 규칙
+> - [[DirectoryRules/DCCSource/01 Common Rules]] — DCC 디렉토리 공통 규칙
 > - [[StyleGuide/FileRules/01 Common Rules]] — 파일 공통 명명 규칙
-> - [[UnrealEngine/Background]] — 언리얼 엔진 배경 구조
+> - [[DirectoryRules/UnrealEngine/02 Background]] — 언리얼 엔진 배경 구조
 > - [[13 Asset Library Management]] — 에셋 라이브러리 관리
 
 ---

@@ -21,11 +21,11 @@ roles: [lighter, animator, vfx, compositor]
 > - [[13 Asset Library Management]] — 에셋 라이브러리 관리
 
 > [!info] 에셋 카테고리별 구조
-> - [[UnrealEngine/Background]] — 배경
-> - [[UnrealEngine/Prop]] — 프랍
-> - [[UnrealEngine/Character]] — 캐릭터
-> - [[UnrealEngine/Cinematic]] — 시네마틱
-> - [[UnrealEngine/VFX]] — VFX
+> - [[DirectoryRules/UnrealEngine/02 Background]] — 배경
+> - [[DirectoryRules/UnrealEngine/03 Prop]] — 프랍
+> - [[DirectoryRules/UnrealEngine/04 Character]] — 캐릭터
+> - [[DirectoryRules/UnrealEngine/05 Cinematic]] — 시네마틱
+> - [[DirectoryRules/UnrealEngine/06 VFX]] — VFX
 
 ---
 

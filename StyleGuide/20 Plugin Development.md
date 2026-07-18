@@ -205,7 +205,7 @@ for code in base["Project"]["Codes"]:               # 예: ["WEVR", "MANU"]
 
 에셋 클래스 → 목적지 서브디렉토리 매핑. 현재 콘텐츠 브라우저 경로가 root입니다.
 
-**역방향 구조** — 키가 목적지 경로, 값이 해당 경로로 이동할 에셋 클래스 목록입니다. 출처: [[UnrealEngine/Common Rules]], [[11 Unreal Common]]
+**역방향 구조** — 키가 목적지 경로, 값이 해당 경로로 이동할 에셋 클래스 목록입니다. 출처: [[DirectoryRules/UnrealEngine/01 Common Rules]], [[11 Unreal Common]]
 
 ```json
 "Hierarchy": {
@@ -227,7 +227,7 @@ for code in base["Project"]["Codes"]:               # 예: ["WEVR", "MANU"]
 
 ### 2.4. paths
 
-경로 선언. `Shared`(프로젝트 공통)와 `Projects`(프로젝트별)로 구성됩니다. 출처: [[UnrealEngine/Background]], [[UnrealEngine/Prop]], [[UnrealEngine/Character]], [[UnrealEngine/VFX]], [[UnrealEngine/Common Rules]]
+경로 선언. `Shared`(프로젝트 공통)와 `Projects`(프로젝트별)로 구성됩니다. 출처: [[DirectoryRules/UnrealEngine/02 Background]], [[DirectoryRules/UnrealEngine/03 Prop]], [[DirectoryRules/UnrealEngine/04 Character]], [[DirectoryRules/UnrealEngine/06 VFX]], [[DirectoryRules/UnrealEngine/01 Common Rules]]
 
 `Projects`의 키는 `Project.Codes`에 선언된 코드와 일치해야 합니다. 불일치 시 플러그인 시작 시 경고를 표시합니다. 각 프로젝트 엔트리는 ==오버레이 파일 `WeaverNaming_<CODE>.json`==에 두고, base의 `Paths.Projects`는 비웁니다(위 [[#로드 우선순위]] 머지 참조).
 

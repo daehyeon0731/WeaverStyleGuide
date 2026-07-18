@@ -17,11 +17,11 @@ roles: [vfx]
 
 > [!info] 관련 문서
 > - [[StyleGuide/DirectoryRules/01 Common Rules]] — 디렉토리 공통 명명 규칙
-> - [[UnrealEngine/Common Rules]] — 언리얼 엔진 디렉토리 공통 규칙
+> - [[DirectoryRules/UnrealEngine/01 Common Rules]] — 언리얼 엔진 디렉토리 공통 규칙
 > - [[11 Unreal Common]] — 에셋 카테고리 스코핑, VFX 소속 규칙
-> - [[UnrealEngine/Background]] — 배경 내장 VFX 구조
-> - [[UnrealEngine/Character]] — 캐릭터 내장 VFX 구조
-> - [[UnrealEngine/Prop]] — 프랍 내장 VFX 구조
+> - [[DirectoryRules/UnrealEngine/02 Background]] — 배경 내장 VFX 구조
+> - [[DirectoryRules/UnrealEngine/04 Character]] — 캐릭터 내장 VFX 구조
+> - [[DirectoryRules/UnrealEngine/03 Prop]] — 프랍 내장 VFX 구조
 
 ---
 
@@ -58,9 +58,9 @@ Content/
 ## 3. 에셋 내장 VFX 구조
 
 에셋에 종속된 VFX는 해당 에셋의 Variation 디렉토리 안에 `VFX/` 디렉토리로 위치합니다. 상세 구조는 각 에셋 카테고리 문서를 참조하세요:
-- [[UnrealEngine/Background]] — 배경 내장 VFX
-- [[UnrealEngine/Character]] — 캐릭터 내장 VFX
-- [[UnrealEngine/Prop]] — 프랍 내장 VFX
+- [[DirectoryRules/UnrealEngine/02 Background]] — 배경 내장 VFX
+- [[DirectoryRules/UnrealEngine/04 Character]] — 캐릭터 내장 VFX
+- [[DirectoryRules/UnrealEngine/03 Prop]] — 프랍 내장 VFX
 
 ---
 

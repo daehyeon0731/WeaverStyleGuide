@@ -17,10 +17,10 @@ roles: [lighter, vfx]
 
 > [!info] 관련 문서
 > - [[StyleGuide/DirectoryRules/01 Common Rules]] — 디렉토리 공통 명명 규칙
-> - [[UnrealEngine/Common Rules]] — 언리얼 엔진 디렉토리 공통 규칙
+> - [[DirectoryRules/UnrealEngine/01 Common Rules]] — 언리얼 엔진 디렉토리 공통 규칙
 > - [[11 Unreal Common]] — 언리얼 공통 준수 사항
-> - [[DCCSource/Background]] — DCC 배경 구조
-> - [[UnrealEngine/VFX]] — VFX 구조
+> - [[DirectoryRules/DCCSource/02 Background]] — DCC 배경 구조
+> - [[DirectoryRules/UnrealEngine/06 VFX]] — VFX 구조
 
 ---
 
@@ -99,7 +99,7 @@ Content/
 
 > [!info] Variation 의사결정
 > 배경 에셋의 Variation 디렉토리 생성 기준, 구체적 사례, 페르소나는 DCC 문서를 참조하세요.
-> - [[DCCSource/Background#4. Variation 케이스|배경 Variation 케이스]]
+> - [[StyleGuide/DirectoryRules/DCCSource/02 Background#4. Variation 케이스|배경 Variation 케이스]]
 > - [[StyleGuide/DirectoryRules/01 Common Rules#14. ==AssetVariation== 규칙|AssetVariation 공통 규칙]]
 >
 > DCC에서 Variation 디렉토리를 생성하면, 언리얼 엔진 Content에도 ==동일한 Variation 디렉토리==가 반영됩니다.

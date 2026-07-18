@@ -92,7 +92,7 @@ nav:
       - Cinematic: directoryrules-ue-cinematic.md
       - VFX: directoryrules-ue-vfx.md
     - WeaverCinematic:
-      - NonLinear: directoryrules-cinematic-nonlinear.md
+      - Campaign: directoryrules-cinematic-campaign.md
   - 파일 규칙:
     - 공통: filerules-common.md
     - DCC 소스:

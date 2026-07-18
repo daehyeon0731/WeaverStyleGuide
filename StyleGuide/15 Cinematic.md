@@ -21,7 +21,7 @@ roles: [animator, lighter, vfx, compositor]
 > - [[StyleGuide/DirectoryRules/01 Common Rules]] — 서버별 디렉토리 구조
 > - [[DirectoryRules/UnrealEngine/05 Cinematic]] — UE 시네마틱 Content 구조
 > - [[FileRules/UnrealEngine/04 Cinematic]] — UE 시네마틱 파일(시퀀서·레벨) 명명
-> - [[DirectoryRules/WeaverCinematic/01 NonLinear]] — 비리니어 콘텐츠 규칙 (캠페인·카테고리·제목)
+> - [[DirectoryRules/WeaverCinematic/01 Campaign]] — 캠페인 콘텐츠 규칙 (캠페인·카테고리·번호)
 > - [[16 Sequencer Color]] — 시퀀서 컬러 가이드
 > - [[14 Media Rules]] — 미디어 에셋 관리
 > - [[19 Glossary]] — MSEQ, CSEQ, SSEQ 정의
@@ -46,15 +46,15 @@ Content/
 │       ├── 📁Background/ ...
 │       ├── 📁VFX/
 │       └── 📁Core/
-├── 📁WeaverCinematic/            ← 시네마틱 작업 루트 (리니어 + 비리니어 통합)
-│   ├── 📁EP07/ ...               ← 리니어 (에피소드)
-│   └── 📁PreDebut/ ...           ← 비리니어 (캠페인 코드네임)
+├── 📁WeaverCinematic/            ← 시네마틱 작업 루트 (시리즈 + 캠페인 통합)
+│   ├── 📁EP07/ ...               ← 시리즈 (에피소드)
+│   └── 📁PreDebut/ ...           ← 캠페인 (코드네임)
 ├── 📁Developers/                                 ← 개인 로컬 에셋
 └── (엔진 디폴트 디렉토리: MSPreset 등)              ← 이동 금지
 ```
 
 > [!note] 두 루트를 분리하는 이유
-> 이주 에셋은 `Weaver/`에 보관하여 라이브러리 프로젝트와 ==경로를 동일하게 유지==합니다. 경로가 같아야 이주 시 에셋 참조가 끊기지 않습니다. 시네마틱 작업 구조는 `WeaverCinematic/`에 분리하여 라이브러리 에셋과 시네마틱 고유 에셋을 명확히 구분합니다. 리니어(`EP##`)와 비리니어(캠페인 코드네임)가 같은 루트를 공유합니다.
+> 이주 에셋은 `Weaver/`에 보관하여 라이브러리 프로젝트와 ==경로를 동일하게 유지==합니다. 경로가 같아야 이주 시 에셋 참조가 끊기지 않습니다. 시네마틱 작업 구조는 `WeaverCinematic/`에 분리하여 라이브러리 에셋과 시네마틱 고유 에셋을 명확히 구분합니다. 시리즈(`EP##`)와 캠페인(코드네임)이 같은 루트를 공유합니다.
 
 > [!warning] 엔진 디폴트 디렉토리
 > ==MSPreset== 등 엔진이 자동 생성하는 디렉토리는 이동하지 않습니다. 폴리지 에셋 등을 다른 디렉토리로 옮기면 참조가 깨지는 경우가 잦기 때문입니다.
@@ -102,13 +102,13 @@ Content/
 
 ## 2. 디렉토리 구조
 
-시네마틱 프로젝트는 콘텐츠 성격에 따라 **리니어(에피소드 기반)**와 **비리니어(캠페인 기반)** 두 가지 구조로 운영됩니다.
+시네마틱 프로젝트는 콘텐츠 성격에 따라 **시리즈(에피소드 기반)**와 **캠페인(코드네임 기반)** 두 가지 구조로 운영됩니다.
 
 > [!info] 상세 구조 문서
 > 디렉토리·파일 명명 전체 규칙은 아래 전용 문서에서 관리합니다.
 > - [[DirectoryRules/UnrealEngine/05 Cinematic]] — UE 시네마틱 Content 구조
 > - [[FileRules/UnrealEngine/04 Cinematic]] — UE 시네마틱 파일(시퀀서·레벨) 명명
-> - [[DirectoryRules/WeaverCinematic/01 NonLinear]] — 비리니어 콘텐츠 공통 규칙 (캠페인·카테고리·제목)
+> - [[DirectoryRules/WeaverCinematic/01 Campaign]] — 캠페인 콘텐츠 공통 규칙 (캠페인·카테고리·번호)
 
 > [!note] 공통 규칙
 > 두 구조 모두 컷 디렉토리(`C####`) 내부는 동일하게 구성됩니다.
@@ -139,7 +139,7 @@ Content/
 
 ---
 
-### 2.1 리니어 (에피소드 기반)
+### 2.1 시리즈 (에피소드 기반)
 
 *(애니메이션 시리즈 등)*
 
@@ -173,44 +173,48 @@ Content/
 
 ---
 
-### 2.2 비리니어 (캠페인 기반)
+### 2.2 캠페인 (코드네임 기반)
 
 *(버추얼 아이돌, 스트리머 등)*
 
-비리니어 프로젝트는 ==캠페인 코드네임==을 최상위로 두고, 그 하위에 ==콘텐츠 카테고리==(뮤직비디오·쇼츠·커버송 등)와 ==콘텐츠 제목==이 위치합니다.
+캠페인 프로젝트는 ==캠페인 코드네임==을 최상위로 두고, 그 아래에 ==콘텐츠 카테고리 디렉토리==(정식 명칭, `Shorts/`)와 ==콘텐츠 번호 디렉토리==(`CT##`)가 차례로 위치합니다. 시퀀서·파일명에서는 카테고리를 ==3자 코드==(`SRT`)로 표기합니다.
 
 ```
 📁WeaverCinematic/
 │
 └── 📁PreDebut/                                        캠페인 코드네임
-    └── 📁Shorts/                                      콘텐츠 카테고리
-        └── 📁20260320_IceBucket/                      콘텐츠 제목 (YYYYMMDD_Title)
+    └── 📁Shorts/                                      콘텐츠 카테고리 (정식 명칭)
+        └── 📁CT01/                                    콘텐츠 번호 (CT##)
             └── 📁S01/                                 씬
-                ├── 📄MSEQ_WEVR_PreDebut_SRTIceBucket_S01
+                ├── 📄MSEQ_WEVR_PreDebut_SRT_CT01_S01
                 ├── 📁Map/
                 ├── 📁Subsequence/
                 ├── 📁VFX/
                 ├── 📁C0010/
-                │   ├── 📄CSEQ_WEVR_PreDebut_SRTIceBucket_S01_C0010
+                │   ├── 📄CSEQ_WEVR_PreDebut_SRT_CT01_S01_C0010
                 │   ├── 📁Animation/
                 │   ├── 📁VFX/
                 │   └── 📁Subsequence/
                 └── 📁C0020/
 ```
 
-> [!note] 카테고리 약자+제목 융합 토큰
-> 시퀀서·파일명에는 `{카테고리약자}{제목}`이 ==밑줄 없이 융합==된 단일 토큰(`SRTIceBucket`, `MSVBloomTitleSong`)으로 들어갑니다. 이는 리니어의 `EP07`과 ==구조적으로 동일한 자리==를 차지하며, 단일 토큰이 파일의 소속 콘텐츠를 식별합니다.
+> [!note] 콘텐츠 식별 — 캠페인 3토큰 분리 체계
+> 시퀀서·파일명에서 캠페인 콘텐츠는 ==`{캠페인코드네임}_{카테고리코드}_{CT##}` 3개 토큰==으로 식별합니다 (`PreDebut_SRT_CT01`). 구 융합 토큰(`SRT01`)은 ==폐지==되었습니다.
+> - 카테고리 코드는 3자(`SRT`), 콘텐츠 번호는 `CT` 마커 + 2자리(`CT01`)이며, 번호는 ==캠페인별×카테고리별==로 `01`부터 순차 부여합니다.
+> - 경로와 토큰은 ==완전 1:1==입니다: `PreDebut↔PreDebut` · `Shorts↔SRT`(풀네임↔코드) · `CT01↔CT01` · `S01↔S01` · `C0010↔C0010`.
+> - 시리즈는 단일 토큰 `EP07`이 같은 자리를 맡습니다 — 콘텐츠 식별 구간의 토큰 수는 형식별로 다릅니다(시리즈 1 · 캠페인 3).
+> - 캠페인 코드네임은 축약 없이 그대로 쓰는 것이 기본이며, 선택 규칙인 ==대문자 4자 축약 코드==(`PDBT`, 전부 아니면 전무 — 디렉토리는 항상 코드네임)는 [[DirectoryRules/WeaverCinematic/01 Campaign|Campaign 규칙]]이 정본입니다. 콘텐츠 제목·공개일은 ==Weaver DB==가 관리합니다.
 
-> [!note] 날짜 전담 원칙
-> YYYYMMDD 날짜 토큰은 ==디렉토리에만== 존재합니다. 시퀀서·파일명에는 포함하지 않습니다. 동일 제목 충돌은 디렉토리 계층에서 격리되고, UE의 풀 경로 기반 에셋 참조가 모호성을 해소합니다.
+> [!note] YYYYMMDD 접두 은퇴
+> 디렉토리의 `YYYYMMDD_` 날짜 접두는 ==은퇴==했습니다. 충돌 회피와 시계열 정렬은 ==콘텐츠 번호==(발번 순서)가 흡수하고, 공개일은 ==Weaver DB==가 관리합니다. 날짜·제목 토큰은 디렉토리·시퀀서·파일명 어디에도 넣지 않습니다.
 
 > [!note] 레벨별 의미 비교
 
-| 레벨 | 리니어 | 비리니어 |
+| 레벨 | 시리즈 | 캠페인 |
 |------|--------|----------|
 | 1st | `EP07` (에피소드) | 캠페인 코드네임 (`PreDebut`) |
 | 2nd | `S08` (씬) | 콘텐츠 카테고리 (`Shorts`) |
-| 3rd | `C####` (컷) | 콘텐츠 제목 (`20260320_IceBucket`) |
+| 3rd | `C####` (컷) | 콘텐츠 번호 (`CT01`) |
 | 4th | — | `S##` (씬) |
 | 5th | — | `C####` (컷) |
 
@@ -218,7 +222,7 @@ Content/
 
 ### 2.3 콘텐츠 카테고리
 
-비리니어 콘텐츠 카테고리(13종)와 약자 목록, 카테고리별 제목 형식(Title vs YYYYMMDD_Title)은 [[DirectoryRules/WeaverCinematic/01 NonLinear|NonLinear 규칙]]에서 관리합니다.
+캠페인 콘텐츠 카테고리는 ==디렉토리 계층이자 파일명 토큰==입니다. 디렉토리에서는 ==정식 명칭==(`Shorts/`, `MusicVideo/` 등)을, 시퀀서·파일명에서는 ==3자 코드==(`SRT`, `MSV` 등)를 사용하며 둘은 1:1로 대응합니다(풀네임↔코드). 카테고리 13종(정식 명칭·코드)과 콘텐츠 번호(`CT##`) 부여 규칙은 [[DirectoryRules/WeaverCinematic/01 Campaign|Campaign 규칙]]에서 관리합니다.
 
 ---
 
@@ -360,7 +364,7 @@ SL_EP07_S08_BackgroundName_Variation_Type
 | `LayoutAdjust` | 레이아웃 조정 |
 | `Media` | 미디어 트랙 |
 
-### 리니어 예시
+### 시리즈 예시
 
 > [!example]- 에피소드 기반
 > ```
@@ -370,24 +374,24 @@ SL_EP07_S08_BackgroundName_Variation_Type
 > SSEQ_WEVR_EP07_S08_ANIM              ← 씬 단위 SSEQ (Subsequence/ 내)
 > ```
 
-### 비리니어 예시
+### 캠페인 예시
 
 > [!example]- 뮤직비디오
 > ```
-> MSEQ_WEVR_Debut_MSVBloomTitleSong_S01
-> CSEQ_WEVR_Debut_MSVBloomTitleSong_S01_C0010
-> SSEQ_WEVR_Debut_MSVBloomTitleSong_S01_C0010_ANIM
+> MSEQ_WEVR_PreDebut_MSV_CT01_S01
+> CSEQ_WEVR_PreDebut_MSV_CT01_S01_C0010
+> SSEQ_WEVR_PreDebut_MSV_CT01_S01_C0010_ANIM
 > ```
 
 > [!example]- 쇼츠
 > ```
-> MSEQ_WEVR_PreDebut_SRTIceBucket_S01
-> CSEQ_WEVR_PreDebut_SRTIceBucket_S01_C0010
-> SSEQ_WEVR_PreDebut_SRTIceBucket_S01_C0010_ANIM
+> MSEQ_WEVR_PreDebut_SRT_CT01_S01
+> CSEQ_WEVR_PreDebut_SRT_CT01_S01_C0010
+> SSEQ_WEVR_PreDebut_SRT_CT01_S01_C0010_ANIM
 > ```
 
 > [!info] 시퀀서 명명 전체 규칙
-> 카테고리 약자 13종, 융합 토큰 구성 원칙 등 시퀀서 명명 전체 규칙은 [[FileRules/UnrealEngine/04 Cinematic]]을 참조하세요.
+> 카테고리 코드 13종, 콘텐츠 식별 구간 구성 원칙 등 시퀀서 명명 전체 규칙은 [[FileRules/UnrealEngine/04 Cinematic]]을 참조하세요.
 
 ### 주의 사항
 

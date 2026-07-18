@@ -305,11 +305,11 @@ ProjectCode_PRP_Name_Variation_TextureType.ext
 
 #### Timeline (타임라인 키 애니)
 
-1. 모든 애니메이션의 시작 프레임은 ==**101 프레임**==입니다.
+1. 모든 애니메이션의 시작 프레임은 ==**1001 프레임**==입니다.
 2. **절대 root geo같은 그룹의 visibility에 키를 넣으면 안됩니다.**
 3. 블렌드 쉐입을 섞어 사용하면 표정이 깨지는 현상이 발생하므로 ==섞어 사용하지 않습니다.==
-4. 카메라 애니메이션 키는 시작프레임과 끝프레임 이외에는 지우도록 합니다. (앞뒤 +5프레임까지만 허용)
-   - EX: 시작프레임 101, 끝프레임 130일때 96~135 이외에 키가 들어있으면 안됩니다.
+4. 카메라 애니메이션 키는 시작프레임과 끝프레임 이외에는 지우도록 합니다. (앞뒤 +15프레임까지만 허용)
+   - EX: 시작프레임 1001, 끝프레임 1030일때 986~1045 이외에 키가 들어있으면 안됩니다.
 
 ---
 
@@ -317,7 +317,7 @@ ProjectCode_PRP_Name_Variation_TextureType.ext
 
 ### 익스포트 방법
 
-> [!warning] Cache Export 시 ==앞뒤 각자 5프레임 추가==해서 뽑아주세요. (Camera, Character FBX, Character Alembic 등)
+> [!warning] Cache Export 시 ==앞뒤 각자 15프레임 추가==해서 뽑아주세요. (Camera, Character FBX, Character Alembic 등)
 
 **수동 Alembic Export 옵션:** 원본 문서 이미지 참고
 

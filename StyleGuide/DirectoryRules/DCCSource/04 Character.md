@@ -17,9 +17,9 @@ roles: [modeler, rigger, surfacing]
 
 > [!info] 관련 문서
 > - [[StyleGuide/DirectoryRules/01 Common Rules]] — 디렉토리 공통 명명 규칙
-> - [[DCCSource/Common Rules]] — DCC 디렉토리 공통 규칙
+> - [[DirectoryRules/DCCSource/01 Common Rules]] — DCC 디렉토리 공통 규칙
 > - [[StyleGuide/FileRules/01 Common Rules]] — 파일 공통 명명 규칙
-> - [[UnrealEngine/Character]] — 언리얼 엔진 캐릭터 구조
+> - [[DirectoryRules/UnrealEngine/04 Character]] — 언리얼 엔진 캐릭터 구조
 
 ---
 

@@ -76,7 +76,7 @@ roles: [animator, lighter, vfx, compositor]
 
 ### 4.1 DCC 작업
 
-Maya 단위 설정, 전방 방향, 카메라 Film Back, 타임라인(시작 101프레임), 금지 사항(Visibility 키·Blend Shape 혼용), Export 버퍼(±15프레임) 등 DCC 작업 규칙은 [[23 Quickstart Animator]]가 관리합니다.
+Maya 단위 설정, 전방 방향, 카메라 Film Back, 타임라인(시작 1001프레임), 금지 사항(Visibility 키·Blend Shape 혼용), Export 버퍼(±15프레임) 등 DCC 작업 규칙은 [[23 Quickstart Animator]]가 관리합니다.
 
 ### 4.2 산출물 · 명명
 

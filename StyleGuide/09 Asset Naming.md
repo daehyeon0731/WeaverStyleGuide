@@ -134,10 +134,10 @@ roles: [modeler, rigger, animator, vfx, lighter, compositor]
 
 | AssetType | Prefix | MiddleName | Suffix | Example | Note |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Level Sequence | `MSEQ_` | 콘텐츠 식별자 | `_S0X` | `MSEQ_WEVR_EP07_S08` (리니어) / `MSEQ_WEVR_PreDebut_SRTIceBucket_S01` (비리니어) | 상세는 [[FileRules/UnrealEngine/04 Cinematic]] |
-| Level Sequence | `CSEQ_` | 콘텐츠 식별자 | `_S0X_C00X0` | `CSEQ_WEVR_EP07_S08_C0010` / `CSEQ_WEVR_PreDebut_SRTIceBucket_S01_C0010` | |
-| Level Sequence | `SSEQ_` | 콘텐츠 식별자 | `_S0X_Type` | `SSEQ_WEVR_EP07_S08_ANIM` / `SSEQ_WEVR_PreDebut_SRTIceBucket_S01_ANIM` | 씬 단위 (Subsequence/ 내) |
-| Level Sequence | `SSEQ_` | 콘텐츠 식별자 | `_S0X_C00X0_Type` | `SSEQ_WEVR_EP07_S08_C0010_ANIM` / `SSEQ_WEVR_PreDebut_SRTIceBucket_S01_C0010_ANIM` | 컷 단위 |
+| Level Sequence | `MSEQ_` | 콘텐츠 식별자 | `_S0X` | `MSEQ_WEVR_EP07_S08` (시리즈) / `MSEQ_WEVR_PreDebut_SRT_CT01_S01` (캠페인) | 상세는 [[FileRules/UnrealEngine/04 Cinematic]] |
+| Level Sequence | `CSEQ_` | 콘텐츠 식별자 | `_S0X_C00X0` | `CSEQ_WEVR_EP07_S08_C0010` / `CSEQ_WEVR_PreDebut_SRT_CT01_S01_C0010` | |
+| Level Sequence | `SSEQ_` | 콘텐츠 식별자 | `_S0X_Type` | `SSEQ_WEVR_EP07_S08_ANIM` / `SSEQ_WEVR_PreDebut_SRT_CT01_S01_ANIM` | 씬 단위 (Subsequence/ 내) |
+| Level Sequence | `SSEQ_` | 콘텐츠 식별자 | `_S0X_C00X0_Type` | `SSEQ_WEVR_EP07_S08_C0010_ANIM` / `SSEQ_WEVR_PreDebut_SRT_CT01_S01_C0010_ANIM` | 컷 단위 |
 | Movie Render Graph | `RG_` | YYMMDD | `_자유롭게 작성` | `RG_250312_EP91_S07` |  |
 | Movie Pipeline Queue | `RQ_` | YYMMDD | `_자유롭게 작성` | `RQ_250312_EP91_S07` |  |
 | Movie Pipeline Primary Config | `RP_` |  |  |  |  |

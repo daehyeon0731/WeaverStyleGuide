@@ -1,0 +1,9 @@
+{
+  "promptDelete": false,
+  "attachmentFolderPath": "StyleGuide/attachments",
+  "userIgnoreFilters": [
+    "site",
+    "drawio"
+  ],
+  "alwaysUpdateLinks": true
+}

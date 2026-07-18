@@ -26,13 +26,16 @@ StyleGuide/
 └── CHANGELOG.md  CONTRIBUTING.md
 ```
 
-## Obsidian 플러그인 (권장)
+## Obsidian 플러그인
 
-| 플러그인 | 용도 | 미설치 시 |
-|----------|------|-----------|
-| Dataview | 00 Index 자동 문서 목록 | 목록 미표시 (본문 영향 없음) |
-| Highlightr | `==핵심 용어==` 색상 강조 | 일반 텍스트로 표시 |
-| Excalidraw / Kanban / Icon Folder | 도식·보드·아이콘 | 해당 파일만 영향 |
+이 볼트는 필요한 커뮤니티 플러그인과 설정을 **동봉**하고 있습니다. Obsidian으로 열고
+"커뮤니티 플러그인 신뢰"만 허용하면 관리자가 보는 화면과 동일하게 표시됩니다.
+
+| 플러그인 | 용도 |
+|----------|------|
+| Dataview | 00 Index 자동 문서 목록 |
+| Highlightr | `==핵심 용어==` 색상 강조 |
+| Excalidraw / Kanban / Icon Folder | 도식·보드·아이콘 |
 
 ## 웹사이트
 

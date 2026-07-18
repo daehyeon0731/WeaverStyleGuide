@@ -30,8 +30,16 @@ dist/
 # 구 MIT 라이선스 세트 — Apache-2.0 채택으로 정리 전 보류 (T58)
 /Licenses/
 
+# 옵시디언 — 선별 공개 (개인 작업 상태 workspace.json 등은 제외)
+/.obsidian/*
+!/.obsidian/app.json
+!/.obsidian/appearance.json
+!/.obsidian/community-plugins.json
+!/.obsidian/core-plugins.json
+!/.obsidian/graph.json
+!/.obsidian/plugins/
+
 # 로컬 환경
-/.obsidian/
 .svn/
 
 # 사이트 빌드 산출물·내부 배포

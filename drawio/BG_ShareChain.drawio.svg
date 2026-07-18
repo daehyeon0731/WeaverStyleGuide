@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="260" viewBox="40 30 490 260" content='&lt;mxfile>&lt;diagram id="share" name="BG ShareChain">&lt;mxGraphModel dx="640" dy="400" grid="0" page="1" pageWidth="640" pageHeight="400">&lt;root>&lt;mxCell id="0"/>&lt;mxCell id="1" parent="0"/>&lt;mxCell id="ts" value="T_..._Share01_Dif (공유 텍스처)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e9a8a8;strokeColor=#a52a2a;" vertex="1" parent="1">&lt;mxGeometry x="190" y="230" width="180" height="50" as="geometry"/>&lt;/mxCell>&lt;mxCell id="mi" value="MI_..._Share01 (공유 머티리얼)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bfe3bf;strokeColor=#2e8b2e;" vertex="1" parent="1">&lt;mxGeometry x="190" y="140" width="180" height="50" as="geometry"/>&lt;/mxCell>&lt;mxCell id="sc" value="SM_..._Chair" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d2f0f0;strokeColor=#00b4b4;" vertex="1" parent="1">&lt;mxGeometry x="60" y="40" width="130" height="44" as="geometry"/>&lt;/mxCell>&lt;mxCell id="sd" value="SM_..._Desk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d2f0f0;strokeColor=#00b4b4;" vertex="1" parent="1">&lt;mxGeometry x="215" y="40" width="130" height="44" as="geometry"/>&lt;/mxCell>&lt;mxCell id="sh" value="SM_..._Shelf" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d2f0f0;strokeColor=#00b4b4;" vertex="1" parent="1">&lt;mxGeometry x="370" y="40" width="130" height="44" as="geometry"/>&lt;/mxCell>&lt;mxCell id="e0" style="endArrow=block;html=1;strokeColor=#a52a2a;" edge="1" parent="1" source="ts" target="mi">&lt;mxGeometry relative="1" as="geometry"/>&lt;/mxCell>&lt;mxCell id="e1" value="공유" style="endArrow=block;html=1;strokeColor=#2e8b2e;" edge="1" parent="1" source="mi" target="sc">&lt;mxGeometry relative="1" as="geometry"/>&lt;/mxCell>&lt;mxCell id="e2" value="공유" style="endArrow=block;html=1;strokeColor=#2e8b2e;" edge="1" parent="1" source="mi" target="sd">&lt;mxGeometry relative="1" as="geometry"/>&lt;/mxCell>&lt;mxCell id="e3" value="공유" style="endArrow=block;html=1;strokeColor=#2e8b2e;" edge="1" parent="1" source="mi" target="sh">&lt;mxGeometry relative="1" as="geometry"/>&lt;/mxCell>&lt;/root>&lt;/mxGraphModel>&lt;/diagram>&lt;/mxfile>'>
+  <defs>
+    <marker id="arrSR" markerWidth="12" markerHeight="10" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#a52a2a"/></marker>
+    <marker id="arrSG" markerWidth="12" markerHeight="10" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#2e8b2e"/></marker>
+  </defs>
+  <line x1="280" y1="230" x2="280" y2="192" stroke="#a52a2a" stroke-width="1.5" marker-end="url(#arrSR)"/>
+  <line x1="270" y1="140" x2="133" y2="86" stroke="#2e8b2e" stroke-width="1.5" marker-end="url(#arrSG)"/>
+  <line x1="280" y1="140" x2="280" y2="86" stroke="#2e8b2e" stroke-width="1.5" marker-end="url(#arrSG)"/>
+  <line x1="290" y1="140" x2="427" y2="86" stroke="#2e8b2e" stroke-width="1.5" marker-end="url(#arrSG)"/>
+  <text x="210" y="113" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#2e8b2e">공유</text>
+  <text x="292" y="113" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#2e8b2e">공유</text>
+  <text x="368" y="113" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#2e8b2e">공유</text>
+  <rect x="60" y="40" width="130" height="44" rx="8" fill="#d2f0f0" stroke="#00b4b4" stroke-width="1.5"/>
+  <text x="125" y="68" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0e5c5c">SM_..._Chair</text>
+  <rect x="215" y="40" width="130" height="44" rx="8" fill="#d2f0f0" stroke="#00b4b4" stroke-width="1.5"/>
+  <text x="280" y="68" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0e5c5c">SM_..._Desk</text>
+  <rect x="370" y="40" width="130" height="44" rx="8" fill="#d2f0f0" stroke="#00b4b4" stroke-width="1.5"/>
+  <text x="435" y="68" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0e5c5c">SM_..._Shelf</text>
+  <rect x="190" y="140" width="180" height="50" rx="8" fill="#bfe3bf" stroke="#2e8b2e" stroke-width="1.5"/>
+  <text x="280" y="162" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#134d13">MI_..._Share01</text>
+  <text x="280" y="179" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#134d13">(공유 머티리얼)</text>
+  <rect x="190" y="230" width="180" height="50" rx="8" fill="#e9a8a8" stroke="#a52a2a" stroke-width="1.5"/>
+  <text x="280" y="252" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#5e1414">T_..._Share01_Dif</text>
+  <text x="280" y="269" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#5e1414">(공유 텍스처)</text>
+</svg>

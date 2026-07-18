@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="5 138 640 200" content='&lt;mxfile>&lt;diagram id="build" name="BG TextureBuild">&lt;mxGraphModel dx="700" dy="460" grid="0" page="1" pageWidth="700" pageHeight="460">&lt;root>&lt;mxCell id="0"/>&lt;mxCell id="1" parent="0"/>&lt;mxCell id="mil" value="MI_..._Lamp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcf0dc;strokeColor=#40c040;" vertex="1" parent="1">&lt;mxGeometry x="40" y="150" width="150" height="56" as="geometry"/>&lt;/mxCell>&lt;mxCell id="mm" value="Master Material (Core)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cfe8cf;strokeColor=#207f20;" vertex="1" parent="1">&lt;mxGeometry x="250" y="146" width="170" height="64" as="geometry"/>&lt;/mxCell>&lt;mxCell id="mic" value="MI_..._Chair" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcf0dc;strokeColor=#40c040;" vertex="1" parent="1">&lt;mxGeometry x="480" y="150" width="150" height="56" as="geometry"/>&lt;/mxCell>&lt;mxCell id="tdif" value="Dif" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4dbdb;strokeColor=#c04040;" vertex="1" parent="1">&lt;mxGeometry x="15" y="280" width="64" height="46" as="geometry"/>&lt;/mxCell>&lt;mxCell id="tnor" value="Nor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4dbdb;strokeColor=#c04040;" vertex="1" parent="1">&lt;mxGeometry x="85" y="280" width="64" height="46" as="geometry"/>&lt;/mxCell>&lt;mxCell id="trog" value="Rou" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4dbdb;strokeColor=#c04040;" vertex="1" parent="1">&lt;mxGeometry x="155" y="280" width="64" height="46" as="geometry"/>&lt;/mxCell>&lt;mxCell id="tshare" value="Share01 (공유 텍스처)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e9a8a8;strokeColor=#a52a2a;" vertex="1" parent="1">&lt;mxGeometry x="275" y="280" width="140" height="46" as="geometry"/>&lt;/mxCell>&lt;mxCell id="ed" value="채널 결합" style="endArrow=block;html=1;strokeColor=#666666;" edge="1" parent="1" source="tdif" target="mil">&lt;mxGeometry relative="1" as="geometry"/>&lt;/mxCell>&lt;mxCell id="en" style="endArrow=block;html=1;strokeColor=#666666;" edge="1" parent="1" source="tnor" target="mil">&lt;mxGeometry relative="1" as="geometry"/>&lt;/mxCell>&lt;mxCell id="er" style="endArrow=block;html=1;strokeColor=#666666;" edge="1" parent="1" source="trog" target="mil">&lt;mxGeometry relative="1" as="geometry"/>&lt;/mxCell>&lt;mxCell id="es1" value="공유" style="endArrow=block;html=1;strokeColor=#a52a2a;" edge="1" parent="1" source="tshare" target="mil">&lt;mxGeometry relative="1" as="geometry"/>&lt;/mxCell>&lt;mxCell id="es2" value="공유" style="endArrow=block;html=1;strokeColor=#a52a2a;" edge="1" parent="1" source="tshare" target="mic">&lt;mxGeometry relative="1" as="geometry"/>&lt;/mxCell>&lt;mxCell id="em1" value="인스턴싱" style="endArrow=block;html=1;strokeColor=#207f20;" edge="1" parent="1" source="mm" target="mil">&lt;mxGeometry relative="1" as="geometry"/>&lt;/mxCell>&lt;mxCell id="em2" value="인스턴싱" style="endArrow=block;html=1;strokeColor=#207f20;" edge="1" parent="1" source="mm" target="mic">&lt;mxGeometry relative="1" as="geometry"/>&lt;/mxCell>&lt;/root>&lt;/mxGraphModel>&lt;/diagram>&lt;/mxfile>'>
+  <defs>
+    <marker id="arrK" markerWidth="12" markerHeight="10" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#666666"/></marker>
+    <marker id="arrR" markerWidth="12" markerHeight="10" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#a52a2a"/></marker>
+    <marker id="arrG" markerWidth="12" markerHeight="10" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#207f20"/></marker>
+  </defs>
+  <line x1="47" y1="280" x2="92" y2="208" stroke="#666666" stroke-width="1.5" marker-end="url(#arrK)"/>
+  <line x1="117" y1="280" x2="115" y2="208" stroke="#666666" stroke-width="1.5" marker-end="url(#arrK)"/>
+  <line x1="187" y1="280" x2="140" y2="208" stroke="#666666" stroke-width="1.5" marker-end="url(#arrK)"/>
+  <line x1="330" y1="280" x2="168" y2="208" stroke="#a52a2a" stroke-width="1.5" marker-end="url(#arrR)"/>
+  <line x1="360" y1="280" x2="505" y2="208" stroke="#a52a2a" stroke-width="1.5" marker-end="url(#arrR)"/>
+  <line x1="250" y1="178" x2="192" y2="178" stroke="#207f20" stroke-width="1.5" marker-end="url(#arrG)"/>
+  <line x1="420" y1="178" x2="478" y2="178" stroke="#207f20" stroke-width="1.5" marker-end="url(#arrG)"/>
+  <text x="58" y="252" font-family="sans-serif" font-size="11" fill="#666666">채널 결합</text>
+  <text x="248" y="250" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#a52a2a">공유</text>
+  <text x="438" y="250" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#a52a2a">공유</text>
+  <text x="221" y="170" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#207f20">인스턴싱</text>
+  <text x="449" y="170" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#207f20">인스턴싱</text>
+  <rect x="40" y="150" width="150" height="56" rx="8" fill="#dcf0dc" stroke="#40c040" stroke-width="1.5"/>
+  <text x="115" y="183" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e5c1e">MI_..._Lamp</text>
+  <rect x="250" y="146" width="170" height="64" rx="8" fill="#cfe8cf" stroke="#207f20" stroke-width="1.5"/>
+  <text x="335" y="174" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#155515">Master Material</text>
+  <text x="335" y="191" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#155515">(Core)</text>
+  <rect x="480" y="150" width="150" height="56" rx="8" fill="#dcf0dc" stroke="#40c040" stroke-width="1.5"/>
+  <text x="555" y="183" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e5c1e">MI_..._Chair</text>
+  <rect x="15" y="280" width="64" height="46" rx="4" fill="#f4dbdb" stroke="#c04040" stroke-width="1.5"/>
+  <text x="47" y="308" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#8a2b2b">Dif</text>
+  <rect x="85" y="280" width="64" height="46" rx="4" fill="#f4dbdb" stroke="#c04040" stroke-width="1.5"/>
+  <text x="117" y="308" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#8a2b2b">Nor</text>
+  <rect x="155" y="280" width="64" height="46" rx="4" fill="#f4dbdb" stroke="#c04040" stroke-width="1.5"/>
+  <text x="187" y="308" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#8a2b2b">Rou</text>
+  <rect x="275" y="280" width="140" height="46" rx="4" fill="#e9a8a8" stroke="#a52a2a" stroke-width="1.5"/>
+  <text x="345" y="299" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#5e1a1a">Share01</text>
+  <text x="345" y="314" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#5e1a1a">(공유 텍스처)</text>
+</svg>

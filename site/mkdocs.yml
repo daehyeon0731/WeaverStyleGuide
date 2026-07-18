@@ -1,0 +1,137 @@
+site_name: Weaver StyleGuide
+site_description: 리니어 콘텐츠 제작 파이프라인 스타일가이드
+docs_dir: docs
+site_dir: build
+
+theme:
+  name: material
+  language: ko
+  palette:
+    - scheme: slate
+      primary: deep purple
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: 라이트 모드
+    - scheme: default
+      primary: deep purple
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: 다크 모드
+  font:
+    text: Noto Sans KR
+    code: JetBrains Mono
+  features:
+    - navigation.instant
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.expand
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+plugins:
+  - search:
+      lang: ko
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.mark
+  - pymdownx.critic
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - tables
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+
+nav:
+  - 목차: index.md
+  - 퀵스타트:
+    - 01 Quickstart: 01-quickstart.md
+    - 21 Modeler: 21-quickstart-modeler.md
+    - 22 Rigger: 22-quickstart-rigger.md
+    - 23 Animator: 23-quickstart-animator.md
+    - 24 VFX: 24-quickstart-vfx.md
+    - 25 Lighter: 25-quickstart-lighter.md
+    - 26 Compositor: 26-quickstart-compositor.md
+  - 이념:
+    - 02 Philosophy: 02-philosophy.md
+    - 03 StyleGuide Rules: 03-styleguide-rules.md
+    - 04 Document Rules: 04-document-rules.md
+  - 명명 규칙:
+    - 05 Naming Rules: 05-naming-rules.md
+    - 08 Extension Rules: 08-extension-rules.md
+    - 09 Asset Naming: 09-asset-naming.md
+    - 10 Texture Suffix: 10-texture-suffix.md
+  - 디렉토리 규칙:
+    - 공통: directoryrules-common.md
+    - DCC 소스:
+      - DCC 공통: directoryrules-dcc-common.md
+      - Background: directoryrules-dcc-background.md
+      - Prop: directoryrules-dcc-prop.md
+      - Character: directoryrules-dcc-character.md
+      - Animation: directoryrules-dcc-animation.md
+    - 언리얼 엔진:
+      - UE 공통: directoryrules-ue-common.md
+      - Background: directoryrules-ue-background.md
+      - Prop: directoryrules-ue-prop.md
+      - Character: directoryrules-ue-character.md
+      - Cinematic: directoryrules-ue-cinematic.md
+      - VFX: directoryrules-ue-vfx.md
+    - WeaverCinematic:
+      - NonLinear: directoryrules-cinematic-nonlinear.md
+  - 파일 규칙:
+    - 공통: filerules-common.md
+    - DCC 소스:
+      - Background: filerules-dcc-background.md
+      - Prop: filerules-dcc-prop.md
+      - Character: filerules-dcc-character.md
+      - Animation: filerules-dcc-animation.md
+    - 언리얼 엔진:
+      - Background: filerules-ue-background.md
+      - Prop: filerules-ue-prop.md
+      - Character: filerules-ue-character.md
+      - Cinematic: filerules-ue-cinematic.md
+      - VFX: filerules-ue-vfx.md
+  - 에셋 관리:
+    - 11 Unreal Common: 11-unreal-common.md
+    - 12 Server Management: 12-server-management.md
+    - 13 Asset Library Management: 13-asset-library-management.md
+    - 14 Media Rules: 14-media-rules.md
+  - 프로덕션:
+    - 15 Cinematic: 15-cinematic.md
+    - 16 Sequencer Color: 16-sequencer-color.md
+    - 17 Render Guide: 17-render-guide.md
+  - 시네마틱 파이프라인:
+    - 30 개요·도식: 30-cinematic-pipeline.md
+    - 31 레이아웃: 31-layout-pipeline.md
+    - 32 애니메이션: 32-animation-pipeline.md
+    - 33 카메라: 33-camera-pipeline.md
+    - 34 VFX: 34-vfx-pipeline.md
+    - 35 라이팅: 35-lighting-pipeline.md
+    - 36 렌더·합성: 36-render-composite-pipeline.md
+    - 37 사운드·컬러: 37-sound-color-pipeline.md
+  - 협업 & 참조:
+    - 18 Outsourcing Guide: 18-outsourcing-guide.md
+    - 19 Glossary: 19-glossary.md
+    - CONTRIBUTING: contributing.md
+    - CHANGELOG: changelog.md
+  - 의사결정:
+    - 50 Decision Philosophy: 50-decision-philosophy.md
+    - 51 Decision Pipeline: 51-decision-pipeline.md
+
+extra:
+  generator: false

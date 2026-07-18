@@ -1,0 +1,377 @@
+---
+tags: [style-guide, directory]
+aliases: ["디렉토리 규칙"]
+roles: [all]
+---
+
+# 📁 디렉토리 공통 규칙
+
+> [[00 Index|← 목차로 돌아가기]]
+
+> [!quote] 이 문서의 대상과 내용
+> **대상:** 모든 작업자
+> **내용:** 디렉토리 명명의 공통 규칙, 서버 구조 개요, 서버-언리얼 엔진 호환성
+> **목표:** 경로를 보는 것만으로 에셋의 위치와 맥락을 파악할 수 있게 한다
+
+---
+
+> [!info] 관련 문서
+> - [[05 Naming Rules]] — 기본 명명법 (PascalCase, 금지사항)
+> - [[StyleGuide/FileRules/01 Common Rules]] — 파일명 규칙
+> - [[12 Server Management]] — 서버 역할 및 에셋 흐름 상세
+
+> [!info] 에셋 카테고리별 디렉토리 구조
+> | DCC | 언리얼 엔진 |
+> |-----|------------|
+> | [[DirectoryRules/DCCSource/02 Background\|배경]] | [[DirectoryRules/UnrealEngine/02 Background\|배경]] |
+> | [[DirectoryRules/DCCSource/03 Prop\|프랍]] | [[DirectoryRules/UnrealEngine/03 Prop\|프랍]] |
+> | [[DirectoryRules/DCCSource/04 Character\|캐릭터]] | [[DirectoryRules/UnrealEngine/04 Character\|캐릭터]] |
+> | [[DirectoryRules/DCCSource/05 Animation\|애니메이션]] | [[DirectoryRules/UnrealEngine/05 Cinematic\|시네마틱]] |
+> | | [[DirectoryRules/UnrealEngine/06 VFX\|VFX]] |
+
+---
+
+> [!note] 기본 명명법
+> 디렉토리 이름은 [[05 Naming Rules]]의 기본 명명법(PascalCase, 허용 문자, 금지사항)을 따릅니다.
+
+---
+
+## 1. 서버 구조 개요
+
+### 1.1 합집합/부분집합 모델
+
+> [!quote] 핵심 원칙
+> ==총괄서버는 합집합==입니다. 프로젝트의 모든 디렉토리를 포함하며, 다른 서버는 총괄서버의 ==부분집합==입니다.
+
+| 서버 | 역할 | 포함 범위 |
+|------|------|----------|
+| 총괄서버 (General) | 모든 디렉토리의 합집합 | Planning, Scenario, Storyboard, Animatic, Artwork, Asset, Animation, CompSource, MediaSource, Render, EditSource |
+| 작업자서버 (Worker) | DCC 작업자의 로컬 머신과 동일 구조 (SVN 워킹 카피) | Asset, ConceptArt, Animation, Render, CompSource |
+| 라이브러리서버 (Library) | 언리얼 엔진 프로젝트 2종 + 소스 디렉토리 | BackgroundVFX, CharacterProp |
+| 벨리데이션서버 (VDS) | 사내 모든 프로젝트를 관장하는 검증 서버 | ProjectName 단위로 분리 |
+
+### 1.2 총괄서버 전체 트리
+
+```
+Weaver/
+├── Planning/
+├── Scenario/
+├── Storyboard/
+├── Animatic/
+├── Artwork/
+│   ├── Reference/
+│   └── ConceptArt/
+├── Asset/
+├── Animation/
+│   └── EP07/S08/C0010/
+│       ├── Publish/v003/
+│       └── Revision/v001/
+├── CompSource/
+├── MediaSource/
+├── Render/
+└── EditSource/
+```
+
+> [!note] 아트웍 하위 구조
+> `Artwork/` 아래 `ArtReference/`가 아닌 ==`Reference/`==를 사용합니다. [[#8. 하위 디렉토리는 ==상위 디렉토리의 이름을 재사용하지 않습니다==|상위 이름 재사용 금지 규칙]]에 따릅니다.
+
+### 1.3 서버 간 구조 동일성
+
+> [!quote] 핵심 원칙
+> 총괄서버, 작업자서버, 라이브러리서버, 벨리데이션서버는 ==거의 동일한 Depth와 디렉토리 이름==을 유지합니다. 서버 간 에셋 이동 시 혼선을 방지하고, 파이프라인 자동화 스크립트의 경로 파싱을 일관되게 합니다.
+
+### 1.4 라이브러리서버 프로젝트 2분할
+
+라이브러리서버는 ==두 개의 언리얼 프로젝트==로 구성됩니다.
+
+| 프로젝트 | 포함 에셋 | 이유 |
+|---------|----------|------|
+| ==BackgroundVFX== | Background + 환경 VFX (불, 비, 안개 등) | 환경 요소끼리 묶어 참조 관계 유지 |
+| ==CharacterProp== | Character + Prop + 캐릭터/프랍 VFX | 오브젝트 단위 에셋 + 관련 VFX 묶음 |
+
+각 프로젝트는 자체 `Core/`를 보유합니다 — 마스터 머티리얼, 블루프린트 부모 클래스, DataTable의 성격이 두 프로젝트 간에 다르기 때문입니다.
+
+### 1.5 벨리데이션서버 구조
+
+VDS는 하나의 프로젝트가 아닌 ==사내 모든 프로젝트를 관장==하므로, 최상위에 프로젝트 단위 디렉토리가 위치합니다.
+
+```
+VDS/
+├── Weaver/
+│   ├── Asset/
+│   │   ├── Character/
+│   │   ├── Prop/
+│   │   └── Background/
+│   ├── Animation/
+│   │   └── EP07/S08/C0010/
+│   │       ├── Publish/v003/
+│   │       └── Revision/v001/
+│   └── Outsourcing/
+│       └── StudioA/
+│           ├── Character/
+│           │   └── Daehyeon/Basic/
+│           └── Prop/
+│               └── Pizza/
+└── Fennel/
+    └── ...
+```
+
+> [!note] Outsourcing 구조 원칙
+> `Outsourcing/` 하위는 ==외주사명 → 에셋 카테고리 → 에셋명== 순으로 구성합니다.
+> - **외주사명 우선**: 납품 단위가 외주사 단위이므로 외주사명이 최상위에 위치합니다.
+> - **임시 보관 성격**: 검증 통과 후 `Asset/`으로 이동하며, 이동 후에는 외주사 구분이 사라집니다.
+> - **프로젝트명 생략**: VDS 최상위에 이미 ProjectName이 있으므로 중복하지 않습니다.
+
+---
+
+## 2. 서버-언리얼 엔진 디렉토리 호환성
+
+서버(DCC)와 언리얼 엔진 프로젝트는 ==에셋 카테고리 이하의 Depth가 동일==합니다. 에셋 이동 시 경로 변환이 단순해지고, 파이프라인 스크립트가 동일한 파싱 로직을 사용할 수 있습니다.
+
+```
+서버 (DCC)                               언리얼 엔진 (Content)
+─────────────────────                    ─────────────────────
+Weaver/                                  Content/Weaver/
+└── Asset/                               └── Asset/
+    └── Character/        ── 동일 ──          └── Character/
+        └── Daehyeon/     ── 동일 ──              └── Daehyeon/
+            └── Basic/    ── 동일 ──                  └── Basic/
+                ├── Modeling/                             ├── Rig/
+                ├── Rigging/      DCC Discipline          ├── Animation/    UE 에셋 타입
+                └── Surfacing/                            ├── Material/
+                                                          └── Texture/
+```
+
+> [!note] Depth 동일 구간
+> `Asset/ > AssetCategory/ > AssetName/ > AssetVariation/`까지는 서버와 언리얼 엔진이 ==완전히 동일==합니다. Variation 이하에서 DCC는 ==Discipline== 단위(`Modeling/`, `Rigging/`, `Surfacing/`), 언리얼은 ==에셋 타입== 단위(`Rig/`, `Material/`, `Texture/`)로 분기합니다.
+
+> [!note] 동일성을 유지하는 이유
+> 1. **에셋 이동 자동화** — DCC에서 퍼블리시된 파일을 언리얼 프로젝트로 옮길 때, 경로의 상위 4단계(`Asset/Category/Name/Variation/`)가 동일하므로 스크립트가 목적지를 자동으로 결정할 수 있습니다.
+> 2. **경로 파싱 일관성** — `split('/')` 후 동일한 인덱스에서 같은 정보(카테고리, 에셋명, Variation)를 추출할 수 있습니다.
+> 3. **서버 간 이동** — 작업자서버 → 총괄서버 → VDS 이동 시에도 같은 원리가 적용됩니다.
+
+---
+
+## 3. 디렉토리 카테고리 우선순위
+
+> [!note] 디렉토리 카테고리 우선순위
+> `ProjectName > Asset > AssetType > AssetName > AssetVariation > Discipline > Publish|Revision`
+>
+> - `Discipline`: 작업 행위 단위 — `Modeling/`, `Rigging/`, `Surfacing/`, `Layout/`
+> - `Publish/` → `v003/` (승인본, 불변·가산). `Revision/` → `v001/` (리뷰 제출, 전체 이력 보존)
+> - `Publish/`와 `Revision/`은 같은 번호 공간: `Revision/v003/` 승인 → `Publish/v003/` 생성 (소문자 3자리, +1 증가)
+> - 상세 체계는 [[StyleGuide/DirectoryRules/DCCSource/01 Common Rules|DCCSource — Common Rules]] 섹션 3 참조
+
+> [!success]- 적합
+> - 일반: `Weaver\Asset\Background\Home\Basic\StaticMesh\...`
+> - 언리얼: `game\Weaver\Asset\Background\...`
+
+> [!danger]- 부적합
+> - `game\Asset\Weaver\Background\...` (Asset이 ProjectName보다 앞)
+> - `game\Weaver\Background\...` (Asset 레벨 누락)
+
+---
+
+## 4. =="Directory"== 용어 사용
+
+| 용어 | 정의 |
+|------|------|
+| **Directory** | OS의 File System에서 File을 구성하고 관리하는 ==논리적 단위== |
+| **Folder** | Directory를 시각적으로 표현하는 GUI 요소 |
+
+> [!note] 코드 작성 시 반드시 **"Directory"**만 사용합니다.
+
+> [!danger]- 부적합 예시
+> - `directory_folder_path file`
+> - `file_directory_folder_path`
+
+> 스타일 가이드 문서를 포함한 모든 곳에서 ==**"Directory"**만== 사용합니다.
+
+---
+
+## 5. ==기능적 분류== 원칙
+
+[[05 Naming Rules#단수형 이름 사용]]의 공통 원칙을 따릅니다. 근거, 업계 레퍼런스, 예외 조건은 해당 문서를 참조하세요.
+
+> [!note] 핵심
+> 디렉토리 이름은 기능적 분류를 명확히 전달해야 합니다. ==가독성이 문법적 일관성보다 우선==합니다.
+> - 카테고리 명사: `Material/`, `Texture/`, `Animation/`
+> - 작업 행위 (동명사): `Modeling/`, `Rigging/`, `Surfacing/` — Discipline 디렉토리에 사용
+
+> [!danger]- 부적합 예시
+> `📁Assets`, `📁Maps`, `📁StaticMeshs`, `📁Materials`, `📁Textures`
+
+---
+
+## 6. 가능한 축약하지 않고 ==Fullname== 사용
+
+**사용하는 이유:**
+1. 구체적인 디렉토리 이름이 더 가독성이 좋습니다.
+2. Fullname을 사용하여 디렉토리 이름에서 ==모호성을 차단==합니다.
+3. 로그 확인 시 해당 경로가 어떤 데이터를 담고 있는지 직관적으로 파악할 수 있습니다.
+
+> [!tip]- 예외
+> - 이름 자체가 축약어이지만 풀네임이 더 난해한 경우: `HDRI`
+> - 축약어 자체가 고유명사인 경우: `IES`
+> - 시네마틱 구분자: `EP01`, `S01`, `C0010`
+> - 버전/리비전/테이크 카운터: `v003`, `v001`, `t101` (소문자 — 콘텐츠 PascalCase와 시각적 구분)
+
+---
+
+## 7. 최상위 디렉토리는 ==ProjectName== 사용
+
+프로젝트에 따른 작업 구역을 명확하게 나누어 작업 충돌을 방지합니다.
+
+---
+
+## 8. 하위 디렉토리는 ==상위 디렉토리의 이름을 재사용하지 않습니다==
+
+> [!success]- 적합
+> `📁Asset/Character/Daehyeon/Basic/Face`
+
+> [!danger]- 부적합
+> - `📁Asset/Character/Daehyeon/DaehyeonBasic/BasicFace` (중복 사용)
+
+**재사용하지 않는 이유:**
+1. **정보의 중복**: 디렉토리의 경로는 상위 디렉토리의 맥락을 이미 내포하고 있습니다.
+2. **경로 문자열 처리 간소화**: 중복이 없으면 경로 문자열을 더 빠르고 정확하게 조작할 수 있습니다.
+3. **명확한 역할 부여**: 각 디렉토리는 상위보다 더 구체적인 하위 카테고리를 담당해야 합니다.
+
+---
+
+## 9. ==Project Code==를 사용하지 않습니다
+
+> [!note] 역할 분리 원칙
+> 디렉토리는 **가독성과 구조**를 담당하고, 파일명은 **고유한 식별**을 담당합니다.
+
+> [!danger]- 부적합
+> - `📁WEVR`, `📁FNLP`
+
+---
+
+## 10. 숫자 접두사 사용 금지
+
+> [!danger] 숫자 접두사 사용 금지
+> - 서수로 워크플로우의 순서나 선행성을 나타내면, 중간에 워크플로우가 추가될 때 뒤의 모든 번호를 수정해야 하는 막대한 이터레이션이 발생합니다.
+> - 컷마다, 경우에 따라 워크플로우의 선행성이 달라지기도 하므로, 숫자로 명확하게 워크플로우 순서를 나누는 데 한계가 있습니다.
+> - 일부 스크립트 언어에서 숫자로 시작하는 변수를 사용할 때 구문오류가 발생할 수 있습니다.
+
+> [!danger]- 부적합 예시
+> - `📁01_Artwork` → `📁02_Storyboard` → `📁03_Asset` (중간에 단계 추가 시 03 이후 전부 변경)
+> - `📁01_Modeling` → `📁02_Rigging` → `📁03_Surfacing` (프랍은 리깅 없이 서피싱이 먼저일 수 있음)
+
+---
+
+## 11. =="Final"== 등 의사결정어 디렉토리명 사용 금지
+
+> [!danger] 의사결정어 금지
+> `Final`, `Done`, `Approved` 등 ==의사결정 상태를 나타내는 단어==는 디렉토리명으로 사용하지 않습니다.
+> - 디렉토리는 ==카테고리와 구조==를 담당합니다. 의사결정 상태는 디렉토리가 아닌 파이프라인 시스템이 관리해야 합니다 ([[#9. ==Project Code==를 사용하지 않습니다|역할 분리 원칙]] 참조).
+> - 작업 과정에서 "최종"은 반복적으로 변경되므로, 디렉토리명에 사용하면 구조가 불안정해집니다.
+
+> [!tip] 예외: `Final/` 디렉토리
+> 렌더 드라이브의 `Final/` 디렉토리는 **파이프라인 내 컨펌이 완료된 파일**을 보관하는 ==유일한 예외==입니다. 이 `Final/`은 작업 과정의 명명이 아니라, 파이프라인 상태를 나타내는 시스템 디렉토리입니다. ([[17 Render Guide]] 참조)
+
+---
+
+## 12. `_` 접두사 임의 디렉토리
+
+> [!info] 허용하지만 ==Archive·형상관리 시 일괄 삭제==
+> - `_`(언더바) 접두어 사용은 IT, 개발, 3D/VFX 파이프라인 전반에서 매우 일반적인 관례입니다.
+> - 언더바 디렉토리는 작업자가 관리하되, 형상관리에서 제외됩니다.
+> - Archive는 보존 가치가 있는 최종 결과물을 저장하는 과정이므로, `_` 접두사 디렉토리는 임의 성격을 가지며 최종 작업물이 아닙니다.
+
+---
+
+## 13. `__` (언더바 두 개 이상) 사용 금지
+
+> [!danger] `__` 사용 금지
+> 많은 소프트웨어와 라이브러리가 `__`를 사용하여 내부적인 환경 설정이나 메타데이터를 관리합니다(`__pycache__`, `__init__.py` 등). `__`로 시작하는 디렉토리는 소프트웨어 기능에 필수적인 구조적 요소일 가능성이 높으며, Archive 및 형상관리 과정에서 무조건 반영됩니다.
+
+---
+
+## 14. ==AssetVariation== 규칙
+
+### 14.1 Basic이란
+
+==`Basic`==은 에셋의 ==기본 형태==를 나타내는 기본 Variation입니다. 모든 에셋은 반드시 하나의 `Basic/` Variation을 가집니다.
+
+| 개념 | 설명 |
+|------|------|
+| **정의** | 에셋의 원형(Original). 추가 Variation이 없더라도 항상 존재 |
+| **위치** | `AssetName/Basic/` — 항상 첫 번째 Variation 디렉토리 |
+| **역할** | 다른 Variation의 ==기준점==. Christmas, Damaged 등은 Basic을 기반으로 조형이 변경된 파생 |
+
+> [!example]- 예시
+> ```
+> Asset/Background/Home/
+> ├── Basic/           ← 기본 형태 (항상 존재)
+> ├── Christmas/       ← 크리스마스 장식이 추가된 조형 변경
+> └── Damaged/         ← 파괴된 상태의 조형 변경
+>
+> Asset/Character/Daehyeon/
+> ├── Basic/           ← 기본 의상
+> └── Suit/            ← 정장 의상 (메시 자체가 다름)
+> ```
+
+### 14.2 Variation 디렉토리 생성 기준
+
+> [!note] Variation 디렉토리 생성 기준
+> ==조형이나 배경 레이아웃 자체가 변경==되었을 때만 Variation 디렉토리를 생성합니다.
+
+| 변경 유형 | 처리 방식 | 예시 |
+|-----------|-----------|------|
+| 조형/레이아웃 변경 | Variation ==디렉토리== 생성 | `Home/Basic/`, `Home/Christmas/` |
+| 텍스처/머티리얼만 변경 | ==에셋명==에 Variation 포함 | `Apple_Basic_Red`, `Apple_Basic_Green` |
+
+### 14.3 텍스처/머티리얼 변경은 에셋명으로 구분하는 이유
+
+텍스처나 머티리얼만 다른 에셋을 별도 Variation 디렉토리로 분리하지 않는 이유:
+
+1. **메시 중복 방지** — 동일한 StaticMesh/SkeletalMesh를 여러 디렉토리에 복제하면 용량이 낭비되고, 메시 수정 시 모든 Variation을 개별 업데이트해야 합니다.
+2. **런타임 전환** — 언리얼 엔진에서는 ==DataTable==과 ==DataAsset==을 활용하여 같은 메시에 다른 머티리얼을 런타임으로 전환할 수 있습니다. 디렉토리를 분리하면 이 전환 메커니즘을 사용할 수 없습니다.
+3. **파이프라인 단순화** — 디렉토리 분리 없이 에셋명(`Apple_Basic_Red`, `Apple_Basic_Green`)으로 구분하면, 머티리얼과 텍스처만 교체 가능한 DataTable 레코드로 자연스럽게 관리됩니다.
+
+> [!example]- 예시: 사과 에셋
+> ```
+> Asset/Prop/Apple/
+> └── Basic/
+>     ├── StaticMesh/    ← SM_WEVR_PRP_Apple_Basic.fbx (메시는 하나)
+>     ├── Material/      ← MI_WEVR_PRP_Apple_Basic_Red, MI_..._Green (에셋명으로 구분)
+>     ├── Texture/       ← 색상별 텍스처
+>     └── Rig/
+> ```
+> 색상 Variation은 디렉토리를 만들지 않고, 에셋 이름에서 구분합니다.
+> DataTable에 `Red`, `Green` 레코드를 등록하면 런타임에서 머티리얼을 전환할 수 있습니다.
+
+### 14.4 Variation 의사결정 흐름
+
+```
+메시(StaticMesh/SkeletalMesh)가 변경되는가?
+├── 예 ─────────────────────────── ▶ Variation 디렉토리 생성
+│                                     (Basic/, Christmas/, Damaged/, ...)
+└── 아니오
+    └── 배경 레이아웃(배치)이 변경되는가?
+        ├── 예 ─────────────────── ▶ Variation 디렉토리 생성
+        │                             (Basic/, NightVersion/, ...)
+        └── 아니오
+            └── 텍스처/머티리얼만 변경 ▶ 디렉토리 생성 안 함
+                                        에셋명으로 구분 + DataTable 런타임 전환
+```
+
+> [!note] 판단 기준 요약
+> - ==지오메트리(메시)가 달라지면== → 새 Variation 디렉토리
+> - ==배경의 오브젝트 배치가 달라지면== → 새 Variation 디렉토리
+> - ==표면(텍스처·머티리얼)만 달라지면== → 에셋명으로 구분, 디렉토리 불변
+>
+> 카테고리별 구체적 사례는 각 카테고리 문서를 참조하세요:
+> - [[DCCSource/Background#4. Variation 케이스|배경 Variation 케이스]]
+> - [[DCCSource/Prop#4. Variation 케이스|프랍 Variation 케이스]]
+> - [[DCCSource/Character#4. Variation 케이스|캐릭터 Variation 케이스]]
+
+---
+
+## 15. Utility 디렉토리
+
+> [!note] Utility 디렉토리
+> `Utility/`는 선택적 디렉토리입니다. Discipline 레벨뿐 아니라 `Material/` 내부에서도 사용할 수 있습니다. 머티리얼 파라미터 컬렉션 등 고급 에셋의 위치가 모호해질 때 사용합니다. `Misc`보다 ==`Utility`==가 더 정확한 표현입니다.

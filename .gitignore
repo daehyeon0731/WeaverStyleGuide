@@ -1,0 +1,42 @@
+# ── Python ──
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# ── GitHub 공개 경계 (WeaverStyleGuide) ──
+# 내부 작업·AI 협업 문서
+/.claude/
+/CLAUDE.md
+/ClaudeDocs/
+/CHANGELOG.md
+/StyleGuide/_Discussion.md
+
+# 타 스튜디오 IP·분석 입력물
+/_Input/
+
+# 개발 중 코드 (별도 레포 예정: AssetWeaver / CineWeaver)
+/Development/
+
+# 미분류 잔재 (공개 여부 검토 전)
+/DCCSource/
+
+# 구 MIT 라이선스 세트 — Apache-2.0 채택으로 정리 전 보류 (T58)
+/Licenses/
+
+# 로컬 환경
+/.obsidian/
+.svn/
+
+# 사이트 빌드 산출물·내부 배포
+/site/docs/
+/site/build/
+/site/deploy.py
+# 구 프로젝트명 라벨 포함 — 재출력 전까지 제외
+/drawio/Pipeline-DataPipeline.drawio.png

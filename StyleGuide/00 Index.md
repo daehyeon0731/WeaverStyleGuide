@@ -43,6 +43,7 @@ aliases: ["목차", "인덱스"]
 | [[StyleGuide/DirectoryRules/DCCSource/03 Prop\|DCCSource — Prop]] | DCC 프랍 구조, Variation 케이스 |
 | [[StyleGuide/DirectoryRules/DCCSource/04 Character\|DCCSource — Character]] | DCC 캐릭터 구조, Variation 케이스 |
 | [[StyleGuide/DirectoryRules/DCCSource/05 Animation\|DCCSource — Animation]] | DCC 애니메이션 구조 |
+| [[StyleGuide/DirectoryRules/DCCSource/06 MotionCapture\|DCCSource — MotionCapture]] | DCC 모션캡쳐 구조 |
 
 ### 디렉토리 규칙 — Unreal Engine
 
@@ -59,7 +60,8 @@ aliases: ["목차", "인덱스"]
 
 | 문서 | 설명 |
 |------|------|
-| [[StyleGuide/DirectoryRules/WeaverCinematic/01 Campaign\|WeaverCinematic — Campaign]] | 캠페인 콘텐츠 구조 — 코드네임·축약 코드, 카테고리 디렉토리 13종, 콘텐츠 번호(CT##), DCC/UE 공통 |
+| [[StyleGuide/DirectoryRules/WeaverCinematic/01 Campaign\|WeaverCinematic — Campaign]] | 캠페인 콘텐츠 구조 — 코드네임·축약 코드, 카테고리 디렉토리 16종, 콘텐츠 번호(CT##), DCC/UE 공통 |
+| [[StyleGuide/DirectoryRules/WeaverCinematic/02 Content Category\|WeaverCinematic — Content Category]] | 콘텐츠 카테고리 16종 정의·경계 해설 — 약자 설계 원칙, 추가 절차, 무음 카테고리·출력 규격 |
 
 ### 파일 규칙 — DCC
 
@@ -69,6 +71,7 @@ aliases: ["목차", "인덱스"]
 | [[StyleGuide/FileRules/DCCSource/02 Prop\|DCCSource — Prop]] | DCC 프랍 파일 명명 |
 | [[StyleGuide/FileRules/DCCSource/03 Character\|DCCSource — Character]] | DCC 캐릭터 파일 명명 |
 | [[StyleGuide/FileRules/DCCSource/04 Animation\|DCCSource — Animation]] | DCC 애니메이션 파일 명명 |
+| [[StyleGuide/FileRules/DCCSource/05 MotionCapture\|DCCSource — MotionCapture]] | DCC 모션캡쳐 파일 명명 |
 
 ### 파일 규칙 — Unreal Engine
 
@@ -102,17 +105,20 @@ aliases: ["목차", "인덱스"]
 
 | 문서 | 설명 |
 |------|------|
-| [[15 Cinematic]] | 시네마틱 프로젝트 구조, 시퀀서, 레벨 |
-| [[16 Sequencer Color]] | 시퀀서 트랙 컬러 규칙 |
-| [[17 Render Guide]] | 렌더 드라이브 — 폴더 구조, 테이크, 후반 작업 |
-| [[30 Cinematic Pipeline]] | 시네마틱 파이프라인 개요·도식 — 소스→빌드→시퀀서 계층 |
-| [[31 Layout Pipeline]] | 레이아웃 파이프라인 — 씬 준비 (이주, 레벨 구성, 블로킹) |
-| [[32 Animation Pipeline]] | 애니메이션 파이프라인 — 취득 방식, 데이터 플로우, Export |
-| [[33 Camera Pipeline]] | 카메라 파이프라인 — DCC 규칙, UE 임포트(키 이식), MOV 오버레이 |
-| [[34 VFX Pipeline]] | VFX 파이프라인 — 구조 골격 (SSEQ·트랙 구성 추후) |
-| [[35 Lighting Pipeline]] | 라이팅 파이프라인 — 혼합 배치 확정 (서브레벨 베이스 + SSEQ Spawnable/Possessable) |
-| [[36 Render Composite Pipeline]] | 렌더·합성 파이프라인 — 데이터 흐름 골격 (정본: 17) |
-| [[37 Sound Color Pipeline]] | 사운드·컬러 파이프라인 — 타이밍 마스터 원칙 + 후반 골격 |
+| [[Cinematic Structure]] | 시네마틱 프로젝트 구조, 시퀀서, 레벨 |
+| [[Sequencer Naming and Color]] | 시퀀서 트랙 컬러 규칙 |
+| [[17 Render Guide]] | 렌더링 드라이브 — 디시플린별 폴더 구조, 버전, 후반 작업 |
+| [[Pipeline Overview]] | 시네마틱 파이프라인 개요·도식 — 소스→빌드→시퀀서 계층 |
+| [[Layout Pipeline]] | 레이아웃 파이프라인 — 씬 준비 (이주, 레벨 구성, 블로킹) |
+| [[Animation Pipeline]] | 애니메이션 파이프라인 — 취득 방식, 데이터 플로우, Export |
+| [[Camera Pipeline]] | 카메라 파이프라인 — DCC 규칙, UE 임포트(키 이식), MOV 오버레이 |
+| [[VFX Pipeline]] | VFX 파이프라인 — 구조 골격 (SSEQ·트랙 구성 추후) |
+| [[Lighting Pipeline]] | 라이팅 파이프라인 — 혼합 배치 확정 (서브레벨 베이스 + SSEQ Spawnable/Possessable) |
+| [[Render Composite and Post]] | 렌더·합성 파이프라인 — 데이터 흐름 골격 (정본: 17) |
+| [[Sound Data]] | 사운드·컬러 파이프라인 — 타이밍 마스터 원칙 + 후반 골격 |
+| [[Motion Capture Pipeline]] | 모션캡쳐 파이프라인 — 레코딩 데이터 배치·재촬영 관리·타임코드·시네마틱 전환 |
+| [[Production SOP]] | 시네마틱 제작 SOP — 스텝별 데이터 이동 |
+| [[Decision SOP]] | 시네마틱 의사결정 SOP — 컷 × 공정 제출·리뷰·상태 전이 |
 
 ## 직무별 퀵스타트
 
@@ -130,7 +136,10 @@ aliases: ["목차", "인덱스"]
 | 문서 | 설명 |
 |------|------|
 | [[50 Decision Philosophy]] | 위버 의사결정 이념 |
-| [[51 Decision Pipeline]] | 의사결정 파이프라인 — 단계별 컨펌 권한, 상태 전이 이벤트 |
+| [[51 Decision Pipeline]] | 퀄리티 의사결정 — 자리·리뷰 체인·상태 모델·반려·배정·조직 |
+| [[52 Schedule Decision]] | 일정 의사결정 — 날짜 구조·쿠션·초과 확인·상신·공정 초과 작업물 |
+| [[53 Production Phases]] | 제작 단계 — Phase 0~3 산출물·참여·전환 조건 |
+| [[Decision SOP]] | 시네마틱 의사결정 SOP — 51의 시네마틱 인스턴스 |
 
 ## 플러그인 개발
 

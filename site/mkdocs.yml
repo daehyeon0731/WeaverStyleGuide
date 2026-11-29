@@ -111,19 +111,29 @@ nav:
     - 12 Server Management: 12-server-management.md
     - 13 Asset Library Management: 13-asset-library-management.md
     - 14 Media Rules: 14-media-rules.md
-  - 프로덕션:
-    - 15 Cinematic: 15-cinematic.md
-    - 16 Sequencer Color: 16-sequencer-color.md
-    - 17 Render Guide: 17-render-guide.md
-  - 시네마틱 파이프라인:
-    - 30 개요·도식: 30-cinematic-pipeline.md
-    - 31 레이아웃: 31-layout-pipeline.md
-    - 32 애니메이션: 32-animation-pipeline.md
-    - 33 카메라: 33-camera-pipeline.md
-    - 34 VFX: 34-vfx-pipeline.md
-    - 35 라이팅: 35-lighting-pipeline.md
-    - 36 렌더·합성: 36-render-composite-pipeline.md
-    - 37 사운드·컬러: 37-sound-color-pipeline.md
+  - 시네마틱:
+    - 시네마틱: cinematic.md
+    - Basic:
+      - Section01 시네마틱 구조: cinematic-structure.md
+      - Section02 파이프라인 개요: cinematic-pipeline-overview.md
+      - Section03 제작 SOP: cinematic-production-sop.md
+      - Section04 프레임 타이밍: cinematic-frame-timing.md
+      - Section05 사운드 데이터: cinematic-sound-data.md
+      - Section06 컷 확정 절차: cinematic-cut-lock.md
+      - Section07 시퀀서 명명·컬러: cinematic-sequencer.md
+      - Section08 레벨 구성: cinematic-level-composition.md
+      - Section09 레이아웃: cinematic-layout.md
+      - Section10 모션캡쳐: cinematic-motion-capture.md
+      - Section11 애니메이션: cinematic-animation.md
+      - Section12 카메라: cinematic-camera.md
+      - Section13 라이팅: cinematic-lighting.md
+      - Section14 VFX: cinematic-vfx.md
+      - Section15 렌더·합성·후처리: cinematic-render-composite.md
+      - Section16 레거시 이관: cinematic-legacy.md
+      - Section17 의사결정 SOP: cinematic-decision-sop.md
+    - Campaign 시네마틱: cinematic-campaign.md
+    - Episode 시네마틱: cinematic-episode.md
+    - 렌더 가이드: 17-render-guide.md
   - 협업 & 참조:
     - 18 Outsourcing Guide: 18-outsourcing-guide.md
     - 19 Glossary: 19-glossary.md
@@ -132,6 +142,8 @@ nav:
   - 의사결정:
     - 50 Decision Philosophy: 50-decision-philosophy.md
     - 51 Decision Pipeline: 51-decision-pipeline.md
+    - 52 Schedule Decision: 52-schedule-decision.md
+    - 53 Production Phases: 53-production-phases.md
 
 extra:
   generator: false

@@ -17,8 +17,8 @@ roles: [animator]
 
 > [!info] 관련 문서 (심층 학습)
 > - [[StyleGuide/FileRules/01 Common Rules]] — 시네마틱 파일명 형식 (EP·S·C 계층)
-> - [[15 Cinematic]] — 시네마틱 프로젝트 구조, 컷·씬 범위 규칙
-> - [[16 Sequencer Color]] — 시퀀서 ANIM 트랙 컬러
+> - [[Cinematic Structure]] — 시네마틱 프로젝트 구조, 컷·씬 범위 규칙
+> - [[Sequencer Naming and Color]] — 시퀀서 ANIM 트랙 컬러
 > - [[18 Outsourcing Guide]] — 전체 외주 가이드
 > - [[19 Glossary]] — MSEQ, CSEQ, SSEQ 정의
 
@@ -117,30 +117,30 @@ roles: [animator]
 ### 캐릭터 (Alembic / FBX)
 
 ```
-Prefix_EpisodeNumber_SceneNumber_CutNumber_ProjectCode_CHR_CharacterName_Variation.ext
+Prefix_ProjectCode_EpisodeNumber_SceneNumber_CutNumber_CHR_CharacterName_Variation.ext
 ```
 
 > [!example]- 예시
-> `AS_EP07_S03_C0010_WEVR_CHR_Dory_Basic.abc`
-> `AS_EP07_S03_C0010_WEVR_CHR_Dory_Basic.fbx`
+> `AS_WEVR_EP07_S03_C0010_CHR_Dory_Basic.abc`
+> `AS_WEVR_EP07_S03_C0010_CHR_Dory_Basic.fbx`
 
 ### 프랍 (Alembic / FBX)
 
 ```
-Prefix_EpisodeNumber_SceneNumber_CutNumber_ProjectCode_PRP_PropName_Variation.ext
+Prefix_ProjectCode_EpisodeNumber_SceneNumber_CutNumber_PRP_PropName_Variation.ext
 ```
 
 > [!example]- 예시
-> `AS_EP07_S03_C0010_WEVR_PRP_Branch_Basic.abc`
+> `AS_WEVR_EP07_S03_C0010_PRP_Branch_Basic.abc`
 
 ### 카메라 (FBX)
 
 ```
-Prefix_EpisodeNumber_SceneNumber_CutNumber_ProjectCode_CAM.fbx
+Prefix_ProjectCode_EpisodeNumber_SceneNumber_CutNumber_CAM.fbx
 ```
 
 > [!example]- 예시
-> `AS_EP07_S03_C0010_WEVR_CAM.fbx`
+> `AS_WEVR_EP07_S03_C0010_CAM.fbx`
 
 ---
 
@@ -158,7 +158,7 @@ Prefix_EpisodeNumber_SceneNumber_CutNumber_ProjectCode_CAM.fbx
 ## 전체 파이프라인에서의 위치
 
 ```
-에셋 제작 → 라이브러리 → 시네마틱 이주 → ██ 애니메이팅 ██ → VFX → 라이팅/렌더 → 합성
+에셋 제작 → 라이브러리 → 시네마틱 이주 → ██ 애니메이팅 ██ → VFX → 라이팅 → 합성
 ```
 
 애니메이팅은 에셋이 시네마틱 프로젝트에 이주된 후 시작됩니다. 리깅된 캐릭터·프랍을 수령하여 퍼포먼스를 만들고, 알렘빅/FBX를 후속 파이프라인(VFX, 라이팅)에 전달합니다.

@@ -51,7 +51,7 @@ Plugins/{PluginName}/
 
 ```python
 base = load(custom if custom.exists() else default)
-for code in base["Project"]["Codes"]:               # 예: ["WEVR", "MANU"]
+for code in base["Project"]["Codes"]:               # 예: ["WEVR", "IRIS"]
     pf = plugin_dir / f"Config/{ConfigName}_{code}.json"
     if pf.exists():
         base["Paths"]["Projects"][code] = load(pf)  # 오버레이가 인라인을 덮어씀
@@ -144,7 +144,7 @@ for code in base["Project"]["Codes"]:               # 예: ["WEVR", "MANU"]
 
     "SoundWave": "SW_",
 
-    "FileMediaSource": "MS_",
+    "FileMediaSource": "FMS_",
     "MediaPlayer":     "MP_",
     "MediaTexture":    "MT_",
     "MediaPlaylist":   "MPL_",
@@ -160,8 +160,8 @@ for code in base["Project"]["Codes"]:               # 예: ["WEVR", "MANU"]
     "LevelSequence_Cut":         "CSEQ_",
     "LevelSequence_Scene":       "SSEQ_",
     "MovieRenderGraph":          "RG_",
-    "MoviePipelineQueue":        "RQ_",
-    "MoviePipelinePrimaryConfig": "RP_",
+    "MoviePipelineQueue":        "MRQ_",
+    "MoviePipelinePrimaryConfig": "MRP_",
     "ConsoleVariableCollection": "CVC_",
 
     "EditorUtilityBlueprint": "EUBP_",
@@ -231,7 +231,7 @@ for code in base["Project"]["Codes"]:               # 예: ["WEVR", "MANU"]
 
 `Projects`의 키는 `Project.Codes`에 선언된 코드와 일치해야 합니다. 불일치 시 플러그인 시작 시 경고를 표시합니다. 각 프로젝트 엔트리는 ==오버레이 파일 `WeaverNaming_<CODE>.json`==에 두고, base의 `Paths.Projects`는 비웁니다(위 [[#로드 우선순위]] 머지 참조).
 
-각 프로젝트는 ==단일 `AssetRoot` 앵커== 위에서 모든 경로를 도출합니다. `AssetRoot`는 **카테고리 직전까지의 모든 경로**를 흡수하므로, 프로젝트마다 깊이가 달라도(예: MANU는 `Asset` 폴더 없이 `/Game/MANU` 직하) 동일 코드로 처리됩니다. 카테고리 이후 Variation 깊이는 `AssetVariationDepth`로 조정합니다. (구조: `{AssetRoot}/{Category}/{Variation×depth}/…`)
+각 프로젝트는 ==단일 `AssetRoot` 앵커== 위에서 모든 경로를 도출합니다. `AssetRoot`는 **카테고리 직전까지의 모든 경로**를 흡수하므로, 프로젝트마다 깊이가 달라도(예: IRIS는 `Asset` 폴더 없이 `/Game/IRIS` 직하) 동일 코드로 처리됩니다. 카테고리 이후 Variation 깊이는 `AssetVariationDepth`로 조정합니다. (구조: `{AssetRoot}/{Category}/{Variation×depth}/…`)
 
 `WeaverNaming_default.json` (공유 base — `Projects`는 빈 채):
 
@@ -257,12 +257,12 @@ for code in base["Project"]["Codes"]:               # 예: ["WEVR", "MANU"]
 }
 ```
 
-`WeaverNaming_MANU.json` (오버레이 — 프로젝트 전용 `TextureSuffix` 포함):
+`WeaverNaming_IRIS.json` (오버레이 — 프로젝트 전용 `TextureSuffix` 포함):
 
 ```json
 {
-  "ProjectName": "MANU",
-  "AssetRoot": "/Game/MANU",
+  "ProjectName": "IRIS",
+  "AssetRoot": "/Game/IRIS",
   "AssetVariationDepth": 2,
   "Categories": ["Character", "Prop", "Background", "VFX"],
   "CategoryCodes": { "Character": "CH", "Prop": "PRP", "Background": "BG", "VFX": "VFX" },
@@ -272,12 +272,12 @@ for code in base["Project"]["Codes"]:               # 예: ["WEVR", "MANU"]
     "Emissive":  { "Suffix": "_EMS", "ParameterName": "Emissive Texture" }
   },
   "MasterMaterialFolder": "Core/MaterialLibrary",
-  "MasterMaterialNamePattern": "MM_MANU_CORE_{Category}"
+  "MasterMaterialNamePattern": "MM_IRIS_CORE_{Category}"
 }
 ```
 
 > [!info] 프로젝트 전용 `TextureSuffix` (선택)
-> 프로젝트가 자체 텍스처 suffix 규약을 쓰면 엔트리에 `TextureSuffix`를 둡니다. 존재 시 전역 `Naming.TextureSuffix`를 **대체**(merge 아님)하며, 매칭·sRGB 교정·머티리얼 빌드가 이 맵을 씁니다. 예: **MANU는 전부 대문자 + 고유 약어**(`_DIF`/`_NOR`/`_ROG`/`_MET`/`_SPC`/`_AO`/`_HIG`/`_EMS`/`_OPC`/`_OPM`/`_MSK`/`_ORM`) — 해당 프로젝트 자체 SOP 정본. 전역 PascalCase(`_Dif`…)는 WEVR 등 미정의 프로젝트가 사용. `ParameterName`은 해당 프로젝트 마스터가 노출해야 할 계약입니다.
+> 프로젝트가 자체 텍스처 suffix 규약을 쓰면 엔트리에 `TextureSuffix`를 둡니다. 존재 시 전역 `Naming.TextureSuffix`를 **대체**(merge 아님)하며, 매칭·sRGB 교정·머티리얼 빌드가 이 맵을 씁니다. 예: **IRIS는 전부 대문자 + 고유 약어**(`_DIF`/`_NOR`/`_ROG`/`_MET`/`_SPC`/`_AO`/`_HIG`/`_EMS`/`_OPC`/`_OPM`/`_MSK`/`_ORM`) — 해당 프로젝트 자체 SOP 정본. 전역 PascalCase(`_Dif`…)는 WEVR 등 미정의 프로젝트가 사용. `ParameterName`은 해당 프로젝트 마스터가 노출해야 할 계약입니다.
 
 #### 마스터 머티리얼 도출
 
@@ -291,9 +291,9 @@ for code in base["Project"]["Codes"]:               # 예: ["WEVR", "MANU"]
 
 - ==`MasterMaterialFolder`가 `/`로 시작하면 절대(마운트 루트) 경로==로 보고 `AssetRoot`를 **무시**합니다. 그 외에는 `{AssetRoot}/{MasterMaterialFolder}/…`로 앵커합니다.
   - **WEVR**: 마스터를 플러그인 콘텐츠에 두므로 `MasterMaterialFolder = /AssetWeaver/Core/MaterialLibrary`(절대) → `/AssetWeaver/Core/MaterialLibrary/MM_WEVR_CORE_Character`. 에셋 본체(`AssetRoot = /Game/Weaver/Asset`)와 마스터 위치가 분리됩니다.
-  - **MANU**: `MasterMaterialFolder = Core/MaterialLibrary`(상대) → `/Game/MANU/Core/MaterialLibrary/MM_MANU_CORE_Prop`.
+  - **IRIS**: `MasterMaterialFolder = Core/MaterialLibrary`(상대) → `/Game/IRIS/Core/MaterialLibrary/MM_IRIS_CORE_Prop`.
 - 마스터 머티리얼은 ==각 마운트의 `Core/MaterialLibrary/` 이하==에 둡니다 ([[09 Asset Naming#Material]], [[13 Asset Library Management]]).
-- 이름은 `MM_{ProjectCode}_CORE_{Category}` 규약. 두 프로젝트 모두 `CORE` 고정 리터럴 + 풀 카테고리명. 예: `MM_WEVR_CORE_Character`, `MM_MANU_CORE_Prop`. CategoryCode(CHR/PRP 등)는 텍스처·에셋 파일명 전용.
+- 이름은 `MM_{ProjectCode}_CORE_{Category}` 규약. 두 프로젝트 모두 `CORE` 고정 리터럴 + 풀 카테고리명. 예: `MM_WEVR_CORE_Character`, `MM_IRIS_CORE_Prop`. CategoryCode(CHR/PRP 등)는 텍스처·에셋 파일명 전용.
 
 > [!info] DefaultMasterMaterial — 플러그인 폴백
 > 프로젝트 마스터 머티리얼을 못 찾으면, Material Builder는 ==경고 후 사용자 확인(예/아니오)==을 거쳐 `Paths.DefaultMasterMaterial`(플러그인 내장 마스터, 마운트 경로 `/AssetWeaver/…`)로 빌드합니다. 미설정이면 폴백 없이 중단합니다.

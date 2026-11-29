@@ -17,7 +17,7 @@ roles: [all]
 > [!info] 관련 문서
 > - [[12 Server Management]] — 서버 구성 및 에셋 흐름
 > - [[13 Asset Library Management]] — 에셋 라이브러리 관리 프로젝트
-> - [[15 Cinematic]] — 시네마틱 프로젝트 구조
+> - [[Cinematic Structure]] — 시네마틱 프로젝트 구조
 > - [[11 Unreal Common]] — 언리얼 공통 준수 사항
 > - [[19 Glossary]] — 용어 정의
 

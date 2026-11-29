@@ -18,8 +18,8 @@ roles: [vfx]
 > [!info] 관련 문서 (심층 학습)
 > - [[11 Unreal Common]] — VFX 소속 규칙 (BackgroundVFX vs CharacterProp)
 > - [[13 Asset Library Management]] — VFX 폴더 구조 (Niagara)
-> - [[15 Cinematic]] — 일회성 VFX 사용 범위 규칙 (씬 vs 컷)
-> - [[16 Sequencer Color]] — 시퀀서 VFX 트랙 컬러
+> - [[Cinematic Structure]] — 일회성 VFX 사용 범위 규칙 (씬 vs 컷)
+> - [[Sequencer Naming and Color]] — 시퀀서 VFX 트랙 컬러
 
 ---
 
@@ -145,7 +145,7 @@ VFX 에셋명은 ==PascalCase==를 사용합니다.
 ## 전체 파이프라인에서의 위치
 
 ```
-에셋 제작 → 라이브러리 → 시네마틱 이주 → 애니메이팅 → ██ VFX ██ → 라이팅/렌더 → 합성
+에셋 제작 → 라이브러리 → 시네마틱 이주 → 애니메이팅 → ██ VFX ██ → 라이팅 → 합성
 ```
 
 VFX는 ==라이브러리 VFX==(재사용 가능)와 ==일회성 VFX==(시네마틱 전용) 두 경로가 있습니다. 라이브러리 VFX는 에셋 제작 파이프라인과 동일한 흐름(제작 → LDS 검증 → 라이브러리 커밋 → 시네마틱 이주)을, 일회성 VFX는 시네마틱 프로젝트에서 직접 제작합니다.

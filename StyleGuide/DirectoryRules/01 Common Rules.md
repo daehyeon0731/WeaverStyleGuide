@@ -45,15 +45,18 @@ roles: [all]
 
 | 서버 | 역할 | 포함 범위 |
 |------|------|----------|
-| 총괄서버 (General) | 모든 디렉토리의 합집합 | Planning, Scenario, Storyboard, Animatic, Artwork, Asset, Animation, CompSource, MediaSource, Render, EditSource |
-| 작업자서버 (Worker) | DCC 작업자의 로컬 머신과 동일 구조 (SVN 워킹 카피) | Asset, ConceptArt, Animation, Render, CompSource |
+| 총괄서버 (General) | 모든 디렉토리의 합집합 | Planning, Scenario, Storyboard, Animatic, Artwork, Asset, Animation, MotionCapture, Sound, MediaSource, EditSource |
+| 작업자서버 (Worker) | DCC 작업자의 로컬 머신과 동일 구조 (SVN 워킹 카피) | Asset, ConceptArt, Animation |
 | 라이브러리서버 (Library) | 언리얼 엔진 프로젝트 2종 + 소스 디렉토리 | BackgroundVFX, CharacterProp |
 | 벨리데이션서버 (VDS) | 사내 모든 프로젝트를 관장하는 검증 서버 | ProjectName 단위로 분리 |
+
+> [!question] 확정 예정 — 작업자서버의 `MotionCapture/`·`Sound/` 포함 여부
+> 총괄서버는 합집합이므로 `MotionCapture/`·`Sound/`를 반드시 포함합니다. 그러나 ==작업자서버(부분집합)가 이 둘을 포함하는지==는 미확정입니다. 모캡 클린업 작업이 작업자서버에서 이루어진다면 `MotionCapture/`가 필요하고, 컷 WAV가 외부 납품물이라면 `Sound/`는 총괄서버 전용일 수 있습니다.
 
 ### 1.2 총괄서버 전체 트리
 
 ```
-Weaver/
+Weaver/                                          ← DCC 서버: 시네마틱 컷 소스는 WeaverCinematic/ 루트 아래 디시플린 축으로 분기
 ├── Planning/
 ├── Scenario/
 ├── Storyboard/
@@ -61,19 +64,53 @@ Weaver/
 ├── Artwork/
 │   ├── Reference/
 │   └── ConceptArt/
-├── Asset/
-├── Animation/
-│   └── EP07/S08/C0010/
-│       ├── Publish/v003/
-│       └── Revision/v001/
-├── CompSource/
+├── Asset/                                       ← 분류학 트리
+├── WeaverCinematic/                             ← 시네마틱 컷 소스 공통 루트 (그 아래를 디시플린 축으로 분기)
+│   ├── Animation/                               ← 정체성 트리
+│   │   └── EP07/S08/                                시리즈 (캠페인은 PreDebut/ShortForm/CT01/S01/)
+│   │       ├── Publish/v003/                            (씬 범위 — 씬에 직접)
+│   │       ├── Revision/v001/
+│   │       └── C0010/                                   (컷 범위)
+│   │           ├── Publish/v003/
+│   │           └── Revision/v001/
+│   ├── MotionCapture/                           ← 정체성 트리 (Animation/과 동일 원리)
+│   │   └── EP07/S08/
+│   │       ├── Publish/v003/                            (씬 범위)
+│   │       └── C0010/Publish/v003/                      (컷 범위)
+│   └── Sound/                                   ← 정체성 트리 (콘텐츠 직속 평면 유지 + Publish/Revision)
+│       ├── EP07/                                    시리즈: 에피소드 직속 평면
+│       │   ├── WEVR_EP07_S08_C0010.wav
+│       │   ├── Publish/v002/
+│       │   └── Revision/v001/
+│       └── PreDebut/ShortForm/CT01/                 캠페인: 콘텐츠 직속 평면
+│           ├── WEVR_PreDebut_SHF_CT01_S01_C0010.wav
+│           ├── Publish/v002/
+│           └── Revision/v001/
 ├── MediaSource/
-├── Render/
 └── EditSource/
 ```
 
 > [!note] 아트웍 하위 구조
 > `Artwork/` 아래 `ArtReference/`가 아닌 ==`Reference/`==를 사용합니다. [[#8. 하위 디렉토리는 ==상위 디렉토리의 이름을 재사용하지 않습니다==|상위 이름 재사용 금지 규칙]]에 따릅니다.
+
+> [!note] 정체성 트리 3종과 분류학 트리 1종
+> 시네마틱 컷 소스 디시플린 중 ==`Animation/`·`MotionCapture/`·`Sound/` 3종은 정체성 트리==입니다 — 하위 계층이 캠페인·시리즈의 토큰(`EP07`·`S08`·`C0010`, `PreDebut/ShortForm/CT01/S01/`)으로 이어집니다. 반면 ==`Asset/`은 분류학 트리==로, 하위가 Fullname 분류(`Character/Daehyeon/Basic/`)로 이어집니다. 두 트리의 정의와 근거는 [[#6. 가능한 축약하지 않고 ==Fullname== 사용|§6 두 트리 원칙]]을 참조하세요.
+>
+> **퍼블리시 계층 = 적용 범위**
+> ==퍼블리시 계층은 데이터의 적용 범위가 결정합니다.==
+>
+> | 적용 범위 | 경로 |
+> |-----------|------|
+> | 씬 전체에 적용 | `{Discipline}/{콘텐츠 식별 구간}/{S}/Publish\|Revision/v###/` |
+> | 컷에만 적용 | `{Discipline}/{콘텐츠 식별 구간}/{S}/{C}/Publish\|Revision/v###/` |
+>
+> `Animation/`·`MotionCapture/` 양쪽에 동일하게 적용됩니다. DCC에서는 디시플린이 `WeaverCinematic/` 루트 바로 아래에서 갈라지므로 ==씬·컷 아래에 `Publish`/`Revision`이 직접 붙습니다== — 컷 하위 `Animation/` 디시플린 폴더는 존재하지 않습니다 ([[#8. 하위 디렉토리는 ==상위 디렉토리의 이름을 재사용하지 않습니다==|§8]] 참조). 언리얼 엔진 쪽 대응은 [[#2. 서버-언리얼 엔진 디렉토리 호환성|§2]]를 참조하세요.
+
+> [!note] `Sound/`는 평면 배치를 유지하되 Publish/Revision을 가집니다
+> 컷 WAV는 ==컷 목록을 정의하는 입력==이므로 컷 계층보다 먼저 존재해야 합니다. 따라서 씬·컷 계층을 그대로 따르지 않고 ==콘텐츠 식별 구간 직속 평면 배치==를 유지합니다. 다만 이는 "Publish 없는 예외"가 아니라 ==평면 배치를 유지한 채 Publish/Revision을 그대로 가지는== 형태입니다(구 "Publish 없는 예외" 폐기). `Sound/`는 `WeaverCinematic/` 루트 아래 시네마틱 컷 소스 디시플린의 하나이며, 컷 WAV는 여전히 컷 존재 SSOT입니다 ([[Pipeline Overview]]).
+
+> [!question] 확정 예정 — `Sound/` ↔ `MediaSource/` ↔ `EditSource/` 소관 경계
+> `Sound/`는 ==컷 WAV(빌드 입력) 전담==으로 신설되었습니다. 그러나 기존 `MediaSource/`·`EditSource/`와의 소관 경계는 ==미확정==입니다 — 음악·앰비언스·폴리·믹스 마스터 등 컷 WAV가 아닌 오디오 자산이 셋 중 어디에 속하는지 정해지지 않았습니다. [[12 Server Management#3.1 총괄 서버 (General Server)|12 서버 관리 §3.1]]의 "음악·사운드" 항목과도 겹칩니다.
 
 ### 1.3 서버 간 구조 동일성
 
@@ -150,6 +187,57 @@ Weaver/                                  Content/Weaver/
 > 2. **경로 파싱 일관성** — `split('/')` 후 동일한 인덱스에서 같은 정보(카테고리, 에셋명, Variation)를 추출할 수 있습니다.
 > 3. **서버 간 이동** — 작업자서버 → 총괄서버 → VDS 이동 시에도 같은 원리가 적용됩니다.
 
+### 시네마틱 대역의 대조
+
+==에셋 대역과 마찬가지로, 시네마틱 대역에서도 서버와 언리얼 엔진은 같은 `{프로젝트}Cinematic/` 루트를 공유하되 그 아래 분기 축만 다릅니다==.
+
+> [!quote] 핵심 명제
+> ==DCC·언리얼 엔진 모두 `{프로젝트}Cinematic/` 루트로 시작하며, 그 아래에서 DCC는 디시플린 축(`Animation/`이 루트 바로 아래), 언리얼 엔진은 콘텐츠/에셋 축(씬·컷 아래에 `Animation/`)으로 분기합니다.==
+
+```
+서버 (DCC) — WeaverCinematic/ 루트, 그 아래 디시플린 축으로 분기
+─────────────────────────────────────────────
+Weaver/
+└── WeaverCinematic/                      ← 시네마틱 공통 루트
+    └── Animation/                        ← Discipline 축
+        └── PreDebut/ShortForm/CT01/S01/
+            ├── Publish/v003/                 (씬 범위)
+            └── C0010/
+                ├── Publish/v003/             (컷 범위)
+                └── Revision/v001/
+
+언리얼 엔진 (Content) — 씬·컷 아래에 Animation/
+─────────────────────────────────────────────
+Content/
+└── WeaverCinematic/
+    └── PreDebut/ShortForm/CT01/S01/
+        ├── MSEQ_WEVR_PreDebut_SHF_CT01_S01
+        ├── Animation/                        (씬 범위)
+        └── C0010/
+            ├── CSEQ_WEVR_PreDebut_SHF_CT01_S01_C0010
+            └── Animation/                    (컷 범위)
+```
+
+> [!note] 에셋 대역과 같은 계보
+> 이 대조는 새로운 예외가 아니라 위 에셋 대조와 ==같은 원리의 반복==입니다.
+>
+> | 대역 | DCC의 분기 축 | 언리얼 엔진의 분기 축 |
+> |------|--------------|---------------------|
+> | 에셋 (Variation 이하) | ==Discipline== (`Modeling/`, `Rigging/`, `Surfacing/`) | ==에셋 타입== (`Rig/`, `Material/`, `Texture/`) |
+> | 시네마틱 (컷 이하) | ==Discipline== — 단, 이미 `WeaverCinematic/` 루트 바로 아래에서 디시플린 분기가 끝났으므로 `Publish`/`Revision`이 직접 붙음 | ==에셋 타입== (`Animation/`) |
+>
+> 양쪽 모두 ==DCC는 "누가 만들었는가"(작업 행위), 언리얼은 "무엇인가"(데이터 타입)==로 분기합니다. 시네마틱에서 DCC의 디시플린 분기가 `WeaverCinematic/` 루트 바로 아래로 올라간 이유는, 시네마틱 계층(`{Campaign}/{Category}/{CT##}/{S}/{C}/`)이 ==정체성 트리==여서 어느 디시플린에서든 동일한 좌표를 재사용하기 때문입니다 ([[#6. 가능한 축약하지 않고 ==Fullname== 사용|§6 두 트리 원칙]]).
+
+> [!note] 언리얼 엔진에는 `MotionCapture/`·`Sound/`가 생기지 않습니다
+> 언리얼 엔진 프로젝트에는 ==시네마틱·에셋 2종만== 존재합니다. 모캡 데이터가 시네마틱에 쓰이면 DCC에서 정리를 거쳐 ==애니메이션으로 반입==되므로, `MotionCapture/` 디렉토리는 언리얼 쪽에 대응물이 없습니다. 컷 WAV 역시 서버측 빌드 입력이며 언리얼에서는 Sound Wave 에셋으로 임포트됩니다 ([[Pipeline Overview]]).
+
+> [!note] `{프로젝트}Cinematic/`은 DCC·언리얼 엔진 공통 루트
+> ==`WeaverCinematic/`은 DCC 서버와 언리얼 엔진 프로젝트 양쪽에 존재하는 공통 루트==입니다 (DCC는 `Weaver/WeaverCinematic/`, 언리얼은 `Content/WeaverCinematic/`). 루트는 통일하되, 그 아래에서 DCC는 디시플린 축(`Animation/`·`MotionCapture/`·`Sound/`)으로, 언리얼 엔진은 콘텐츠/에셋 축으로 분기합니다.
+
+> [!question] 확정 예정 — 언리얼 `Content/` 하위 프로젝트명 계층
+> 본 절의 두 대조도가 ==서로 다른 언리얼 루트를 씁니다== — 에셋 대역은 `Content/Weaver/Asset/`(프로젝트명 계층 ==있음==), 시네마틱 대역은 `Content/WeaverCinematic/`(==없음==). 볼트의 다른 문서들도 시네마틱은 `Content/WeaverCinematic/`으로 통일되어 있어 ==에셋 대역만 프로젝트명을 한 겹 더 두는== 상태입니다.
+> T64 이전부터 존재하던 불일치이며, 어느 쪽으로 통일할지 미확정입니다. 자동화 스크립트의 경로 파싱(`§2` "동일성을 유지하는 이유" 2번)에 직접 영향을 줍니다.
+
 ---
 
 ## 3. 디렉토리 카테고리 우선순위
@@ -214,17 +302,19 @@ Weaver/                                  Content/Weaver/
 > - 이름 자체가 축약어이지만 풀네임이 더 난해한 경우: `HDRI`
 > - 축약어 자체가 고유명사인 경우: `IES`
 > - 시네마틱 구분자: `EP01`, `S01`, `C0010`, `CT01` (아래 "두 트리 원칙" 참조)
-> - 버전/리비전/테이크 카운터: `v003`, `v001`, `t101` (소문자 — 콘텐츠 PascalCase와 시각적 구분)
+> - 버전/리비전 카운터: `v003`, `v001` (소문자 — 콘텐츠 PascalCase와 시각적 구분)
 
 > [!note] 두 트리 원칙 — 분류학 트리와 정체성 트리
 > 볼트의 디렉토리는 목적이 다른 ==두 가지 트리==로 나뉘며, Fullname 규칙의 적용이 다릅니다.
 >
-> | 트리 | 디렉토리 이름 | 목적 | 예 |
-> |------|--------------|------|-----|
-> | ==분류학 트리== (에셋) | ==Fullname== 분류 | 사람의 탐색 | `Asset/Character/Daehyeon/Basic/` |
-> | ==정체성 트리== (시네마틱) | ==토큰 그 자체== | 경로가 곧 주소 — 파일명 토큰과 1:1 | `EP07/S08/C0010/`, `PreDebut/Shorts/CT01/S01/` |
+> | 트리 | 기준 디렉토리 | 디렉토리 이름 | 목적 | 예 |
+> |------|----------------|--------------|------|-----|
+> | ==분류학 트리== (에셋) | `Asset/` | ==Fullname== 분류 | 사람의 탐색 | `Asset/Character/Daehyeon/Basic/` |
+> | ==정체성 트리== (시네마틱) | `Animation/`·`MotionCapture/`·`Sound/` | ==토큰 그 자체== | 경로가 곧 주소 — 파일명 토큰과 1:1 | `EP07/S08/C0010/`, `PreDebut/ShortForm/CT01/S01/` |
 >
-> 정체성 트리에서는 경로의 각 계층이 파일명의 정체성 토큰 하나와 1:1로 대응합니다 (`AS_EP07_S08_C0010_...` ↔ `EP07/S08/C0010/`, `AS_PreDebut_SRT_CT01_S01_C0010_...` ↔ `PreDebut/Shorts/CT01/S01/C0010/` — 카테고리 풀네임 `Shorts/`는 파일명에서 3자 약자 `SRT`로 대응). 따라서 시네마틱 트리의 토큰형 디렉토리명은 Fullname 규칙의 위반이 아니라 ==의도된 별도 레짐==입니다. 경계는 `WeaverCinematic/`입니다. 이름형 컨테이너는 ==캠페인 코드네임(`PreDebut/`) + 콘텐츠 카테고리 풀네임(`Shorts/`)== 구간입니다 — 시리즈의 이름형 컨테이너가 프로젝트 루트(시즌) 그 자체이듯, 캠페인에서는 이 두 계층이 이름형 컨테이너입니다. 경로 문법은 [[05 Naming Rules#부록: 형식 문법 (EBNF)|05 EBNF 부록]] 참조.
+> 어느 디시플린이 어느 트리에 속하는지는 [[#1.2 총괄서버 전체 트리|§1.2 총괄서버 전체 트리]]에서 확인할 수 있습니다.
+>
+> 정체성 트리에서는 경로의 각 계층이 파일명의 정체성 토큰 하나와 1:1로 대응합니다 (`AS_EP07_S08_C0010_...` ↔ `EP07/S08/C0010/`, `AS_PreDebut_SHF_CT01_S01_C0010_...` ↔ `PreDebut/ShortForm/CT01/S01/C0010/` — 카테고리 풀네임 `ShortForm/`는 파일명에서 3자 약자 `SHF`로 대응). 따라서 시네마틱 트리의 토큰형 디렉토리명은 Fullname 규칙의 위반이 아니라 ==의도된 별도 레짐==입니다. 경계는 ==시네마틱 컷 소스 디시플린 디렉토리==입니다 — DCC 서버에서 `WeaverCinematic/` 아래 `Animation/`·`MotionCapture/`·`Sound/` 하위가 정체성 트리이고, `Asset/` 하위가 분류학 트리입니다. UE 프로젝트에서는 `Content/WeaverCinematic/` 하위가 정체성 트리, `Content/Asset/` 하위가 분류학 트리입니다. 이름형 컨테이너는 ==캠페인 코드네임(`PreDebut/`) + 콘텐츠 카테고리 풀네임(`ShortForm/`)== 구간입니다 — 시리즈의 이름형 컨테이너가 프로젝트 루트(시즌) 그 자체이듯, 캠페인에서는 이 두 계층이 이름형 컨테이너입니다. 경로 문법은 [[05 Naming Rules#부록: 형식 문법 (EBNF)|05 EBNF 부록]] 참조.
 
 ---
 
@@ -241,6 +331,7 @@ Weaver/                                  Content/Weaver/
 
 > [!danger]- 부적합
 > - `📁Asset/Character/Daehyeon/DaehyeonBasic/BasicFace` (중복 사용)
+> - `📁WeaverCinematic/Animation/EP07/S08/C0010/Animation` (디시플린 이름 재등장) — ==`WeaverCinematic/` 루트 아래 디시플린 분기로 해소==되었습니다. 디시플린이 `WeaverCinematic/` 루트 바로 아래에서 갈라지므로 컷 아래에는 `Publish`/`Revision`이 직접 붙습니다 ([[#1.2 총괄서버 전체 트리|§1.2]]).
 
 **재사용하지 않는 이유:**
 1. **정보의 중복**: 디렉토리의 경로는 상위 디렉토리의 맥락을 이미 내포하고 있습니다.
@@ -248,11 +339,11 @@ Weaver/                                  Content/Weaver/
 3. **명확한 역할 부여**: 각 디렉토리는 상위보다 더 구체적인 하위 카테고리를 담당해야 합니다.
 
 > [!note] 이 규칙의 정확한 범위 — 층위 불변식
-> 금지 대상은 직계 계층 간 ==동일 문자열의 재등장==입니다 (부분 포함: `Daehyeon/DaehyeonBasic`). 풀네임↔코드처럼 ==층위가 다른 표현==(`Shorts/` 디렉토리 ↔ 파일명 `SRT` 토큰)은 재사용이 아니라 ==이중화==입니다.
+> 금지 대상은 직계 계층 간 ==동일 문자열의 재등장==입니다 (부분 포함: `Daehyeon/DaehyeonBasic`). 풀네임↔코드처럼 ==층위가 다른 표현==(`ShortForm/` 디렉토리 ↔ 파일명 `SHF` 토큰)은 재사용이 아니라 ==이중화==입니다.
 >
 > 이 규칙의 본질은 다음 층위 불변식입니다:
 > - ==디렉토리는 무상속== — 각 계층은 자기 축의 값만 말합니다. 정체성 트리의 모든 디렉토리는 자기 축 마커+번호이며(`EP07`·`S08`·`C0010`·`v003`·`CT01`), 어느 것도 부모의 맥락을 이름에 담지 않습니다.
-> - ==상속은 파일명의 전담 업무== — 파일명은 조상 토큰을 의도적으로 상속합니다 (`EP07/` 안의 `EP07_S08_C0010.wav`, `Shorts/CT01/` 안의 `AS_PreDebut_SRT_CT01_...`). 이 중복은 낭비가 아니라 ==검증 가능한 이중화==로, VDS의 경로↔파일명 대조 검증이 성립하는 전제입니다.
+> - ==상속은 파일명의 전담 업무== — 파일명은 조상 토큰을 의도적으로 상속합니다 (`EP07/` 안의 `WEVR_EP07_S08_C0010.wav`, `ShortForm/CT01/` 안의 `AS_PreDebut_SHF_CT01_...`). 이 중복은 낭비가 아니라 ==검증 가능한 이중화==로, VDS의 경로↔파일명 대조 검증이 성립하는 전제입니다.
 >
 > [[#9. ==Project Code==를 사용하지 않습니다|§9]]("디렉토리는 구조, 파일명은 식별")와 같은 원리의 두 표현입니다.
 
@@ -288,8 +379,8 @@ Weaver/                                  Content/Weaver/
 > - 디렉토리는 ==카테고리와 구조==를 담당합니다. 의사결정 상태는 디렉토리가 아닌 파이프라인 시스템이 관리해야 합니다 ([[#9. ==Project Code==를 사용하지 않습니다|역할 분리 원칙]] 참조).
 > - 작업 과정에서 "최종"은 반복적으로 변경되므로, 디렉토리명에 사용하면 구조가 불안정해집니다.
 
-> [!tip] 예외: `Final/` 디렉토리
-> 렌더 드라이브의 `Final/` 디렉토리는 **파이프라인 내 컨펌이 완료된 파일**을 보관하는 ==유일한 예외==입니다. 이 `Final/`은 작업 과정의 명명이 아니라, 파이프라인 상태를 나타내는 시스템 디렉토리입니다. ([[17 Render Guide]] 참조)
+> [!note] 렌더링 드라이브에도 `Final/`을 두지 않습니다
+> 파이널은 디렉토리가 아니라 그 디시플린의 ==`Publish/`==로, 컨펌은 `Revision/` 등록으로 정해집니다. 예전 렌더 드라이브의 `Final/`(유일한 예외)과 `Confirm/` · `Sync/`는 없앴습니다 ([[17 Render Guide]] §6).
 
 ---
 

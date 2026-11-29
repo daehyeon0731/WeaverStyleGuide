@@ -123,17 +123,16 @@ PREFIX_ProjectCode_PascalCase_PascalCase..._Suffix
 |--------|------|--------|------|------|
 | `EP` | Episode | 2자리 | `EP07` | 시네마틱 (시리즈) |
 | `S` | Scene | 2자리 | `S08` | 시네마틱 |
-| `C` | Cut | 4자리 | `C0010` | 10 단위 증가 |
-| `CT` | Content | 2자리 | `CT01` | 캠페인 콘텐츠 번호 — 카테고리 토큰(단독 3자)과 분리, 스코프 캠페인×카테고리. `01`부터 +1 증가(`00` 미사용). 약자 13종은 [[StyleGuide/DirectoryRules/WeaverCinematic/01 Campaign\|Campaign]] 참조 |
+| `C` | Cut | 4자리 | `C0010` | 10 단위 증가. ==분할 컷==은 5 단위(`C0015`). ==콘텐츠(캠페인 `CT##`·시리즈 `EP##`) 안에서 씬을 가로질러 누계== ([[StyleGuide/DirectoryRules/WeaverCinematic/01 Campaign#3.4 씬/컷 계층\|Campaign §3.4]]) |
+| `CT` | Content | 2자리 | `CT01` | 캠페인 콘텐츠 번호 — 카테고리 토큰(단독 3자)과 분리, 스코프 캠페인×카테고리. `01`부터 +1 증가(`00` 미사용), ==`91`~`99`는 사업용==(IR 등). 약자 16종은 [[StyleGuide/DirectoryRules/WeaverCinematic/01 Campaign\|Campaign]] 참조 |
 | `v` | Version | 3자리 | `v001` | Publish·Revision 디렉토리 카운터 + DCC 퍼블리시 파일명 말미 스탬프 (소문자, v001부터 +1 증가) |
-| `t` | Take | 3자리 (`t[작업자1자리][테이크2자리]`) | `t101` | 렌더 Discipline (소문자) |
 | `Var` | Variation | 2자리 | `Var01` | 에셋 Variation (파일명, 속성 한정어) |
 | `Part` | Part | 2자리 | `Part01` | 이름 없는 부위 넘버링 (파일명, 속성 한정어) |
 | `Share` | Share | 2자리 | `Share01` | 공유 자원 자동 분류 폴백 (파일명, 관계 한정어) |
 
 > [!note] 번호 토큰 폭 교리
 > 번호형 토큰(`EP##`·`S##`·`C####`·`CT##`·`v###`)의 자릿수(폭)는 다음 세 원칙으로 결정합니다.
-> 1. ==폭은 토큰 타입당 단일==입니다. 같은 타입 안에서 카테고리·상황별로 폭을 분기하지 않습니다 — 캠페인 콘텐츠 번호는 13종 카테고리 공통 2자리입니다.
+> 1. ==폭은 토큰 타입당 단일==입니다. 같은 타입 안에서 카테고리·상황별로 폭을 분기하지 않습니다 — 캠페인 콘텐츠 번호는 16종 카테고리 공통 2자리입니다.
 > 2. 타입의 폭은 ==스코프당 현실 최대치의 2배 이상==을 수용해야 합니다.
 > 3. 폭을 초과하는 블랙스완은 ==폭 확장이 아닌 컨테이너 분할==(시즌 분할·캠페인 분할)로 흡수합니다.
 >
@@ -161,7 +160,7 @@ PREFIX_ProjectCode_PascalCase_PascalCase..._Suffix
 > [!success]- 적합
 > - `SM_WEVR_PRP_Rock_Var03` → `["SM", "WEVR", "PRP", "Rock", "Var03"]` — 각 토큰이 자기 설명적
 > - `T_WEVR_BGD_Brick_Var03_Dif` → `["T", "WEVR", "BGD", "Brick", "Var03", "Dif"]`
-> - `AS_EP07_S08_C0010_WEVR_CHR_Daehyeon_Suit` → 시네마틱 에셋도 동일 원칙
+> - `AS_WEVR_EP07_S08_C0010_CHR_Daehyeon_Suit` → 시네마틱 에셋도 동일 원칙
 
 > [!danger]- 부적합
 > - `SM_WEVR_PRP_Rock_01` → `01`이 단독 숫자 토큰
@@ -325,27 +324,38 @@ PREFIX_ProjectCode_PascalCase_PascalCase..._Suffix
 
 ```ebnf
 (* ============================================================
-   Weaver StyleGuide — 파일명 형식 문법 v0.9
+   Weaver StyleGuide — 파일명 형식 문법 v0.13
    ============================================================ *)
 
 FileName        = AssetFile
                 | CinematicAsset
-                | SequencerFile ;
+                | SequencerFile
+                | SceneFile
+                | TakeFile ;
 
 (* --- 일반 에셋 파일 (시리즈/캠페인 무관) --- *)
 AssetFile       = Prefix "_" ProjectCode "_" AssetCategory "_" AssetName
                   { "_" Qualifier } [ "_" Suffix ] ;
 
 (* --- 시네마틱 에셋 파일 (EP 또는 캠페인 카테고리 포함) --- *)
-CinematicAsset  = Prefix "_" CinematicContext "_" ProjectCode "_" AssetCategory
-                  "_" AssetName { "_" Qualifier } [ "_" Suffix ] ;
+CinematicAsset  = Prefix "_" ProjectCode "_" CinematicContext "_" AssetCategory
+                  "_" AssetName { "_" Qualifier } [ "_" Suffix ] [ "_" Version ] ;
+                  (* Version: DCC 퍼블리시 스탬프, 그리고 UE 캠페인 컷 · 피직스 베이크 · 테이크 애니메이션.
+                     캠페인 애니메이션의 Qualifier 첫 자리는 컴포넌트(파트) 이름 — 필수, 바디도 생략하지 않음,
+                     의상(Variation)은 넣지 않음 (2026-10-19~20) *)
 
 CinematicContext = SeriesContext | CampaignContext ;
-SeriesContext    = Episode "_" Scene "_" Cut ;
-CampaignContext  = CampaignToken "_" ContentCategory "_" ContentNo "_" Scene "_" Cut ;
+SeriesContext    = Episode "_" ( Scene "_" Cut | Slate ) ;
+                   (* 테이크(EP##/TakeRecord 아래)는 Scene · Cut 대신 Slate *)
+CampaignContext  = CampaignToken "_" ContentCategory "_" ContentNo "_"
+                   ( Scene [ "_" Cut ] | Slate ) ;
+                   (* 씬 범위는 Cut 없음, 테이크(TakeRecord 아래)는 Scene · Cut 대신 Slate *)
+CampaignId       = ProjectCode "_" CampaignToken "_" ContentCategory "_" ContentNo ;
+SeriesId         = ProjectCode "_" Episode ;
+ContentId        = CampaignId | SeriesId ;
 CampaignToken    = CampaignCodename | CampaignCode ;
 
-(* 파서 분기: Prefix 다음 토큰이 EP\d{2} 패턴이면 시리즈, 아니면 캠페인 *)
+(* 파서 분기: ProjectCode 다음 토큰이 EP\d{2} 패턴이면 시리즈, 아니면 캠페인 *)
 
 (* --- 시퀀서 파일 --- *)
 SequencerFile   = SeqPrefix "_" ProjectCode
@@ -353,13 +363,67 @@ SequencerFile   = SeqPrefix "_" ProjectCode
                   "_" Scene
                   [ "_" Cut ]
                   [ "_" SSEQType ] ;
+                  (* 버전 토큰 없음 — 시퀀서에 버전을 다는 것은 아래 TSEQ뿐 *)
+
+(* --- 씬 단위 파일 (캠페인 · 시리즈 공통, 에셋 카테고리 없음) --- *)
+(* 레벨 ML · SL, 음원 SW, 렌더 큐 MRQ · 프리셋 MRP, 미디어 FMS · MP · MT · MI, 유틸리티 C · CA.
+   표준은 Scene(컷 범위 음원은 Cut)에서 끝나고 뒤 덧붙임은 자유입니다.
+   SL은 첫 덧붙임이 서브레벨 타입(LGT 등)이며 필수. 레벨에는 Cut이 없습니다(레벨의 최소 범주 = 씬).
+   레벨에 배경 이름을 넣지 않습니다 (2026-10-19~20) *)
+SceneFile       = Prefix "_" ContentId "_" Scene [ "_" Cut ] { "_" PascalCase } ;
+                  (* ContentId — 캠페인(WEVR_PreDebut_CVR_CT03) · 시리즈(WEVR_EP07) 모두. 예: MRQ_WEVR_EP07_S08 *)
+
+(* --- 테이크 파일 (캠페인 CT##/TakeRecord/ · 시리즈 EP##/TakeRecord/ 아래) --- *)
+(* TSEQ 테이크 시퀀스 · 카메라 분리, SW 테이크 오디오, MRQ 테이크 렌더 큐는 Version(= 테이크 번호)을,
+   TRP 프리셋은 Version 없이 Slate까지, MRP 테이크 프리셋은 "TakeRecord" 리터럴을 씁니다.
+   테이크 애니메이션(AS)은 CinematicAsset(CampaignContext · SeriesContext = … Slate)으로 씁니다 *)
+TakeFile        = TakeSeqPrefix "_" ContentId "_" Slate "_" Version [ "_" CameraTag ]
+                | ( "SW" | "MRQ" ) "_" ContentId "_" Slate "_" Version
+                | "TRP" "_" ContentId "_" Slate
+                | "MRP" "_" ContentId "_TakeRecord" ;
 
 (* --- 디렉토리 경로 (시네마틱 트리) --- *)
 (* 각 경로 계층은 정체성 토큰 하나와 1:1 대응합니다.
-   1레벨 판별: "EP"+숫자 → 시리즈 / PascalCase 코드네임 → 캠페인.
-   디렉토리는 항상 코드네임·풀네임 — 축약 코드·3자 약자를 쓰지 않습니다. *)
-SeriesPath      = "WeaverCinematic/" , Episode , "/" , Scene , "/" , Cut , "/" ;
-CampaignPath    = "WeaverCinematic/" , CampaignCodename , "/" , CategoryFullname , "/" , ContentNo , "/" , Scene , "/" , Cut , "/" ;
+   DCC 서버·UE 프로젝트 모두 "{프로젝트 코드네임}Cinematic/" 공통 루트를 씁니다 —
+   루트 하위 축만 영역별로 다릅니다(DCC=디시플린 축, UE=콘텐츠/에셋 축).
+   콘텐츠 식별 구간 판별: "EP"+숫자 → 시리즈 / PascalCase 코드네임 → 캠페인.
+   디렉토리는 항상 코드네임·풀네임 — 축약 코드·3자 약자를 쓰지 않습니다.
+   Cut 계층은 선택입니다 — 데이터가 씬 전체에 적용되면 컷 계층이 없고,
+   경로↔파일명 1:1에 따라 파일명에도 대응할 Cut 토큰이 없습니다. *)
+
+CinematicRoot   = DCCRoot | UERoot ;                            (* DCC 서버·UE 프로젝트가 공통 루트를 공유합니다 *)
+DCCRoot         = ProjectCinematic , Discipline , "/" ;         (* DCC 서버: 공통 루트 하위 디시플린 축 *)
+UERoot          = ProjectCinematic ;                            (* UE 프로젝트 Content 하위: 공통 루트, 하위는 콘텐츠/에셋 축 *)
+ProjectCinematic = "WeaverCinematic/" ;                         (* DCC·UE 공통 루트 — "{프로젝트 코드네임}Cinematic" 파생 규칙
+                                                                   (예: Weaver→WeaverCinematic, IRIS→IRISCinematic).
+                                                                   "WeaverCinematic/"은 Weaver 예시 인스턴스.
+                                                                   디시플린 축 전체 = Animation·MotionCapture·Sound
+                                                                   (렌더는 DCC 디시플린이 아님 — 아래 RenderPath) *)
+Discipline      = "Animation" | "MotionCapture" ;               (* 씬·컷 계층을 갖는 시네마틱 컷 소스 디시플린.
+                                                                   "Sound"는 평면 배치라 별도 — 아래 SoundPath 참조 *)
+
+SeriesPath      = CinematicRoot , Episode , "/" , Scene , "/" , [ Cut , "/" ] ;
+CampaignPath    = CinematicRoot , CampaignCodename , "/" , CategoryFullname , "/" ,
+                  ContentNo , "/" , Scene , "/" , [ Cut , "/" ] ;
+
+(* Sound 디시플린은 씬·컷 계층 없는 평면 배치입니다 (위 두 경로 문법과 다름).
+   (캠페인은 컷 존재의 정본이 Weaver DB(가편집 컨펌 → 샷 리스트)이고, 사운드 범위는 UE 디렉토리 위치가 정합니다 — 2026-10-20)
+   컷 WAV는 컷 목록을 정의하는 "입력"이라 컷 계층보다 먼저 존재해야 하므로,
+   씬·컷 계층 없이 콘텐츠(ContentNo)·에피소드(Episode) 직속 평면 배치입니다.
+   단 평면 배치라도 Revision/Publish는 존재합니다 — 재퍼블리시는 빌드를 차단하고
+   해당 씬·컷을 폐기 후 리빌드합니다. *)
+SoundPath       = ProjectCinematic , "Sound/" , ( Episode
+                             | CampaignCodename , "/" , CategoryFullname , "/" , ContentNo ) , "/" ;
+
+(* 렌더링 드라이브는 시네마틱 루트 밖의 별도 드라이브입니다.
+   드라이브 바로 아래가 렌더 디시플린이고, 그 아래는 콘텐츠 식별 구간 · 씬 · 컷 · Revision/Publish · 버전입니다.
+   UE처럼 합쳐 렌더한 것은 Lighting, Effect는 이펙트를 따로 렌더할 때만, Compositing은 합성 컷(합성 재료 포함).
+   테이크 렌더(Previs)는 컷 계층 · Revision/Publish 없이 Version이 테이크 번호입니다. *)
+RenderPath      = RenderDiscipline , "/" , RenderContent , Scene , "/" , Cut , "/" ,
+                  ( "Revision" | "Publish" ) , "/" , Version , "/" ;
+TakeRenderPath  = "Previs/" , RenderContent , "TakeRecord/" , Slate , "/" , Version , "/" ;
+RenderDiscipline = "Animation" | "Lighting" | "Effect" | "Compositing" ;
+RenderContent   = ( Episode | CampaignCodename , "/" , CategoryFullname , "/" , ContentNo ) , "/" ;
 
 (* ============================================================
    토큰 정의
@@ -368,8 +432,9 @@ CampaignPath    = "WeaverCinematic/" , CampaignCodename , "/" , CategoryFullname
 (* 공통 식별자 *)
 Prefix          = UpperLetter , { UpperLetter } ;              (* 대문자 1자 이상 *)
 SeqPrefix       = "MSEQ" | "CSEQ" | "SSEQ" ;
+TakeSeqPrefix   = "TSEQ" ;                                     (* 테이크 시퀀스 — TakeRecord 아래 전용 *)
 ProjectCode     = UpperLetter , UpperLetter , UpperLetter , UpperLetter ;  (* 정확히 4자 *)
-AssetCategory   = "CHR" | "PRP" | "BGD" | "VFX" ;
+AssetCategory   = "CHR" | "PRP" | "BGD" | "VFX" | "CMP" | "MED" ;   (* CMP 합성 · MED 미디어 — 2026-09-26 *)
 AssetName       = PascalCase ;
 CampaignCodename = PascalCase ;                                (* 캠페인 코드네임 — 디렉토리는 항상 코드네임 *)
 CampaignCode    = UpperLetter , UpperLetter , UpperLetter , UpperLetter ;
@@ -378,16 +443,21 @@ CampaignCode    = UpperLetter , UpperLetter , UpperLetter , UpperLetter ;
 (* 시네마틱 컨텍스트 *)
 Episode         = "EP" , Digit , Digit ;                        (* EP00 ~ EP99 *)
 Scene           = "S" , Digit , Digit ;                         (* S00 ~ S99 *)
-Cut             = "C" , Digit , Digit , Digit , Digit ;         (* C0010 ~ C9990, 10단위 *)
-ContentNo       = "CT" , Digit , Digit ;                        (* CT01 ~ CT99, 00 미사용 *)
-ContentCategory = "MSV" | "SRT" | "CSG" | "CDC" | "PRF" | "PMV"
-                | "TSR" | "PST" | "STL" | "ITW" | "BTS" | "DOC"
-                | "BCT" ;                                       (* 13종 단독 토큰, 확장 시 19 Glossary 업데이트 *)
-CategoryFullname = "MusicVideo" | "Shorts" | "CoverSong" | "CoverDance"
-                | "Performance" | "PromotionalVideo" | "Teaser" | "Poster"
-                | "StillCut" | "Interview" | "BehindTheScenes" | "Documentary"
-                | "Broadcast" ;                                 (* 13종 풀네임 — 디렉토리 전용 *)
-SSEQType        = "ANIM" | "LIGHT" | "VFX" | "CAM" ;
+Cut             = "C" , Digit , Digit , Digit , Digit ;         (* C0010 ~ C9990, 10단위 — 분할 컷 5단위(C0015) *)
+ContentNo       = "CT" , Digit , Digit ;                        (* CT01 ~ CT99, 00 미사용, CT91~CT99 사업용 *)
+Slate           = "SL" , Digit , Digit ;                        (* SL01 ~ SL99, Slate — 촬영 단위(시네마틱 씬과 다름), 촬영 순서 01부터 *)
+CameraTag       = "CAM" , Digit , Digit ;                       (* CAM01 ~ CAM99, 테이크 카메라 분리 시퀀스 *)
+ContentCategory = "MSV" | "SHF" | "CVR"
+                | "CCT" | "PMV" | "TSR" | "TTS" | "PST" | "ALB"
+                | "STC" | "MDS" | "ITV" | "BTS" | "GRT" | "BCT"
+                | "ITR" ;
+                                                                (* 16종 단독 토큰, 확장 시 19 Glossary 업데이트 *)
+CategoryFullname = "MusicVideo" | "ShortForm" | "Cover"
+                | "Concert" | "PromotionalVideo"
+                | "Teaser" | "TitleSequence" | "Poster" | "AlbumArt"
+                | "StillCut" | "Merchandise" | "Interview" | "BehindTheScenes"
+                | "Greeting" | "Broadcast" | "Intro" ;          (* 16종 풀네임 — 디렉토리 전용 *)
+SSEQType        = "ANIM" | "LGT" | "VFX" | "CAM" | "Sound" | "LayoutAdjust" | "Media" ;
 
 (* 한정어 *)
 Qualifier       = Variation | Part | Share | DescriptiveQualifier ;
@@ -404,7 +474,6 @@ Suffix          = UpperLetter , { UpperLetter | LowerLetter } ; (* 예: Dif, Nrm
    ============================================================ *)
 
 Version         = "v" , Digit , Digit , Digit ;                 (* v001 ~ v999 *)
-Take            = "t" , Digit , Digit , Digit ;                 (* t[작업자1자리][테이크2자리] *)
 
 (* ============================================================
    기본 문자 집합
@@ -424,20 +493,21 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
 
 | 토큰 | 정규식 | 예시 |
 |------|--------|------|
-| Prefix | `[A-Z]+` | `AS`, `SM`, `T` |
+| Prefix | `[A-Z]+` | `AS`, `MC`, `SM`, `T` |
 | ProjectCode | `[A-Z]{4}` | `WEVR` |
 | CampaignCodename | `[A-Z][A-Za-z0-9]*` | `PreDebut` |
 | CampaignCode | `[A-Z]{4}` | `PDBT` |
-| AssetCategory | `(CHR\|PRP\|BGD\|VFX)` | `CHR` |
+| AssetCategory | `(CHR\|PRP\|BGD\|VFX\|CMP\|MED)` | `CHR` |
 | Episode | `EP\d{2}` | `EP07` |
 | Scene | `S\d{2}` | `S08` |
 | Cut | `C\d{4}` | `C0010` |
-| ContentCategory | `(MSV\|SRT\|CSG\|CDC\|PRF\|PMV\|TSR\|PST\|STL\|ITW\|BTS\|DOC\|BCT)` | `SRT` |
+| ContentCategory | `(MSV\|SHF\|CVR\|CCT\|PMV\|TSR\|TTS\|PST\|ALB\|STC\|MDS\|ITV\|BTS\|GRT\|BCT\|ITR)` | `SHF` |
 | ContentNo | `CT\d{2}` | `CT01` |
+| Slate | `SL\d{2}` | `SL01` |
+| CameraTag | `CAM\d{2}` | `CAM01` |
 | Variation | `Var\d{2}` | `Var03` |
 | Part | `Part\d{2}` | `Part01` |
 | Version | `v\d{3}` | `v001` |
-| Take | `t\d{3}` | `t101` |
 | PascalCase | `[A-Z][A-Za-z0-9]*` | `Daehyeon` |
 
 > [!warning] 문법 정합성

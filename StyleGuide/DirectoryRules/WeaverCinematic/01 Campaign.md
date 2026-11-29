@@ -10,14 +10,15 @@ roles: [animator, lighter, vfx, compositor]
 
 > [!quote] 이 문서의 대상과 내용
 > **대상:** 애니메이터, 라이터, VFX 아티스트, 합성사
-> **내용:** 쇼츠·뮤직비디오·커버곡·방송 등 비에피소드 콘텐츠의 DCC/UE 디렉토리 구조, 콘텐츠 카테고리 디렉토리(13종), 콘텐츠 번호(`CT##`), 캠페인 코드네임·축약 코드, 파일 명명 규칙
+> **내용:** 쇼츠·뮤직비디오·커버·방송 등 비에피소드 콘텐츠의 DCC/UE 디렉토리 구조, 콘텐츠 카테고리 디렉토리(16종), 콘텐츠 번호(`CT##`), 캠페인 코드네임·축약 코드, 파일 명명 규칙
 > **전제:** [[StyleGuide/DirectoryRules/01 Common Rules]]의 공통 규칙을 숙지한 상태
 
 ---
 
 > [!info] 관련 문서
 > - [[StyleGuide/DirectoryRules/01 Common Rules]] — 디렉토리 공통 규칙
-> - [[15 Cinematic]] — 시네마틱 프로젝트 구조 (시리즈)
+> - [[DirectoryRules/WeaverCinematic/02 Content Category]] — 콘텐츠 카테고리 16종 정의·경계 해설
+> - [[Cinematic Structure]] — 시네마틱 프로젝트 구조 (시리즈)
 > - [[05 Naming Rules]] — 기본 명명법
 > - [[19 Glossary]] — S, C 등 시네마틱 구분자 정의
 
@@ -30,17 +31,25 @@ roles: [animator, lighter, vfx, compositor]
 
 ---
 
-## 1. WeaverCinematic 디렉토리
+## 1. 캠페인 콘텐츠의 루트
 
-캠페인 콘텐츠는 ==`WeaverCinematic`== 디렉토리에 저장됩니다. 시리즈 콘텐츠와 동일한 루트 디렉토리를 공유하며, 최상위 계층의 명칭 패턴으로 자동 구분됩니다.
+캠페인 콘텐츠가 놓이는 ==루트는 DCC 서버와 UE 프로젝트가 동일합니다.== 양쪽 모두 ==`{프로젝트 코드네임}Cinematic/`==(예: `WeaverCinematic/`)로 시작하며, 시리즈 콘텐츠와도 이 루트를 공유합니다. ==루트는 통일하되, 그 아래의 축만 분기합니다== — 루트 바로 아래 계층의 명칭 패턴으로 시리즈·캠페인이 자동 구분됩니다.
 
-| 영역 | 경로 |
-|------|------|
-| DCC (WorkerServer) | `WeaverCinematic/` |
-| UE (프로젝트 Content) | `Content/WeaverCinematic/` |
+| 영역 | 루트 | 루트 아래 축 |
+|------|------|------|
+| DCC (WorkerServer) | `{프로젝트 코드네임}Cinematic/` | ==디시플린 축== — `Animation/` · `MotionCapture/` · `Sound/` |
+| UE (프로젝트 Content) | `Content/{프로젝트 코드네임}Cinematic/` | ==콘텐츠/에셋 축== — 시네마틱 트리 |
+
+> [!note] 루트는 통일, 그 아래 축만 분기합니다
+> DCC와 UE는 ==같은 `{프로젝트 코드네임}Cinematic/` 루트==를 공유합니다. 갈라지는 것은 루트가 아니라 ==그 아래의 축==입니다 — DCC는 디시플린 축(`Animation/` · `MotionCapture/` · `Sound/`)으로, UE는 콘텐츠/에셋 축으로 분기합니다.
+>
+> 따라서 DCC에는 디시플린 디렉토리가 서고(→ [[DirectoryRules/DCCSource/05 Animation]] · [[DirectoryRules/DCCSource/06 MotionCapture]]), UE에는 디시플린 축이 없어 ==시네마틱·에셋 2종만== 존재합니다. UE에는 `MotionCapture/`·`Sound/` 디렉토리가 ==생기지 않습니다==. 모캡 데이터가 시네마틱에 쓰이면 DCC에서 정리를 거쳐 애니메이션으로 반입됩니다.
+
+> [!note] 시네마틱 루트 디렉토리명은 프로젝트 코드네임에서 파생합니다
+> 시네마틱 작업 루트 디렉토리명은 ==`{프로젝트 코드네임}Cinematic`==에서 파생합니다 (예: Weaver → `WeaverCinematic/`, IRIS → `IRISCinematic/`). 위 표·본문의 `WeaverCinematic/` 표기는 예시 프로젝트 Weaver의 인스턴스입니다.
 
 > [!note] 시리즈와의 공존
-> 시리즈(에피소드 기반)와 캠페인은 같은 `WeaverCinematic` 루트 아래 공존합니다.
+> 시리즈(에피소드 기반)와 캠페인은 ==같은 `{프로젝트 코드네임}Cinematic/` 루트 아래 공존==합니다 — DCC는 각 디시플린 디렉토리 아래에서, UE는 콘텐츠/에셋 축 아래에서 각각 시리즈·캠페인 계층을 나릅니다.
 > - 시리즈: `EP07/` — 에피소드 접두 계층
 > - 캠페인: `PreDebut/`, `HypeUp/` 등 — 캠페인 코드네임 계층
 
@@ -49,7 +58,7 @@ roles: [animator, lighter, vfx, compositor]
 ## 2. 디렉토리 계층 구조
 
 ```
-WeaverCinematic/
+{루트}/                        ← DCC: Animation/ 등 디시플린 · UE: WeaverCinematic/
   {CampaignCodename}/          ← 캠페인 (코드네임 — 이름형 컨테이너)
     {ContentCategory}/         ← 콘텐츠 카테고리 (풀네임 — 이름형 컨테이너)
       CT##/                    ← 콘텐츠 (CT 마커 + 콘텐츠 번호)
@@ -58,7 +67,11 @@ WeaverCinematic/
           C0020/
 ```
 
-DCC 서버(WorkerServer)와 UE 프로젝트(Content)는 이 계층을 ==동일하게== 유지합니다. 캠페인 콘텐츠는 반드시 ==`캠페인/콘텐츠카테고리/콘텐츠/씬/컷`== 구조를 따릅니다.
+==캠페인 계층 자체==(`{캠페인}/{카테고리}/{CT##}/{S##}/{C####}`)는 DCC 서버(WorkerServer)와 UE 프로젝트(Content)가 ==동일하게== 유지합니다. 다만 ==그 위의 루트가 다릅니다== — DCC는 디시플린(`Animation/`·`MotionCapture/`·`Sound/`)이 최상위이고, UE는 `Content/WeaverCinematic/` 단일 루트입니다 (1절). 캠페인 콘텐츠는 어느 쪽에서든 반드시 ==`캠페인/콘텐츠카테고리/콘텐츠/씬/컷`== 구조를 따릅니다.
+
+> [!note] 씬·컷 ==아래==도 갈립니다
+> 양쪽이 같은 것은 캠페인부터 컷까지입니다. 그 아래에서 DCC는 데이터의 ==적용 범위==에 따라 씬 또는 컷에 `Publish/`·`Revision/`이 ==직접== 붙고, UE는 씬·컷 아래에 ==에셋 타입 축==의 `Animation/` 디렉토리가 붙습니다. DCC는 Discipline 축, UE는 에셋 타입 축이기 때문입니다 ([[StyleGuide/DirectoryRules/01 Common Rules]] 2절).
+> 상세 → [[DirectoryRules/DCCSource/05 Animation]] 2절 · [[DirectoryRules/UnrealEngine/05 Cinematic]]
 
 > [!note] 카테고리 디렉토리를 두는 이유
 > 콘텐츠 디렉토리(`CT##/`)는 캠페인 바로 아래가 아니라 ==카테고리 디렉토리 아래==에 옵니다.
@@ -100,17 +113,17 @@ DCC 서버(WorkerServer)와 UE 프로젝트(Content)는 이 계층을 ==동일�
 
 | 사용처 | 캠페인 토큰 | 예시 |
 |--------|-------------|------|
-| 디렉토리 (DCC·UE) | ==포함== (항상 코드네임) | `PreDebut/Shorts/CT01/` |
-| UE 에셋명·시퀀서명 | ==포함== | `MSEQ_WEVR_PreDebut_SRT_CT01_S01` |
-| DCC 파일명 | ==포함== | `AS_PreDebut_SRT_CT01_S01_C0010_WEVR_CHR_Daehyeon_v003.abc` |
-| 사운드·영상 파일 (WAV·MOV) | ==포함== | `PreDebut_SRT_CT01_S01_C0010.wav` |
+| 디렉토리 (DCC·UE) | ==포함== (항상 코드네임) | `PreDebut/ShortForm/CT01/` |
+| UE 에셋명·시퀀서명 | ==포함== | `MSEQ_WEVR_PreDebut_SHF_CT01_S01` |
+| DCC 파일명 | ==포함== | `AS_WEVR_PreDebut_SHF_CT01_S01_C0010_CHR_Daehyeon_v003.abc` |
+| 사운드·영상 파일 (WAV·MOV) | ==포함== | `WEVR_PreDebut_SHF_CT01_S01_C0010.wav` |
 
 > [!danger] 캠페인 토큰 생략 = 충돌 보장
-> 콘텐츠 번호(`CT##`)는 ==캠페인×카테고리 스코프==로 리셋됩니다. 캠페인 토큰이 없으면 `PreDebut`의 쇼츠 1호와 `HypeUp`의 쇼츠 1호는 ==글자 하나 다르지 않은 동일 파일명==이 됩니다 (`SRT_CT01_S01_C0010_...`).
+> 콘텐츠 번호(`CT##`)는 ==캠페인×카테고리 스코프==로 리셋됩니다. 캠페인 토큰이 없으면 `PreDebut`의 쇼츠 1호와 `HypeUp`의 쇼츠 1호는 ==글자 하나 다르지 않은 동일 파일명==이 됩니다 (`SHF_CT01_S01_C0010_...`).
 > 번호제에서 이 충돌은 우발이 아니라 ==보장==입니다. 파일은 납품·전달 과정에서 경로를 벗어나며, 두 캠페인의 산출물이 납품 폴더에서 만나는 순간 ==덮어쓰기 사고==로 이어집니다. 경로가 전담하던 캠페인 격리는 경로 밖에서 소멸합니다.
 
 > [!warning] UE 에셋명에 캠페인 토큰을 반드시 유지하는 이유
-> 콘텐츠 번호(`CT##`)는 ==캠페인×카테고리 스코프==로 리셋되므로, 캠페인 토큰이 없으면 서로 다른 캠페인의 에셋이 ==완전히 동일한 이름==을 갖습니다 (`PreDebut`의 `SRT_CT01`과 `HypeUp`의 `SRT_CT01`).
+> 콘텐츠 번호(`CT##`)는 ==캠페인×카테고리 스코프==로 리셋되므로, 캠페인 토큰이 없으면 서로 다른 캠페인의 에셋이 ==완전히 동일한 이름==을 갖습니다 (`PreDebut`의 `SHF_CT01`과 `HypeUp`의 `SHF_CT01`).
 >
 > 언리얼은 에셋을 ==이름으로 해석하는 경로가 남아 있어==, 동명 에셋이 다른 폴더에 존재하면 엉뚱한 원본이 참조되는 사례가 보고되어 있습니다(Epic 확인 버그 `UE-28048`). 콘텐츠 브라우저 검색·에셋 피커에서도 구분이 되지 않습니다.
 >
@@ -131,9 +144,9 @@ DCC 서버(WorkerServer)와 UE 프로젝트(Content)는 이 계층을 ==동일�
 
 > [!example]- 채택 여부에 따른 이름 비교
 > `PreDebut` 캠페인이 코드 `PDBT`를 채택했다면:
-> - 시퀀서: `MSEQ_WEVR_PDBT_SRT_CT01_S01`
-> - DCC: `AS_PDBT_SRT_CT01_S01_C0010_WEVR_CHR_Daehyeon_v003.abc`
-> - 디렉토리: `PreDebut/Shorts/CT01/` — ==디렉토리는 코드와 무관하게 항상 코드네임==
+> - 시퀀서: `MSEQ_WEVR_PDBT_SHF_CT01_S01`
+> - DCC: `AS_WEVR_PDBT_SHF_CT01_S01_C0010_CHR_Daehyeon_v003.abc`
+> - 디렉토리: `PreDebut/ShortForm/CT01/` — ==디렉토리는 코드와 무관하게 항상 코드네임==
 >
 > 채택하지 않았다면 모든 파일명·에셋명에 코드네임 `PreDebut`를 그대로 사용합니다.
 
@@ -146,24 +159,32 @@ DCC 서버(WorkerServer)와 UE 프로젝트(Content)는 이 계층을 ==동일�
 
 콘텐츠 타입을 PascalCase 고정 명칭으로 분류합니다. 카테고리는 캠페인 바로 아래의 ==이름형 컨테이너 디렉토리==(풀네임)이며, 파일명에서는 ==3자 약자 단독 토큰==으로 번역됩니다 ([4. 분리 토큰 체계](#4-분리-토큰-체계) 참조). 정식 명칭(디렉토리명)은 Weaver DB·CineWeaver UI·문서에서도 그대로 사용합니다.
 
-| 디렉토리명           | 약자    | 콘텐츠 타입              |
+| 디렉토리명               | 약자    | 콘텐츠 타입              |
 | ------------------- | ----- | ------------------- |
-| `MusicVideo/`        | `MSV` | 뮤직비디오               |
-| `Shorts/`            | `SRT` | 쇼츠, 릴스 등 단편 세로형 콘텐츠 |
-| `CoverSong/`         | `CSG` | 커버곡 영상              |
-| `CoverDance/`        | `CDC` | 커버 댄스               |
-| `Performance/`       | `PRF` | 퍼포먼스 영상             |
-| `PromotionalVideo/`  | `PMV` | 홍보 영상 (PV)          |
-| `Teaser/`            | `TSR` | 티저                  |
-| `Poster/`            | `PST` | 공식 홍보 포스터 렌더        |
-| `StillCut/`          | `STL` | 화보 스틸컷              |
-| `Interview/`         | `ITW` | 인터뷰                 |
-| `BehindTheScenes/`   | `BTS` | 비하인드 영상             |
-| `Documentary/`       | `DOC` | 다큐멘터리               |
-| `Broadcast/`         | `BCT` | 방송 출연 영상            |
+| `MusicVideo/`       | `MSV` | 뮤직비디오 (안무 중심 포함)     |
+| `ShortForm/`        | `SHF` | 쇼츠, 릴스 등 단편 세로형 콘텐츠 |
+| `Cover/`            | `CVR` | 타 아티스트 원작 커버 (곡·안무·무대) |
+| `Concert/`          | `CCT` | 자체 공연·팬콘 실황         |
+| `PromotionalVideo/` | `PMV` | 홍보 영상 (PV)          |
+| `Intro/`            | `ITR` | 인트로 (도입부 오프닝 시네마틱)  |
+| `Teaser/`           | `TSR` | 티저                  |
+| `TitleSequence/`    | `TTS` | 로고 모션·오프닝 타이틀       |
+| `Poster/`           | `PST` | 공식 홍보 포스터 렌더        |
+| `AlbumArt/`         | `ALB` | 앨범 재킷·커버 (정사각형)     |
+| `StillCut/`         | `STC` | 화보 스틸컷              |
+| `Merchandise/`      | `MDS` | 머천다이즈(MD 상품) 비주얼    |
+| `Interview/`        | `ITV` | 인터뷰                 |
+| `BehindTheScenes/`  | `BTS` | 비하인드 · 안무 연습 영상       |
+| `Greeting/`         | `GRT` | 명절·기념일 인사 영상        |
+| `Broadcast/`        | `BCT` | 방송 출연 영상            |
+
+> [!note] 카테고리 편입 기준 — 파이프라인 산출물
+> 콘텐츠 카테고리는 ==시네마틱 파이프라인(씬/컷/시퀀서 빌드)을 타는 산출물==만 등재합니다. 프로모션 스케줄러·트랙리스트 같은 타이포 그래픽 디자인, 실시간 라이브 스트리밍처럼 ==빌드 산출물이 아닌 것==은 카테고리가 아니며 `WeaverCinematic/` 밖에서 관리합니다.
+
+각 카테고리의 ==정의·포함 예시·경계==(인접 카테고리와의 구분 기준)는 [[DirectoryRules/WeaverCinematic/02 Content Category]]에서 해설합니다.
 
 > [!tip] 콘텐츠 타입 추가
-> 위 목록에 없는 타입이 필요한 경우, PD 및 파이프라인 담당자와 협의 후 추가합니다. 추가 시 디렉토리명(풀네임)과 ==에셋 카테고리(CHR/PRP/BGD/VFX)와 충돌하지 않는 3자 약자==를 함께 부여합니다.
+> 위 목록에 없는 타입이 필요한 경우, PD 및 파이프라인 담당자와 협의 후 추가합니다. 추가 시 디렉토리명(풀네임)과 ==에셋 카테고리(CHR/PRP/BGD/VFX)와 충돌하지 않는 3자 약자==를 함께 부여합니다. 절차 상세 → [[DirectoryRules/WeaverCinematic/02 Content Category#5. 카테고리 추가 절차|02 §5]]
 
 ---
 
@@ -179,20 +200,21 @@ CT##   =   콘텐츠 축 마커 CT + 콘텐츠 번호(2자리)
 |------|------|
 | 마커 | `CT` — 콘텐츠 축의 마커. ==카테고리 약자가 아닙니다== |
 | 번호 | 2자리 제로 패딩, `01`부터 +1 증가, ==`00` 미사용== |
-| 스코프 | ==캠페인별 × 카테고리별== — `PreDebut/Shorts/CT01`과 `PreDebut/MusicVideo/CT01`은 별개 콘텐츠이며, `PreDebut/Shorts/CT01`과 `HypeUp/Shorts/CT01`도 별개입니다 |
+| 90번대 | `CT91`~`CT99`는 ==사업용== — 비즈니스 IR 등 캠페인 공개 산출물이 아닌 사업 자료에 사용합니다 |
+| 스코프 | ==캠페인별 × 카테고리별== — `PreDebut/ShortForm/CT01`과 `PreDebut/MusicVideo/CT01`은 별개 콘텐츠이며, `PreDebut/ShortForm/CT01`과 `HypeUp/ShortForm/CT01`도 별개입니다 |
 
 | 예시 | 의미 |
 |------|------|
-| `Shorts/CT01/` | 해당 캠페인의 첫 번째 쇼츠 |
+| `ShortForm/CT01/` | 해당 캠페인의 첫 번째 쇼츠 |
 | `MusicVideo/CT01/` | 해당 캠페인의 첫 번째 뮤직비디오 |
 | `Poster/CT03/` | 해당 캠페인의 3번째 포스터 |
 
-> [!note] 디렉토리 무상속 불변식 — 왜 `SRT01/`이 아니라 `CT01/`인가
+> [!note] 디렉토리 무상속 불변식 — 왜 `SHF01/`이 아니라 `CT01/`인가
 > 정체성 트리의 모든 디렉토리는 ==자기 축의 마커+번호==만 이름에 담습니다 — `EP07`(에피소드), `S08`(씬), `C0010`(컷), `v003`(버전). 어느 것도 부모 맥락을 이름에 담지 않습니다.
-> 구안 `SRT01/`은 부모 디렉토리(`Shorts/`)의 축인 ==카테고리를 이름에 상속==하는 볼트 유일 위반이었기에 기각되었습니다. 콘텐츠 디렉토리는 자기 축 마커 `CT`와 번호만 갖습니다.
+> 구안 `SHF01/`은 부모 디렉토리(`ShortForm/`)의 축인 ==카테고리를 이름에 상속==하는 볼트 유일 위반이었기에 기각되었습니다. 콘텐츠 디렉토리는 자기 축 마커 `CT`와 번호만 갖습니다.
 
-> [!note] 번호 폭은 전 13종 카테고리 공통 2자리
-> 폭은 토큰 타입당 하나입니다. 타입의 폭은 ==최다산 구성원 기준==으로 정합니다 — 고빈도 카테고리(데일리 쇼츠 `Shorts`)가 기준이며, 캠페인당 1~2개인 저빈도 카테고리(`MusicVideo` 등)도 동일하게 2자리로 패딩합니다.
+> [!note] 번호 폭은 전 16종 카테고리 공통 2자리
+> 폭은 토큰 타입당 하나입니다. 타입의 폭은 ==최다산 구성원 기준==으로 정합니다 — 고빈도 카테고리(데일리 쇼츠 `ShortForm`)가 기준이며, 캠페인당 1~2개인 저빈도 카테고리(`MusicVideo` 등)도 동일하게 2자리로 패딩합니다.
 
 > [!note] 제목은 Weaver DB가 관리
 > 디렉토리에는 제목을 적지 않습니다. 에피소드 디렉토리 `EP07/`에 그 화의 제목을 적지 않는 것과 동일한 원칙입니다.
@@ -213,18 +235,38 @@ CT##   =   콘텐츠 축 마커 CT + 콘텐츠 번호(2자리)
 | 씬 | `S` + 2자리 | `S01` |
 | 컷 | `C` + 4자리, 10단위 증가 | `C0010`, `C0020` |
 
+> [!note] 컷 번호는 CT 안에서 누계 증가합니다
+> 캠페인 콘텐츠(`CT##`) 안에서 컷 번호는 씬이 바뀌어도 `C0010`으로 되돌아가지 않고 ==이어서 증가==합니다. 이전 씬의 마지막 컷이 `C0130`이면 다음 씬은 ==반드시 `C0140`에서 시작==합니다 — 씬 사이에 다른 번호를 끼우지 않습니다.
+>
+> | 씬 | 컷 |
+> |----|----|
+> | `S01` | `C0010` ~ `C0130` |
+> | `S02` | `C0140` ~ `C0320` |
+> | `S03` | `C0330` ~ |
+>
+> 따라서 한 콘텐츠 안에서 컷 번호는 ==유일==합니다(씬 간 중복 없음).
+
+> [!note] 분할 컷 — 5단위 번호
+> 기존 컷을 나누어 사이에 컷을 넣어야 할 때는 ==5단위 번호==(`C0015`, `C0155`)를 씁니다. 뒤 컷들의 번호는 밀지 않습니다.
+
+> [!note] 풀테이크도 하나의 컷입니다
+> 씬 전체를 한 번에 담는 풀테이크라도 결국 ==하나의 컷==입니다. 컷 없이 씬 단위로 끝나는 산출물은 없습니다 — 렌더 드라이브의 씬 전체 렌더 디렉토리(`FULL/`)는 금지입니다 ([[17 Render Guide]]).
+
+> [!note] 시리즈도 동일합니다
+> 시리즈는 ==에피소드(`EP##`) 안에서== 같은 방식으로 누계합니다 — 컷 토큰은 두 형식이 공유하므로 번호 규칙도 하나입니다.
+
 ---
 
 ## 4. 분리 토큰 체계
 
-구 체계는 카테고리 약자와 콘텐츠 번호를 융합한 5자 토큰(CID — `SRT01`, `MSV01`)을 사용했습니다. ==융합 토큰은 폐지==되었습니다. 파일명에서 카테고리와 콘텐츠 번호는 ==별개 토큰==입니다.
+구 체계는 카테고리 약자와 콘텐츠 번호를 융합한 5자 토큰(CID — `SHF01`, `MSV01`)을 사용했습니다. ==융합 토큰은 폐지==되었습니다. 파일명에서 카테고리와 콘텐츠 번호는 ==별개 토큰==입니다.
 
 ```
-구 (폐지):  AS_SRT01_S01_C0010_WEVR_CHR_Daehyeon.abc                       ← CID 융합 토큰
-신:        AS_PreDebut_SRT_CT01_S01_C0010_WEVR_CHR_Daehyeon_v003.abc      ← 캠페인 + SRT + CT01 분리
+구 (폐지):  AS_WEVR_SHF01_S01_C0010_CHR_Daehyeon.abc                       ← CID 융합 토큰
+신:        AS_WEVR_PreDebut_SHF_CT01_S01_C0010_CHR_Daehyeon_v003.abc      ← 캠페인 + SHF + CT01 분리
 ```
 
-- `SRT` — 콘텐츠 카테고리의 ==3자 단독 토큰==. 에셋 카테고리(`_CHR_`)처럼 ==3자 단독 토큰은 기존 관용구==이며, 새로운 패턴이 아닙니다.
+- `SHF` — 콘텐츠 카테고리의 ==3자 단독 토큰==. 에셋 카테고리(`_CHR_`)처럼 ==3자 단독 토큰은 기존 관용구==이며, 새로운 패턴이 아닙니다.
 - `CT01` — 콘텐츠 번호 토큰. ==디렉토리명과 동일한 토큰==입니다 (3.3절).
 
 ### 4.1 경로↔파일명 1:1 대응
@@ -234,20 +276,30 @@ CT##   =   콘텐츠 축 마커 CT + 콘텐츠 번호(2자리)
 | 경로 계층 | 파일명 토큰 | 번역 방식 |
 |-----------|------------|-----------|
 | `PreDebut/` | `PreDebut` (축약 코드 채택 시 `PDBT`) | 이름형 컨테이너 — 코드네임↔캠페인 토큰 |
-| `Shorts/` | `SRT` | 이름형 컨테이너 — 풀네임↔3자 약자 |
+| `ShortForm/` | `SHF` | 이름형 컨테이너 — 풀네임↔3자 약자 |
 | `CT01/` | `CT01` | ==동일 토큰== |
 | `S01/` | `S01` | ==동일 토큰== |
 | `C0010/` | `C0010` | ==동일 토큰== |
 
 컨테이너 계층(캠페인·카테고리)만 풀네임↔코드 번역이 일어나고, 마커+번호 계층(`CT##`·`S##`·`C####`)은 경로와 파일명이 같은 토큰을 공유합니다.
 
+> [!note] 씬 범위 파일에 컷 토큰이 없는 것은 이 원칙의 ==직접 귀결==입니다
+> 대응은 계층이 ==존재할 때== 성립합니다. 데이터가 씬 전체에 적용되어 경로에 컷 계층이 없으면, 파일명에도 ==대응할 컷 토큰이 없습니다.==
+>
+> | 적용 범위 | DCC 경로 | 파일명 |
+> |-----------|----------|--------|
+> | 컷 범위 | `.../CT01/S01/C0010/Publish/v003/` | `AS_WEVR_PreDebut_SHF_CT01_S01_C0010_CHR_Daehyeon_v003.abc` |
+> | 씬 범위 | `.../CT01/S01/Publish/v003/` | `AS_WEVR_PreDebut_SHF_CT01_S01_CHR_Daehyeon_v003.abc` |
+>
+> 토큰을 ==생략한 것이 아니라 담을 계층이 없는 것==입니다. 퍼블리시 계층이 적용 범위로 결정되는 규칙은 [[DirectoryRules/DCCSource/05 Animation]] 2절·[[DirectoryRules/DCCSource/06 MotionCapture]] 2절을, 파일명 상세는 [[FileRules/DCCSource/04 Animation]]·[[FileRules/DCCSource/05 MotionCapture]]를 참조하세요.
+
 ### 4.2 에셋 카테고리와의 구분
 
-콘텐츠 카테고리 약자(`MSV`, `SRT` 등)는 에셋 카테고리(`CHR`, `PRP`, `BGD`, `VFX`)와 ==충돌하지 않도록== 설계되어 있으며, 파일명에서 ==위치가 다릅니다==:
+콘텐츠 카테고리 약자(`MSV`, `SHF` 등)는 에셋 카테고리(`CHR`, `PRP`, `BGD`, `VFX`)와 ==충돌하지 않도록== 설계되어 있으며, 파일명에서 ==위치가 다릅니다==:
 
 | 토큰 위치 | 역할 | 예시 |
 |-----------|------|------|
-| 캠페인 토큰 바로 뒤 | 콘텐츠 카테고리 약자 | `AS_PreDebut_**SRT**_CT01_...` |
+| 캠페인 토큰 바로 뒤 | 콘텐츠 카테고리 약자 | `AS_PreDebut_**SHF**_CT01_...` |
 | ProjectCode 바로 뒤 | 에셋 카테고리 | `..._WEVR_**CHR**_Daehyeon_...` |
 
 위치가 고정되므로 파싱·시각적 혼동 모두 방지됩니다.
@@ -268,7 +320,7 @@ CT##   =   콘텐츠 축 마커 CT + 콘텐츠 번호(2자리)
 | 프로젝트 | `Weaver`(디렉토리) · `WEVR`(파일명) | 프로젝트 정식 명칭 |
 | 캠페인 | `PreDebut`(디렉토리) · `PreDebut` 또는 축약 코드 `PDBT`(파일명) | 활동 명칭·기간 |
 | 에피소드 | `EP07` | 에피소드 제목 |
-| 캠페인 콘텐츠 | `CT01`(디렉토리 `Shorts/CT01`) · `SRT_CT01`(파일명 토큰) | 콘텐츠 제목·공개일 |
+| 캠페인 콘텐츠 | `CT01`(디렉토리 `ShortForm/CT01`) · `SHF_CT01`(파일명 토큰) | 콘텐츠 제목·공개일 |
 
 구 체계의 날짜 전담 원칙(YYYYMMDD는 디렉토리에만)도 같은 계보였으며, 콘텐츠 번호 도입으로 날짜가 물리 데이터에서 퇴장하고 공개일은 Weaver DB로 이동했습니다. 이번 개정으로 마지막 층(캠페인 콘텐츠)까지 이원화가 관철됩니다.
 
@@ -277,6 +329,11 @@ CT##   =   콘텐츠 축 마커 CT + 콘텐츠 번호(2자리)
 구 체계는 컷 디렉토리에 종속된 에셋(애니메이션 알렘빅, 컷 VFX 등)에 한해 ==경로 컨텍스트에 의존한 식별==을 허용하고 캠페인 토큰을 파일명에서 생략했습니다. 이 완화는 ==폐지==되었습니다.
 
 시퀀서·종속 에셋·사운드/영상 파일을 가리지 않고, ==모든 파일명·에셋명은 캠페인 토큰부터 컷까지 풀 인코딩==합니다. 근거는 [캠페인 토큰의 사용처](#캠페인-토큰의-사용처)의 충돌 보장 문제입니다 — 파일은 납품·전달 과정에서 경로를 벗어나며, 그 순간 경로가 전담하던 캠페인 격리가 사라집니다.
+
+> [!note] 씬 범위 파일명은 이 원칙의 ==위반이 아닙니다==
+> 풀 인코딩은 ==“경로 계층 전부를 파일명에 담는다”==는 뜻이며, ==없는 계층은 담을 것이 없습니다.== 씬 범위 파일(`AS_WEVR_PreDebut_SHF_CT01_S01_CHR_Daehyeon_v003.abc`)은 캠페인 토큰부터 씬까지 ==존재하는 전 계층을 그대로 담으므로==, 경로를 벗어나도 식별이 유지됩니다.
+>
+> 이 절이 폐지한 완화는 ==“컷 경로 안에 있으니 캠페인 토큰을 빼도 된다”==는 경로 컨텍스트 의존이었습니다. 씬 범위 파일명은 그것과 무관하며, [4.1 경로↔파일명 1:1 대응](#41-경로파일명-11-대응)의 직접 귀결입니다.
 
 ---
 
@@ -294,9 +351,9 @@ CT##   =   콘텐츠 축 마커 CT + 콘텐츠 번호(2자리)
 `{캠페인토큰}`은 캠페인 코드네임 또는 축약 코드(3.1절 — 전부 아니면 전무), `{CAT}`은 카테고리 3자 약자(3.2절), `CT##`은 콘텐츠 번호(3.3절)입니다.
 
 > [!example]- 예시
-> - `MSEQ_WEVR_PreDebut_SRT_CT01_S01`
-> - `CSEQ_WEVR_PreDebut_SRT_CT01_S01_C0010`
-> - `SSEQ_WEVR_PreDebut_SRT_CT01_S01_C0010_ANIM`
+> - `MSEQ_WEVR_PreDebut_SHF_CT01_S01`
+> - `CSEQ_WEVR_PreDebut_SHF_CT01_S01_C0010`
+> - `SSEQ_WEVR_PreDebut_SHF_CT01_S01_C0010_ANIM`
 > - `MSEQ_WEVR_PreDebut_MSV_CT01_S01`
 > - `CSEQ_WEVR_PreDebut_MSV_CT01_S01_C0010`
 
@@ -310,27 +367,30 @@ AS_{캠페인토큰}_{CAT}_CT##_S##_C####_WEVR_CAM_v###.fbx
 말미 `_v###`는 퍼블리시 폴더와 동일한 버전 스탬프입니다 (VDS 자동 스탬프 — [[StyleGuide/DirectoryRules/DCCSource/01 Common Rules|DCC 공통 규칙]] 참조).
 
 > [!example]- 예시
-> - `AS_PreDebut_SRT_CT01_S01_C0010_WEVR_CHR_Daehyeon_v003.abc`
-> - `AS_PreDebut_MSV_CT01_S01_C0010_WEVR_CHR_Daehyeon_Suit_v003.abc`
-> - `AS_PreDebut_SRT_CT01_S01_C0010_WEVR_CAM_v003.fbx`
+> - `AS_WEVR_PreDebut_SHF_CT01_S01_C0010_CHR_Daehyeon_v003.abc`
+> - `AS_WEVR_PreDebut_MSV_CT01_S01_C0010_CHR_Daehyeon_Suit_v003.abc`
+> - `AS_WEVR_PreDebut_SHF_CT01_S01_C0010_CAM_v003.fbx`
 
 > [!note] 시리즈 대비 토큰 구성
-> 시리즈: `AS_EP07_S08_C0010_WEVR_CHR_Daehyeon_v003.abc`
-> 캠페인: `AS_PreDebut_SRT_CT01_S01_C0010_WEVR_CHR_Daehyeon_v003.abc`
+> 시리즈: `AS_WEVR_EP07_S08_C0010_CHR_Daehyeon_v003.abc`
+> 캠페인: `AS_WEVR_PreDebut_SHF_CT01_S01_C0010_CHR_Daehyeon_v003.abc`
 > 시리즈의 `EP07` 자리를 캠페인은 ==`{캠페인토큰}_{CAT}_CT##` 세 토큰==이 대체합니다. 시리즈는 콘텐츠 정체성 축이 에피소드 하나지만, 캠페인은 캠페인·카테고리·콘텐츠 세 축을 각각 자기 토큰으로 나릅니다.
 
 ### 6.3 사운드·영상 파일 (WAV·MOV)
 
-접두(Prefix) 없는 산출물도 캠페인 토큰부터 컷까지 풀 인코딩합니다.
+접두(Prefix) 없는 산출물도 ==프로젝트 코드부터== 캠페인 토큰·컷까지 풀 인코딩합니다. 프로젝트 코드(`WEVR`)는 ==맨 앞==에 옵니다.
 
 ```
-WAV:  {캠페인토큰}_{CAT}_CT##_S##_C####.wav
-MOV:  {캠페인토큰}_{CAT}_CT##_S##_C####_v###.mov
+WAV:  WEVR_{캠페인토큰}_{CAT}_CT##_S##_C####.wav
+MOV:  WEVR_{캠페인토큰}_{CAT}_CT##_S##_C####.mov      ← 렌더 출력이므로 버전 스탬프 없음 ([[17 Render Guide]])
 ```
 
 > [!example]- 예시
-> - `PreDebut_SRT_CT01_S01_C0010.wav`
-> - `PreDebut_SRT_CT01_S01_C0010_v003.mov`
+> - `WEVR_PreDebut_SHF_CT01_S01_C0010.wav`
+> - `WEVR_PreDebut_SHF_CT01_S01_C0010.mov`
+
+> [!note] 렌더 출력물의 버전은 파일명이 아닌 경로가 관리합니다
+> MOV는 렌더 도메인 산출물이므로 `_v###` 스탬프를 붙이지 않습니다 — 버전·리테이크는 디렉토리 경로가 전담합니다 ([[17 Render Guide]] 5절). 반면 WAV 가이드 오디오도 버전 토큰이 없습니다 ([[Sound Data]]).
 
 ---
 
@@ -338,38 +398,67 @@ MOV:  {캠페인토큰}_{CAT}_CT##_S##_C####_v###.mov
 
 > [!example]- DCC 서버 구조 예시
 > ```
-> WeaverCinematic/
->   PreDebut/                     ← 캠페인 코드네임
->     Shorts/                     ← 콘텐츠 카테고리 (풀네임)
->       CT01/                     ← 콘텐츠 번호
->         S01/
->           C0010/Animation/Publish/v003/AS_PreDebut_SRT_CT01_S01_C0010_WEVR_CHR_Daehyeon_v003.abc
->           C0020/
->       CT02/
->         S01/
->           C0010/
->   Debut/
->     Broadcast/
->       CT01/
->         S01/
->           C0010/
->     MusicVideo/
->       CT01/
->         S01/
->           C0010/Animation/Publish/v003/AS_Debut_MSV_CT01_S01_C0010_WEVR_CHR_Daehyeon_v003.abc
->           C0020/
->         S02/
->           C0030/
->     Shorts/
->       CT01/                     ← PreDebut/Shorts/CT01과 별개 (캠페인×카테고리 스코프)
->         S01/
->           C0010/
->   HypeUp/
->     CoverSong/
->       CT01/
->         S01/
->           C0010/
+> Weaver/                                 ← DCC 서버: 디시플린이 최상위
+>   Animation/
+>     PreDebut/                           ← 캠페인 코드네임
+>       ShortForm/                        ← 콘텐츠 카테고리 (풀네임)
+>         CT01/                           ← 콘텐츠 번호
+>           S01/
+>             Publish/v003/               ← 씬 범위: 씬에 직접
+>               AS_WEVR_PreDebut_SHF_CT01_S01_CHR_Daehyeon_v003.abc
+>             Revision/v001/
+>             C0010/
+>               Publish/v003/             ← 컷 범위: 컷에 직접
+>                 AS_WEVR_PreDebut_SHF_CT01_S01_C0010_CHR_Daehyeon_v003.abc
+>               Revision/v001/
+>             C0020/
+>         CT02/
+>           S01/
+>             C0010/
+>     Debut/
+>       Broadcast/
+>         CT01/
+>           S01/
+>             C0010/
+>       MusicVideo/
+>         CT01/
+>           S01/
+>             C0010/Publish/v003/AS_WEVR_Debut_MSV_CT01_S01_C0010_CHR_Daehyeon_v003.abc
+>             C0020/
+>           S02/
+>             C0030/
+>       ShortForm/
+>         CT01/                           ← PreDebut/ShortForm/CT01과 별개 (캠페인×카테고리 스코프)
+>           S01/
+>             C0010/
+>     HypeUp/
+>       Cover/
+>         CT01/
+>           S01/
+>             C0010/
+>   MotionCapture/                        ← Animation/과 동일한 계층 원리
+>     PreDebut/
+>       ShortForm/
+>         CT01/
+>           S01/
+>             Publish/v003/               ← 씬 범위
+>               MC_PreDebut_SHF_CT01_S01_WEVR_CHR_Daehyeon_v003.fbx
+>             C0010/
+>               Publish/v003/             ← 컷 범위
+>                 MC_PreDebut_SHF_CT01_S01_C0010_WEVR_CHR_Daehyeon_v003.fbx
+>   Sound/                                ← 컷 WAV 전담 (씬·컷 계층 없는 평면 배치 — 단 Publish/Revision은 존재)
+>     PreDebut/
+>       ShortForm/
+>         CT01/                           ← 콘텐츠 직속 평면 배치 — 씬·컷 계층 없음
+>           Publish/v003/                 ← 평면 유지: 씬·컷이 아닌 콘텐츠(CT##)에 직접
+>             WEVR_PreDebut_SHF_CT01_S01_C0010.wav
+>             WEVR_PreDebut_SHF_CT01_S01_C0020.wav
+>           Revision/v001/
 > ```
+>
+> - 캠페인 계층(`{캠페인}/{카테고리}/{CT##}/`)은 ==디시플린마다 반복==됩니다.
+> - `Publish/`·`Revision/`은 데이터의 ==적용 범위==에 따라 씬 또는 컷에 ==직접== 붙습니다. 컷 하위 `Animation/` 디시플린 폴더는 ==사라졌습니다== — 디시플린이 이미 최상위이므로 이름을 반복하면 [[StyleGuide/DirectoryRules/01 Common Rules]] 8절(상위 디렉토리 이름 재사용 금지) 위반입니다.
+> - 컷 WAV는 ==컷 목록을 정의하는 입력==이라 컷 계층보다 먼저 존재해야 하므로, `Sound/` 아래 콘텐츠(`CT##`) 직속 평면 배치를 유지합니다. 다만 `Publish/`·`Revision/`은 다른 디시플린과 ==동일하게 존재==하며, 평면 특성상 씬·컷이 아닌 ==콘텐츠(`CT##`)에 직접== 붙습니다. 재퍼브 시 빌드를 차단하고 씬·컷 전체를 재빌드합니다 ([[DirectoryRules/DCCSource/05 Animation]] 5절).
 
 > [!example]- UE 프로젝트 구조 예시
 > ```
@@ -379,14 +468,15 @@ MOV:  {캠페인토큰}_{CAT}_CT##_S##_C####_v###.mov
 >       CT01/
 >         S01/
 >           MSEQ_WEVR_PreDebut_MSV_CT01_S01
->           Map/ML_PreDebut_MSV_CT01_S01_DanceHall_Basic
+>           Map/ML_WEVR_PreDebut_MSV_CT01_S01_DanceHall_Basic
+>           Animation/AS_WEVR_PreDebut_MSV_CT01_S01_CHR_Daehyeon        ← 씬 범위 (컷 토큰 없음)
 >           C0010/
 >             CSEQ_WEVR_PreDebut_MSV_CT01_S01_C0010
->             Animation/AS_PreDebut_MSV_CT01_S01_C0010_WEVR_CHR_Daehyeon
->     Shorts/
+>             Animation/AS_WEVR_PreDebut_MSV_CT01_S01_C0010_CHR_Daehyeon  ← 컷 범위
+>     ShortForm/
 >       CT01/
 >         S01/
->           MSEQ_WEVR_PreDebut_SRT_CT01_S01
+>           MSEQ_WEVR_PreDebut_SHF_CT01_S01
 >           C0010/
->             CSEQ_WEVR_PreDebut_SRT_CT01_S01_C0010
+>             CSEQ_WEVR_PreDebut_SHF_CT01_S01_C0010
 > ```

@@ -65,7 +65,7 @@ roles: [modeler, lighter, vfx]
 - 마스터 머티리얼은 항상 `Core/`에만 두고, 카테고리 디렉토리 하위에는 생성하지 않습니다 ([[11 Unreal Common#1.2. 코어 콘텐츠 무단 편집 금지|Core 규칙]]).
 
 > [!info] 마스터 머티리얼 프리픽스 확정 (2026-06-21)
-> 결합 체인은 **마스터 머티리얼 → Material Instance** 참조가 핵심입니다. 마스터 머티리얼 전용 프리픽스로 ==**`MM_`**==를 신설하고, 이름은 ==`MM_{ProjectCode}_CORE_{Category}`==로 정합니다. 두 프로젝트 모두 `CORE` 고정 리터럴 + 풀 카테고리명. 예: `MM_WEVR_CORE_Character`, `MM_MANU_CORE_Prop`. CategoryCode(CHR/PRP 등)는 텍스처·에셋 파일명 전용. 위치는 ==`Core/MaterialLibrary/`==. 프로젝트별 패턴은 플러그인 config `MasterMaterialNamePattern`에서 선언합니다. [[09 Asset Naming#Material]] 참조.
+> 결합 체인은 **마스터 머티리얼 → Material Instance** 참조가 핵심입니다. 마스터 머티리얼 전용 프리픽스로 ==**`MM_`**==를 신설하고, 이름은 ==`MM_{ProjectCode}_CORE_{Category}`==로 정합니다. 두 프로젝트 모두 `CORE` 고정 리터럴 + 풀 카테고리명. 예: `MM_WEVR_CORE_Character`, `MM_IRIS_CORE_Prop`. CategoryCode(CHR/PRP 등)는 텍스처·에셋 파일명 전용. 위치는 ==`Core/MaterialLibrary/`==. 프로젝트별 패턴은 플러그인 config `MasterMaterialNamePattern`에서 선언합니다. [[09 Asset Naming#Material]] 참조.
 
 ---
 

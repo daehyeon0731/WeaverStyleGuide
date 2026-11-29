@@ -16,8 +16,9 @@ roles: [modeler, rigger, surfacing, layout, animator]
 ---
 
 > [!info] 관련 문서
-> - [[StyleGuide/DirectoryRules/01 Common Rules]] — 디렉토리 공통 규칙
+> - [[StyleGuide/DirectoryRules/01 Common Rules]] — 디렉토리 공통 규칙 (총괄서버 전체 트리·두 트리 원칙의 정본)
 > - [[StyleGuide/FileRules/01 Common Rules]] — 파일 공통 명명 규칙
+> - [[DirectoryRules/DCCSource/06 MotionCapture]] — DCC 모션캡쳐 구조 (최상위 디시플린)
 > - [[12 Server Management]] — 서버 역할 및 에셋 흐름
 
 > [!info] 에셋 카테고리별 구조
@@ -29,6 +30,16 @@ roles: [modeler, rigger, surfacing, layout, animator]
 ---
 
 ## 1. Discipline 체계
+
+> [!warning] "디시플린"은 두 층위에서 쓰입니다
+> DCC 서버에서 "디시플린"이라는 말은 ==성격이 다른 두 층위==에 쓰입니다. 혼동하면 퍼블리시 경로를 잘못 잡습니다.
+>
+> | 층위 | 위치 | 디렉토리 | 트리 | 바로 아래 |
+> |------|------|---------|------|----------|
+> | ==최상위 디시플린== | DCC 서버 ==루트 직속== | `Animation/`·`MotionCapture/`·`Sound/` | 정체성 트리 | 캠페인·시리즈 토큰 (`EP07/S08/C0010/`) |
+> | ==에셋 디시플린== | `Asset/.../{AssetVariation}/` ==하위== | `Modeling/`·`Rigging/`·`Surfacing/`·`Layout/` | 분류학 트리 | `Publish/`·`Revision/` |
+>
+> ==이 절이 정의하는 것은 「에셋 디시플린」==입니다. 최상위 디시플린은 에셋이 아니라 ==콘텐츠(씬·컷)에 종속==되므로 AssetVariation도 아래 Discipline 표도 거치지 않으며, 씬·컷 아래에 `Publish`/`Revision`이 직접 붙습니다. 전체 트리와 두 트리 원칙은 [[StyleGuide/DirectoryRules/01 Common Rules#1.2 총괄서버 전체 트리|디렉토리 공통 규칙 §1.2]]가 정본이며, 디시플린별 상세는 [[DirectoryRules/DCCSource/05 Animation]]·[[DirectoryRules/DCCSource/06 MotionCapture]]를 참조합니다.
 
 DCC 작업 환경에서 에셋의 AssetVariation 디렉토리 아래에 ==Discipline 단위==로 디렉토리를 생성합니다. Discipline은 작업 행위를 나타내며, ==동명사(~ing)==로 명명합니다.
 
@@ -249,10 +260,16 @@ Publish에 여러 버전이 공존할 때, 어떤 버전을 참조할지의 원�
 
 | 규칙 | 설명 |
 |------|------|
-| 프리픽스 필수 | `MDL_`, `RIG_`, `SUR_`, `LAY_`, `ANI_` |
+| 프리픽스 필수 | `MDL_`, `RIG_`, `SUR_`, `LAY_`, `ANI_`, `MC_` |
 | 버전 미포함 | 작업 파일명에 버전 번호를 넣지 않음. 버전은 디렉토리가 관리 |
 | 위치 | Discipline 디렉토리 루트 |
 | 형식 | `Prefix_PROJECTCODE_CATEGORY_AssetName_Variation.ext` |
+
+> [!note] `ANI_`·`MC_`는 최상위 디시플린 대역의 프리픽스입니다
+> `MDL_`·`RIG_`·`SUR_`·`LAY_`는 ==에셋 디시플린==의 작업 파일 프리픽스이며, 위의 「형식」 행을 그대로 따릅니다. 반면 `ANI_`(애니메이션)·`MC_`(모션캡쳐)는 ==최상위 디시플린== 대역에 속하므로 파일명이 ==시네마틱 에셋 파일명 형식==(`Prefix_PROJECTCODE_{콘텐츠 식별 구간}_S_C_...`)을 따릅니다 ([[StyleGuide/FileRules/01 Common Rules]]). 상세는 [[FileRules/DCCSource/04 Animation]]·[[FileRules/DCCSource/05 MotionCapture]]를 참조하세요.
+
+> [!question] 확정 예정 — 모션캡쳐 작업 파일 프리픽스
+> 애니메이션은 작업 파일(`ANI_`, `.ma`)과 퍼블리시 산출물(`AS_`, `.abc`·`.fbx`)의 프리픽스가 ==분리==되어 있습니다. 그러나 모션캡쳐는 현재 ==`MC_`가 퍼블리시 산출물에만 정의==되어 있습니다. 모캡 클린업 DCC 씬 같은 ==작업 파일에도 `MC_`를 쓰는지, 별도 프리픽스를 두는지== 미정입니다.
 
 > [!example]- 예시
 > ```

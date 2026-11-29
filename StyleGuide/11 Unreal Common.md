@@ -17,7 +17,7 @@ roles: [modeler, rigger, animator, vfx, lighter, compositor]
 > [!info] 관련 문서
 > - [[StyleGuide/DirectoryRules/01 Common Rules]] — 디렉토리 명명 규칙
 > - [[StyleGuide/FileRules/01 Common Rules]] — 파일명 Prefix/Suffix
-> - [[15 Cinematic]] — 시네마틱 프로젝트 구조, 시퀀서 명명법
+> - [[Cinematic Structure]] — 시네마틱 프로젝트 구조, 시퀀서 명명법
 > - [[13 Asset Library Management]] — 에셋 라이브러리 관리 프로젝트 (BackgroundVFX, CharacterProp)
 
 ---
@@ -35,7 +35,7 @@ roles: [modeler, rigger, animator, vfx, lighter, compositor]
 > |------|------|------|
 > | ==작업자서버== | ✅ 자유 | 커밋·업데이트·에셋 관리 모두 자유 |
 > | ==라이브러리서버== | ❌ 거부 | Developers 커밋 자체가 불가 |
-> | ==시네마틱 프로젝트== | ⚠️ 가능하지만 주의 | `📁Developers`를 벗어난 종속성이 발생하면 안 됨. 에셋은 라이브러리에서 이주하므로, Developers 내 에셋이 프로젝트 에셋과 종속성을 가지면 안 됨 |
+> | ==시네마틱 프로젝트== | ⚠️ 가능하지만 주의 | ==프로젝트 에셋이 Developers 에셋에 종속되면 안 됨== — 아카이빙 때 Developers를 지우면 프로젝트가 깨지기 때문입니다. 반대로 ==Developers 에셋이 프로젝트 에셋을 가리키는 것은 허용==합니다(예: 작업자 개인 렌더 큐). 프로젝트는 그 영향을 받지 않고, 생기는 종속성 문제는 작업자 책임입니다 |
 >
 > 시네마틱 프로젝트에서 Developers로 인해 문제가 발생하면 ==모든 책임은 작업자에게== 있습니다.
 
@@ -111,4 +111,4 @@ VFX는 단독 카테고리이지만, ==라이브러리에서의 소속은 대상
 > VFX가 ==어디에 부착되는가==가 소속을 결정합니다. 배경(환경)에 부착되면 BackgroundVFX, 캐릭터나 프랍에 부착되면 CharacterProp입니다.
 
 > [!warning] 시네마틱 프로젝트의 단발성 VFX
-> 라이브러리에 등록된 VFX가 아닌, 시네마틱 프로젝트에서 일회성으로 생성하는 VFX는 [[15 Cinematic#4. 에셋 사용 범위 규칙|에셋 사용 범위 규칙]]에 따라 컷 또는 씬 디렉토리에 배치합니다.
+> 라이브러리에 등록된 VFX가 아닌, 시네마틱 프로젝트에서 일회성으로 생성하는 VFX는 [[Cinematic Structure|에셋 사용 범위 규칙]]에 따라 컷 또는 씬 디렉토리에 배치합니다.

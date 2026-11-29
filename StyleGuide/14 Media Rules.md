@@ -15,8 +15,8 @@ roles: [compositor, lighter]
 ---
 
 > [!info] 관련 문서
-> - [[16 Sequencer Color]] — 미디어 시퀀서 컬러 (`#009416`)
-> - [[15 Cinematic]] — 시네마틱 시퀀서 구성
+> - [[Sequencer Naming and Color]] — 미디어 시퀀서 컬러 (`#009416`)
+> - [[Cinematic Structure]] — 시네마틱 시퀀서 구성
 > - [[StyleGuide/FileRules/01 Common Rules]] — Prefix 규칙 (MS, MT, MP)
 
 ---
@@ -24,13 +24,16 @@ roles: [compositor, lighter]
 ## 미디어 어셋 간의 연결 규칙
 
 > [!note] 세트 사용 원칙
-> ==`FileMediaSource(MS)`==, ==`MediaTexture(MT)`==, ==`MediaPlayer(MP)`==, ==`MediaPlaylist(MPL)`==는 서로 연결되어 함께 동작하기 때문에 **항상 세트로 함께 생성**되어야 합니다.
+> ==`FileMediaSource(FMS)`==, ==`MediaTexture(MT)`==, ==`MediaPlayer(MP)`==, ==`MediaPlaylist(MPL)`==는 서로 연결되어 함께 동작하기 때문에 **항상 세트로 함께 생성**되어야 합니다.
 > 단일 소스만 사용하더라도 `MPL`을 함께 생성합니다.
 
-- 동일한 메쉬에서 여러 개의 `MS`를 사용해야 하는 경우, 해당 메쉬의 `MT`와 `MP`가 여러 개의 `MS`를 공유합니다.
+- 동일한 메쉬에서 여러 개의 `FMS`를 사용해야 하는 경우, 해당 메쉬의 `MT`와 `MP`가 여러 개의 `FMS`를 공유합니다.
 
 > [!warning] StreamMediaSource 사용 금지
-> `StreamMediaSource`는 URL/네트워크 스트리밍 전용 에셋으로, 로컬 파일 기반 파이프라인에서는 사용하지 않습니다. 반드시 `FileMediaSource(MS)`를 사용합니다.
+> `StreamMediaSource`는 URL/네트워크 스트리밍 전용 에셋으로, 로컬 파일 기반 파이프라인에서는 사용하지 않습니다. 반드시 `FileMediaSource(FMS)`를 사용합니다.
+
+> [!note] 미디어 텍스처를 화면에 올리는 방법 — 이미지 플레이트 + 미디어 마스터 머터리얼
+> `MediaTexture(MT)`는 직접 렌더링되지 않습니다. ==이미지 플레이트(Image Plate) 플러그인==에 머터리얼을 넣어 `MT`를 샘플링해 화면에 출력하며, 이때 쓰는 머터리얼은 ==미디어 전용 마스터 머터리얼 `MM_WEVR_CORE_Media`의 인스턴스==입니다 (`Core/MaterialLibrary/` 위치 → [[09 Asset Naming]] Master Material). 미디어 텍스처를 교체해도 마스터 머터리얼은 공유합니다.
 
 ---
 
@@ -43,7 +46,7 @@ roles: [compositor, lighter]
 
 | 에셋 타입 | 형식 | 예시 |
 |-----------|------|------|
-| **MS** | `MS_ProjectCode_LevelName_MeshName_Variation` | `MS_WEVR_Stage_SideWall_Basic` |
+| **FMS** | `FMS_ProjectCode_LevelName_MeshName_Variation` | `FMS_WEVR_Stage_SideWall_Basic` |
 | **MP** | `MP_ProjectCode_LevelName_MeshName` | `MP_WEVR_Stage_SideWall` |
 | **MT** | `MT_ProjectCode_LevelName_MeshName` | `MT_WEVR_LightRoom_MediaPlane` |
 | **MPL** | `MPL_ProjectCode_LevelName_MeshName` | `MPL_WEVR_Stage_SideWall` |
@@ -52,7 +55,7 @@ roles: [compositor, lighter]
 
 | 에셋 타입 | 형식 | 예시 |
 |-----------|------|------|
-| **MS** | `MS_ProjectCode_LevelName_MeshName_Variation_EPXX` | `MS_WEVR_Stage_SideWall_Basic_EP91` |
+| **FMS** | `FMS_ProjectCode_LevelName_MeshName_Variation_EPXX` | `FMS_WEVR_Stage_SideWall_Basic_EP91` |
 | **MP** | `MP_ProjectCode_LevelName_MeshName_EPXX` | `MP_WEVR_Stage_SideWall_EP91` |
 | **MT** | `MT_ProjectCode_LevelName_MeshName_EPXX` | `MT_WEVR_LightRoom_MediaPlane_EP91` |
 | **MPL** | `MPL_ProjectCode_LevelName_MeshName_EPXX` | `MPL_WEVR_Stage_SideWall_EP91` |
@@ -102,11 +105,11 @@ CineWeaver로 빌드 시, 기본적으로 미디어 트랙이 ==MSEQ==와 ==CSEQ
 
 | 변경 전 (기본 에셋) | 변경 후 (에피소드 전용) |
 |---------------------|------------------------|
-| `MS_WEVR_Stage_SideWall_Basic` | `MS_WEVR_Stage_SideWall_Basic_EP91` |
-| `MS_WEVR_LightRoom_MediaPlane_Basic` | `MS_WEVR_LightRoom_MediaPlane_Pink_EP91` |
+| `FMS_WEVR_Stage_SideWall_Basic` | `FMS_WEVR_Stage_SideWall_Basic_EP91` |
+| `FMS_WEVR_LightRoom_MediaPlane_Basic` | `FMS_WEVR_LightRoom_MediaPlane_Pink_EP91` |
 
 에피소드 전용 Variation이 추가된 경우:
-- `MS_WEVR_LightRoom_MediaPlane_Basic` → `MS_WEVR_LightRoom_MediaPlane_Yellow_EP91`
+- `FMS_WEVR_LightRoom_MediaPlane_Basic` → `FMS_WEVR_LightRoom_MediaPlane_Yellow_EP91`
 
 ---
 

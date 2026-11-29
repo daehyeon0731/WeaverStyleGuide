@@ -107,40 +107,47 @@ Prefix_PROJECTCODE_ASSETCATEGORY_AssetName_AssetVariation_..._Suffix.ext
 
 ### 2.2 시네마틱 에셋 파일명
 
-특정 씬·컷에 종속되는 에셋(애니메이션 Alembic, 카메라 FBX 등)에 사용합니다. ==콘텐츠 식별 구간·씬·컷 구분자가 Prefix 바로 뒤, PROJECTCODE 앞에 위치==합니다.
+특정 씬·컷에 종속되는 에셋(애니메이션 Alembic, 카메라 FBX 등)에 사용합니다. ==PROJECTCODE가 Prefix 바로 뒤에 오고, 그 뒤에 콘텐츠 식별 구간·씬·컷 구분자가 위치==합니다(일반 에셋과 동일하게 프로젝트코드 선행).
 
 시리즈(에피소드 기반)와 캠페인(코드네임 기반)은 ==콘텐츠 식별 구간만 다릅니다== — 시리즈는 ==1토큰==(`EP##`), 캠페인은 ==3토큰==(`{캠페인토큰}_{카테고리}_{CT##}`)이며, 씬·컷 이하 구조는 동일합니다.
 
 #### 시리즈 (에피소드 기반)
 
 ```
-Prefix_EPXX_SXX_CXXXX_PROJECTCODE_ASSETCATEGORY_AssetName_..._Suffix.ext
+Prefix_PROJECTCODE_EPXX_SXX_CXXXX_ASSETCATEGORY_AssetName_..._Suffix.ext
 ```
 
 #### 캠페인 (코드네임 기반)
 
 ```
-Prefix_{캠페인토큰}_{카테고리약자}_CTXX_SXX_CXXXX_PROJECTCODE_ASSETCATEGORY_AssetName_..._Suffix.ext
+Prefix_PROJECTCODE_{캠페인토큰}_{카테고리약자}_CTXX_SXX_CXXXX_ASSETCATEGORY_AssetName_..._Suffix.ext
 ```
 
 | 구분자 | 자릿수 | 의미 |
 |--------|--------|------|
 | `EP` | 2자리 (`EP07`) | Episode 번호 (시리즈) |
 | `{캠페인토큰}` | 코드네임(PascalCase, `PreDebut`) 또는 축약 코드(대문자 4자, `PDBT`) | 캠페인 식별 — ==모든 파일명에 포함==. 축약 코드는 선택이며 캠페인 단위 ==전부 아니면 전무== (혼용 금지, 디렉토리는 항상 코드네임) |
-| `{카테고리약자}` | 3자 ==단독 토큰== (`SRT`, `MSV`) | 캠페인 콘텐츠 카테고리 — 에셋 카테고리 `_CHR_`와 동일 관용구. 구 융합(`SRT01`) 폐지 |
+| `{카테고리약자}` | 3자 ==단독 토큰== (`SHF`, `MSV`) | 캠페인 콘텐츠 카테고리 — 에셋 카테고리 `_CHR_`와 동일 관용구. 구 융합(`SHF01`) 폐지 |
 | `CT` | 2자리 (`CT01`) | 캠페인 콘텐츠 번호(Content) — `01`부터 +1 증가(`00` 미사용), 캠페인별×카테고리별 스코프 |
 | `S` | 2자리 (`S08`) | Scene 번호 |
-| `C` | 4자리 (`C0010`) | Cut 번호 (10 단위 증가) |
+| `C` | 4자리 (`C0010`) | Cut 번호 (10 단위 증가, 분할 컷 5 단위, ==CT·EP 안에서 씬을 가로질러 누계==) — ==컷 범위 산출물에만== |
+
+> [!note] 씬 범위 — 컷 구분자 생략
+> 씬 전체에 적용되는 산출물(씬 범위 애니메이션·모션캡쳐 등)은 ==경로에 컷 계층이 없으므로 파일명에서도 컷 구분자(`CXXXX`)를 생략==합니다. 나머지 토큰과 순서는 위 형식 그대로입니다.
+> - `AS_WEVR_EP07_S08_CHR_Daehyeon_v003.abc` (시리즈 · 씬 범위)
+> - `AS_WEVR_PreDebut_SHF_CT01_S01_CHR_Daehyeon_v003.abc` (캠페인 · 씬 범위)
+>
+> 경로↔파일명 1:1 대응([[DirectoryRules/WeaverCinematic/01 Campaign#4.1 경로↔파일명 1:1 대응|Campaign 4.1절]])의 귀결이며, 풀 인코딩 원칙(5.2절)의 위반이 아닙니다 — 없는 계층은 담을 것이 없습니다. 상세는 [[FileRules/DCCSource/04 Animation]] 참조.
 
 > [!example]- 시리즈 예시
-> - `ANI_EP07_S08_C0010_WEVR_CHR_Daehyeon_Suit.ma`
-> - `AS_EP07_S08_C0010_WEVR_CHR_Daehyeon_Suit.abc`
-> - `AS_EP07_S08_C0010_WEVR_CAM.fbx`
+> - `ANI_WEVR_EP07_S08_C0010_CHR_Daehyeon_Suit.ma`
+> - `AS_WEVR_EP07_S08_C0010_CHR_Daehyeon_Suit.abc`
+> - `AS_WEVR_EP07_S08_C0010_CAM.fbx`
 
 > [!example]- 캠페인 예시
-> - `ANI_PreDebut_SRT_CT01_S01_C0010_WEVR_CHR_Daehyeon.ma`
-> - `AS_PreDebut_SRT_CT01_S01_C0010_WEVR_CHR_Daehyeon.abc`
-> - `AS_PreDebut_MSV_CT01_S01_C0010_WEVR_CAM.fbx`
+> - `ANI_WEVR_PreDebut_SHF_CT01_S01_C0010_CHR_Daehyeon.ma`
+> - `AS_WEVR_PreDebut_SHF_CT01_S01_C0010_CHR_Daehyeon.abc`
+> - `AS_WEVR_PreDebut_MSV_CT01_S01_C0010_CAM.fbx`
 
 > [!note] 캠페인 토큰은 모든 파일명에 포함합니다
 > 캠페인 토큰은 UE 에셋명뿐 아니라 ==DCC 파일명·WAV를 포함한 모든 파일명==에 들어갑니다. 구 "경로 전담"(DCC 파일명에서 캠페인 토큰 생략) 완화는 폐지되었습니다 — 번호제에서는 캠페인 토큰이 없으면 `PreDebut`와 `HypeUp`의 쇼츠 1호 파일명이 ==완전히 동일==해져, 캠페인 간 충돌이 우발이 아닌 ==보장==이 됩니다(납품 폴더 덮어쓰기). 축약 코드 규칙은 [[19 Glossary#시리즈 & 캠페인|Glossary]] 참조.
@@ -152,7 +159,7 @@ Prefix_{캠페인토큰}_{카테고리약자}_CTXX_SXX_CXXXX_PROJECTCODE_ASSETCA
 > 리테이크 정보는 파일명이 아닌 디렉토리(`Revision/v001/`)가 관리합니다.
 
 > [!note] 일반 에셋과의 구조적 차이
-> 일반 에셋은 `Prefix_PROJECTCODE_...` 순서이지만, 시네마틱 에셋은 샷 식별자가 우선하여 `Prefix_{콘텐츠 식별 구간}_S_C_PROJECTCODE_...` 순서가 됩니다. 파이프라인 스크립트가 `split('_')`으로 순차 파싱하므로 ==순서를 절대 바꿔서는 안 됩니다.== 파서는 Prefix 다음 토큰이 `EP\d{2}` 패턴이면 시리즈, 아니면 캠페인으로 분기합니다.
+> 일반 에셋과 시네마틱 에셋 모두 `Prefix_PROJECTCODE_...` 순서로, ==PROJECTCODE가 Prefix 바로 뒤==에 옵니다. 시네마틱은 그 뒤에 콘텐츠 식별 구간·씬·컷이 이어져 `Prefix_PROJECTCODE_{콘텐츠 식별 구간}_S_C_...` 형태가 됩니다. 파이프라인 스크립트가 `split('_')`으로 순차 파싱하므로 ==순서를 절대 바꿔서는 안 됩니다.== 파서는 ==PROJECTCODE 다음 토큰==이 `EP\d{2}` 패턴이면 시리즈, 아니면 캠페인으로 분기합니다.
 
 > [!info] 렌더 출력 파일 명명
 > 렌더 드라이브의 출력 파일 명명 규칙은 [[17 Render Guide]]에서 별도로 다룹니다.
@@ -186,7 +193,7 @@ Prefix_{캠페인토큰}_{카테고리약자}_CTXX_SXX_CXXXX_PROJECTCODE_ASSETCA
 | SkeletalMesh | `SK_` | `SK_WEVR_CHR_Daehyeon_Suit.fbx` |
 | GeoCache | `GEOC_` | `GEOC_WEVR_CHR_Daehyeon_Suit_Fullbody.abc` |
 | Texture | `T_` | `T_WEVR_CHR_Daehyeon_Suit_Dif.png` |
-| Camera | `AS_` | `AS_EP07_S08_C0010_WEVR_CAM.fbx` |
+| Camera | `AS_` | `AS_WEVR_EP07_S08_C0010_CAM.fbx` |
 | Layout | `LAY_` | `LAY_WEVR_BGD_DanceHall_Basic.ma` |
 
 > 📌 [[09 Asset Naming|프리픽스 전체 리스트]]

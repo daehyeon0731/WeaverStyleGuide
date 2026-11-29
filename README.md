@@ -57,4 +57,4 @@ mkdocs build -f site/mkdocs.yml # site/build/ 에 출력
 ## 라이선스·문의
 
 - [Apache License 2.0](LICENSE) — 출처를 표기하면 자유롭게 사용·수정·파생(비공개 사내 SOP 포함)할 수 있습니다.
-- 문의: daeheyeon0731@gmail.com
+- 문의: daehyeon0731@gmail.com
